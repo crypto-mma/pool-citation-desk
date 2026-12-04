@@ -61,6 +61,7 @@ let generation = 0;
 let controller;
 let current = null;   // last successful result
 let failure = null;   // last error payload
+let marketSequence = 0;
 let market = null;    // last market reference answer
 
 function applyStatic() {
@@ -328,7 +329,7 @@ function provenance(d) {
 function reach() {
   const host = location.hostname.toLowerCase().replace(/\.$/, "");
   const loopback = host === "localhost" || host.endsWith(".localhost") || /^127\./.test(host) || host === "[::1]";
-  return t(loopback ? "scopeLocal" : "scopeServer");
+  return t(loopback ? "scopeLocal" : archiveOnly() ? "scopePublic" : "scopeServer");
 }
 
 function render(d) {
@@ -347,19 +348,20 @@ function render(d) {
 
 // Optional CoinGecko market reference supplied by the host. It stays in the provenance area,
 // keeps its own timestamp and never changes the verdict.
-async function loadMarket(d, ticket) {
+async function loadMarket(d, ticket, requestedMode) {
   const source = window.poolDeskMarket;
   if (!source) return;
-  const preferLive = d.mode === "live" && !archiveOnly();
+  const preferLive = requestedMode ? requestedMode === "live" : d.mode === "live" && !archiveOnly();
   const fn = preferLive ? (source.live ?? source.recorded) : (source.recorded ?? (archiveOnly() ? null : source.live));
   if (typeof fn !== "function") return;
+  const sequence = ++marketSequence;
   let answerValue;
   try {
-    answerValue = await fn.call(source, d.mint);
+    answerValue = await fn.call(source, d.mint, {signal: controller.signal});
   } catch (err) {
     answerValue = {status: err?.status ?? null};
   }
-  if (ticket !== generation || !current) return;
+  if (sequence !== marketSequence || ticket !== generation || !current) return;
   market = answerValue || {status: null};
   renderMarket(market);
 }
@@ -373,17 +375,31 @@ const stampOf = value => {
 function renderMarket(m) {
   const box = el("market");
   if (!box) return;
-  const ok = typeof m.usd === "number" && isFinite(m.usd) && (m.status == null || m.status === 200);
-  if (!ok) {
-    box.innerHTML = '<p class="market muted">' + escapeHTML(t("marketUnavailable") + (m.status ? " (HTTP " + m.status + ")" : "")) + '</p>';
-    return;
+  const ok = Number.isFinite(m.usd) && (m.status == null || m.status === 200 || m.status === "ok");
+  const source = window.poolDeskMarket;
+  const controls = [];
+  if (typeof source?.live === "function") {
+    controls.push('<button type="button" class="btn" data-market="live">' + escapeHTML(t("marketRefresh")) + '</button>');
+  }
+  if (m.mode === "live" && typeof source?.recorded === "function") {
+    controls.push('<button type="button" class="btn" data-market="recorded">' + escapeHTML(t("marketRestore")) + '</button>');
   }
   const times = [stampOf(m.updatedAt) && t("marketUpdated", {time: utc(stampOf(m.updatedAt))}),
     stampOf(m.observedAt) && t("marketObserved", {time: utc(stampOf(m.observedAt))})].filter(Boolean);
-  const links = [m.raw && link(m.raw, t("cRaw")), m.receipt && link(m.receipt, t("receipt"))].filter(Boolean).join(" · ");
-  box.innerHTML = '<div class="market"><p><span>' + escapeHTML(t("marketTitle")) + '</span> <strong>' + escapeHTML(price(m.usd)) + '</strong> · ' +
+  const links = [m.raw && link(m.raw, t("cRaw")), m.receipt && link(m.receipt, t("receipt")),
+    m.source && link(m.source, t("marketSource"))].filter(Boolean);
+  const statusKey = {rate_limited: "marketRate", unlisted: "marketUnlisted", invalid: "marketInvalid", 429: "marketRate"}[m.status] ?? "marketUnavailable";
+  const value = ok ? price(m.usd) : t(statusKey);
+  box.innerHTML = '<div class="market"><p><span>' + escapeHTML(t("marketTitle")) + '</span> <strong>' + escapeHTML(value) + '</strong> · ' +
     escapeHTML(m.mode === "live" ? t("marketLive") : t("marketRecorded")) + (times.length ? ' · ' + escapeHTML(times.join(" · ")) : "") +
-    (links ? ' · ' + links : "") + '</p><p class="sub">' + escapeHTML(t("marketNote")) + '</p></div>';
+    (links.length ? ' · ' + links.join(" · ") : "") + '</p><p class="sub">' + escapeHTML(t("marketNote")) + ' ' +
+    link("https://www.coingecko.com/en/api", "Powered by CoinGecko API") + '</p>' + controls.join(" ") + '</div>';
+  for (const button of box.querySelectorAll("[data-market]")) {
+    button.addEventListener("click", () => {
+      for (const other of box.querySelectorAll("[data-market]")) other.disabled = true;
+      loadMarket(current, generation, button.dataset.market);
+    });
+  }
 }
 
 async function writeClipboard(text) {

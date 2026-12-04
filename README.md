@@ -4,6 +4,12 @@ A tool for Solana community moderators deciding whether a reported pool price be
 
 In the saved SAMO example, a pool displayed **57.05×** the comparison price and recorded **zero trades** in 24 hours. The comparison pool recorded **412 trades and $3,017.53**. The app recommends withholding the reported price. These figures describe the observation on **2 December 2026 at 04:45:48 UTC**. On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com).
 
+## Open the public demo
+
+[Open Pool Citation Desk](https://f-lab-jd.github.io/pool-citation-desk/). Start with SAMO, check its timestamp, copy the moderator notice, then open its evidence link to verify the price comparison against the original responses. Three saved cases and a fourth, partially rate-limited observation can be replayed on mobile or desktop.
+
+Under **Where these numbers come from**, the **CoinGecko market reference** is the aggregate USD price for the selected mint. **Refresh live price** requests the latest quote directly from CoinGecko without an API key. The quote shows the provider timestamp and the time this browser read it. The recorded quote includes its raw response and a request receipt. Switching between them leaves the historical pool verdict and trades intact. A missing quote or rate limit leaves the reference price unavailable. The Python server also supports new pool-level lookups.
+
 ## Run and reproduce
 
 Use Python 3.11+ and a browser. The app and its tests use the Python standard library. Extract the source ZIP, enter the directory containing `server.py`, then run:
@@ -22,7 +28,7 @@ Open [the local app](http://127.0.0.1:8765/). It binds to loopback. Press Ctrl+C
 
 ## How CoinGecko API is used
 
-All market observations come from on-chain DEX data. Saved examples and the default live provider use GeckoTerminal. The **CoinGecko Demo** live option calls CoinGecko Onchain directly. Each provider supplies pool detail, first-page token pools and recent trades via its own host. The notice and immutable report identify which provider supplied the observation. On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). The direct option is powered by [CoinGecko API](https://www.coingecko.com/en/api/). [Provider relationship](https://www.geckoterminal.com/dex-api) · [GeckoTerminal API](https://api.geckoterminal.com/docs/index.html) · [Attribution guide](https://brand.coingecko.com/resources/attribution-guide)
+The pool comparisons use on-chain DEX data. The separate market reference reads CoinGecko’s [token price by contract address](https://docs.coingecko.com/reference/simple-token-price) with the exact Solana mint, USD currency and the provider’s last-update timestamp. Each saved market reference is verified against its SHA-256 receipt and raw bytes. Saved examples and the default live provider use GeckoTerminal. The **CoinGecko Demo** live option calls CoinGecko Onchain directly. Each provider supplies pool detail, first-page token pools and recent trades via its own host. The notice and immutable report identify which provider supplied the observation. On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). The direct option is powered by [CoinGecko API](https://www.coingecko.com/en/api/). [Provider relationship](https://www.geckoterminal.com/dex-api) · [GeckoTerminal API](https://api.geckoterminal.com/docs/index.html) · [Attribution guide](https://brand.coingecko.com/resources/attribution-guide)
 
 | Live selection | HTTPS GET base | Access |
 | --- | --- | --- |
@@ -63,10 +69,10 @@ The working desk was built on 2–3 December KST. On 4 December KST the interfac
 
 ## Screens
 
-| SAMO · 57.05×, 0 trades vs 412, notice copied | BONK · 18 of 19 eligible peers within 1% |
+| SAMO · reported price and moderator notice | BONK · comparison across active pools |
 | --- | --- |
-| ![Saved SAMO verdict and copy confirmation](screenshots/01-samo.png) | ![Saved BONK comparison](screenshots/02-bonk.png) |
-| MOTHER · one eligible pool in 20 rows | Archived WEN/SAMO · one limited and one skipped trade query |
-| ![MOTHER on a phone viewport](screenshots/03-mother-mobile.png) | ![Archived partial HTTP 429](screenshots/04-archived-429.png) |
+| ![SAMO saved observation in English](screenshots/01-samo.png) | ![BONK saved observation in English](screenshots/02-bonk.png) |
 
-On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com).
+![Timestamped evidence receipt for the SAMO observation](screenshots/05-evidence.png)
+
+On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). Market reference powered by [CoinGecko API](https://www.coingecko.com/en/api).
