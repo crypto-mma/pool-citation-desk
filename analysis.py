@@ -72,7 +72,8 @@ def pool(row, mint, index, observed):
     )
     return dict(
         address=address,
-        name=str(attr.get("name") or "이름 미상"),
+        # A language-neutral fallback: the shortened pool address.
+        name=str(attr.get("name") or address[:4] + "…" + address[-4:]),
         dex=relation(row, "dex"),
         base=base,
         quote=quote,
@@ -113,7 +114,7 @@ def agrees(a, b):
 def compare(primary, rows, mint, observed, detail_time, preferred=()):
     a = pool(primary, mint, None, detail_time)
     if not a:
-        raise ValueError("입력 풀의 주소 또는 base/quote 민트를 확인할 수 없습니다.")
+        raise ValueError("unreadable pool address or base/quote mint")
     sample = {}
     for i, row in enumerate(rows, 1):
         p = pool(row, mint, i, observed)
@@ -201,6 +202,9 @@ def latest_trade(rows, mint, as_of):
             at=attr["block_timestamp"],
             price=number(attr.get("price_" + side + "_in_usd")),
             signature=sig if base58_size(sig) == 64 else None,
+            # Receiving the mint is a buy of it; sending it is a sell, whichever side of the pool it is.
+            side="buy" if side == "to" else "sell",
+            usd=number(attr.get("volume_in_usd")),
         )
         when = t
     return latest

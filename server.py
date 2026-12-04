@@ -17,29 +17,69 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from citation import evidence_html, limits, notice
+from html import escape
+
+from citation import LANGS, evidence_html, texts
 from analysis import BASE, DEMO_BASE, base58_size, compare, latest_trade, obj, relation
 
 ROOT = Path(__file__).resolve().parent
 CAPTURES = Path(os.environ.get("POOL_OBSERVATIONS_DIR") or ROOT / ".observations").expanduser()
 ARCHIVE = ROOT / "archives/partial"
+DEFAULT_LANG = "en"
+# Every error a person can see, in English (default) and Korean.
 ERRORS = {
-    "invalid": "Solana 풀 주소 형식을 확인하세요. Base58로 표현한 32바이트 주소가 필요합니다.",
-    "auth": "CoinGecko Demo 인증이 필요하거나 서버의 Demo 키가 거부되었습니다.",
-    "rate": "공개 API의 요청 한도에 도달했습니다. 잠시 뒤 다시 조회하세요.",
-    "missing": "공개 API에서 요청한 대상을 찾을 수 없습니다.",
-    "empty": "API가 빈 결과를 반환했습니다.",
-    "network": "공개 API에 연결하지 못했습니다.",
-    "upstream": "공개 API가 오류를 반환했습니다.",
-    "schema": "응답에서 필요한 필드를 확인할 수 없습니다.",
-    "unlisted": "이 주소로 저장된 제보 사례가 없습니다. 실시간으로 조회할 수 있습니다.",
+    "invalid": {
+        "en": "Check the Solana pool address. It must be a 32-byte address written in base58.",
+        "ko": "Solana 풀 주소 형식을 확인하세요. Base58로 표현한 32바이트 주소가 필요합니다.",
+    },
+    "auth": {
+        "en": "CoinGecko Demo needs authentication, or the server’s Demo key was rejected.",
+        "ko": "CoinGecko Demo 인증이 필요하거나 서버의 Demo 키가 거부되었습니다.",
+    },
+    "rate": {
+        "en": "The public API rate limit was reached. Try again in a minute.",
+        "ko": "공개 API의 요청 한도에 도달했습니다. 잠시 뒤 다시 조회하세요.",
+    },
+    "missing": {
+        "en": "The public API could not find what was requested.",
+        "ko": "공개 API에서 요청한 대상을 찾을 수 없습니다.",
+    },
+    "empty": {"en": "The API returned an empty result.", "ko": "API가 빈 결과를 반환했습니다."},
+    "network": {"en": "Could not connect to the public API.", "ko": "공개 API에 연결하지 못했습니다."},
+    "upstream": {"en": "The public API returned an error.", "ko": "공개 API가 오류를 반환했습니다."},
+    "schema": {
+        "en": "A required field is missing from the response.",
+        "ko": "응답에서 필요한 필드를 확인할 수 없습니다.",
+    },
+    "unlisted": {
+        "en": "There is no saved observation for this address. You can check it live.",
+        "ko": "이 주소로 저장된 제보 사례가 없습니다. 실시간으로 조회할 수 있습니다.",
+    },
+    "storage": {
+        "en": "The evidence store is unavailable. Existing links are kept. Check the storage space.",
+        "ko": "근거 저장소에 접근할 수 없습니다. 기존 링크를 보존하고 저장 공간을 확인하세요.",
+    },
+    "not_on_first_page": {
+        "en": "The entered pool address is not on the first page of the mint’s pool list.",
+        "ko": "민트 목록 첫 페이지에서 입력한 풀 주소를 확인하지 못했습니다.",
+    },
+    "unreadable_pool": {
+        "en": "Could not read the entered pool’s address or its base and quote mints.",
+        "ko": "입력 풀의 주소 또는 base/quote 민트를 확인할 수 없습니다.",
+    },
 }
+
+
+def pick_lang(*candidates):
+    return next((c for c in candidates if c in LANGS), DEFAULT_LANG)
 
 
 class Issue(Exception):
     def __init__(self, kind, sources=(), message=None):
         self.kind, self.sources = kind, list(sources)
-        super().__init__(message or ERRORS[kind])
+        # `message` names an ERRORS entry when the default text for `kind` is too vague.
+        self.messages = ERRORS[message or kind]
+        super().__init__(self.messages["ko"])
 
 
 def now():
@@ -109,10 +149,12 @@ def publish(result):
                 file = ROOT / path[1:]
                 src[field] = freeze(file.read_bytes(), file.suffix)
         sources.append(src)
-    summary, gaps = notice(result), limits(result)
-    html = evidence_html(dict(result, sources=sources), summary, gaps)
+    text = texts(result)
+    html = evidence_html(dict(result, sources=sources), text)
     key = Path(freeze(html, ".html")).stem
-    return dict(result, notice=summary, limits=gaps, reportPath="reports/" + key)
+    # `notice` and `limits` keep the original Korean contract for Python callers; the HTTP API
+    # swaps in the requested language, and `text` always carries both.
+    return dict(result, notice=text["ko"]["notice"], limits=text["ko"]["limits"], text=text, reportPath="reports/" + key)
 
 
 def saved_reports():
@@ -126,7 +168,7 @@ def offline_script():
     revision = sha256()
     for path in files:
         revision.update(str(path.relative_to(ROOT)).encode() + b"\x00" + path.read_bytes())
-    assets = ["/", "/app.js", "/style.css", "/api/cases"]
+    assets = ["/", "/app.js", "/style.css", "/strings.js", "/raw.html", "/raw.js", "/api/cases"]
     assets.extend("/" + path.relative_to(ROOT).as_posix() for path in raw)
     assets.extend("/api/check?address=" + address + "&mode=saved" for address in catalog().values())
     for data in saved_reports():
@@ -308,16 +350,17 @@ def live(address, side, reader=None, provider="geckoterminal"):
             None,
         )
         if not detail:
-            raise Issue("missing", sources, "민트 목록 첫 페이지에서 입력한 풀 주소를 확인하지 못했습니다.")
+            raise Issue("missing", sources, "not_on_first_page")
         ds = ps
     try:
         result = compare(detail, rows, mint, ps["at"], ds["at"])
     except ValueError as err:
-        raise Issue("schema", sources, str(err)) from err
+        raise Issue("schema", sources, "unreadable_pool") from err
     primary = result["pools"][0]
     names = primary["name"].split("/")
     pos = 0 if primary["side"] == "base" else 1
-    symbol = (names[pos].strip().split() or ["대상 토큰"])[0] if len(names) > pos else "대상 토큰"
+    fallback = mint[:4] + "…" + mint[-4:]  # language-neutral when the pair name has no symbol
+    symbol = (names[pos].strip().split() or [fallback])[0] if len(names) > pos else fallback
     symbol = next((s for s, c in CASES.items() if c["mint"] == mint), symbol)
     limited = False
     for i, p in enumerate(result["pools"]):
@@ -338,17 +381,55 @@ def response(status, body, mime):
     return status, body, mime
 
 
+def localized(data, lang):
+    return dict(data, notice=data["text"][lang]["notice"], limits=data["text"][lang]["limits"], lang=lang)
+
+
 def as_json(value, status=200):
     return response(status, json.dumps(value, ensure_ascii=False, allow_nan=False).encode(), "application/json")
 
 
-def route(path, query):
+def strings():
+    text = (ROOT / "static/strings.js").read_text()
+    return json.loads(text[text.index("{"):text.rindex("}") + 1])
+
+
+TRANSLATABLE = re.compile(r'(<(\w+)[^>]*?\sdata-t="(\w+)"[^>]*>)([^<]*)(</\2>)')
+TRANSLATABLE_ATTRS = re.compile(r'<[^>]*\sdata-ta="([\w:;-]+)"[^>]*>')
+
+
+def index_page(lang):
+    """Serve the English page as written, or the same page with another language filled in."""
+    html = (ROOT / "static/index.html").read_text()
+    if lang == "en":
+        return html.encode()
+    words = strings()[lang]
+
+    def attributes(m):
+        tag = m[0]
+        for pair in m[1].split(";"):
+            name, key = pair.split(":")
+            tag = re.sub(rf'(\s{name}=")[^"]*"', lambda a: a[1] + escape(words[key]) + '"', tag)
+        return tag
+
+    html = html.replace('<html lang="en"', f'<html lang="{lang}"', 1)
+    html = TRANSLATABLE.sub(lambda m: m[1] + escape(words[m[3]], quote=False) + m[5], html)
+    return TRANSLATABLE_ATTRS.sub(attributes, html).encode()
+
+
+def cookie_lang(cookie):
+    match = re.search(r"(?:^|;\s*)pool_desk_lang=(en|ko)(?:;|$)", cookie or "")
+    return match[1] if match else None
+
+
+def route(path, query, cookie=""):
+    params = parse_qs(query)
+    lang = pick_lang(params.get("lang", [""])[0], cookie_lang(cookie))
     if path == "/sw.js":
         return response(200, offline_script(), "text/javascript")
     if path == "/api/cases":
         return as_json(catalog())
     if path == "/api/check":
-        params = parse_qs(query)
         address = params.get("address", [""])[0].strip()
         try:
             if base58_size(address) != 32:
@@ -358,14 +439,14 @@ def route(path, query):
                 side = params.get("side", ["base"])[0]
                 if side not in ("base", "quote"):
                     raise Issue("invalid")
-                return as_json(publish(live(address, side, provider=params.get("provider", ["geckoterminal"])[0])))
+                return as_json(localized(publish(live(address, side, provider=params.get("provider", ["geckoterminal"])[0])), lang))
             if mode != "saved":
                 raise Issue("invalid")
             if address == PARTIAL_ADDRESS:
-                return as_json(publish(archived_partial()))
+                return as_json(localized(publish(archived_partial()), lang))
             for symbol, case in CASES.items():
                 if address == case["addresses"][0]:
-                    return as_json(publish(saved(symbol)))
+                    return as_json(localized(publish(saved(symbol)), lang))
             raise Issue("unlisted")
         except Issue as err:
             code = {
@@ -377,10 +458,10 @@ def route(path, query):
                 "empty": 422,
                 "network": 503,
             }.get(err.kind, 502)
-            return as_json(dict(kind=err.kind, message=str(err), sources=err.sources), code)
+            return as_json(dict(kind=err.kind, message=err.messages[lang], messages=err.messages, sources=err.sources), code)
     if path == "/":
-        file = ROOT / "static/index.html"
-    elif path in ("/app.js", "/style.css"):
+        return response(200, index_page(lang), "text/html")
+    if path in ("/app.js", "/style.css", "/strings.js", "/raw.html", "/raw.js"):
         file = ROOT / "static" / path[1:]
     elif re.fullmatch(r"/evidence/(SAMO|BONK|MOTHER)/[a-z0-9-]+\.(json|capture)", path):
         file = ROOT / path[1:]
@@ -407,9 +488,12 @@ def application(environ, start_response):
         start_response("308 Permanent Redirect", [("Location", environ.get("SCRIPT_NAME", "") + "/")])
         return [b""]
     try:
-        status, body, mime = route(path, query)
+        status, body, mime = route(path, query, environ.get("HTTP_COOKIE", ""))
     except OSError:
-        status, body, mime = as_json({"kind": "storage", "message": "근거 저장소에 접근할 수 없습니다. 기존 링크를 보존하고 저장 공간을 확인하세요."}, 507)
+        lang = pick_lang(parse_qs(query).get("lang", [""])[0], cookie_lang(environ.get("HTTP_COOKIE", "")))
+        status, body, mime = as_json(
+            {"kind": "storage", "message": ERRORS["storage"][lang], "messages": ERRORS["storage"]}, 507
+        )
     if mime.startswith(("text/", "application/json")):
         mime += "; charset=utf-8"
     start_response(f"{status} {HTTPStatus(status).phrase}", [
@@ -444,5 +528,5 @@ if __name__ == "__main__":
     if not re.fullmatch(r"(/[a-zA-Z0-9_-]+)*", mount):
         parser.error("--base-path must consist of slash-separated path segments")
     with make_server("127.0.0.1", args.port, mounted(mount), server_class=LocalServer) as server:
-        print(f"풀 대조실 http://127.0.0.1:{server.server_port}{mount}/", flush=True)
+        print(f"Pool Citation Desk http://127.0.0.1:{server.server_port}{mount}/", flush=True)
         server.serve_forever()

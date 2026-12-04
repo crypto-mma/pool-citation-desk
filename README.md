@@ -1,6 +1,6 @@
-# Pool Citation Desk · 풀 대조실
+# Pool Citation Desk
 
-A Korean-language tool for Solana community moderators deciding whether a reported pool price belongs in an announcement. Paste a pool address, compare the same mint across pools, inspect the latest trades, and copy a short verdict with one permanent evidence link.
+A tool for Solana community moderators deciding whether a reported pool price belongs in an announcement. Paste a pool address, compare the same mint across pools, inspect the latest trades, and copy a short verdict with one permanent evidence link. The interface is in English by default; add `?lang=ko` or use the EN/KO switch in the header for Korean (the choice is remembered in a cookie). The copied notice follows the chosen language. Numbers, UTC times and the evidence link are identical in both.
 
 In the saved SAMO example, a pool displayed **57.05×** the comparison price and recorded **zero trades** in 24 hours. The comparison pool recorded **412 trades and $3,017.53**. The app recommends withholding the reported price. These figures describe the observation on **2 December 2026 at 04:45:48 UTC**. On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com).
 
@@ -15,9 +15,9 @@ python3 server.py
 
 Open [the local app](http://127.0.0.1:8765/). It binds to loopback. Press Ctrl+C to stop. [Optional server environment](.env.example) documents the supported variables. Set them in the server process environment before starting. The app does not read a dotenv file.
 
-1. Keep **저장 사례** (saved) selected. Enter `DpN1dwfsCMPhsrTBpUv9xoU3UjLxR4JPxj6KhjgzaL5A` and press **조회** (check). A is the reported pool. Compare the USD price, 24-hour trades, volume and reserve with B/C. **최근 수록 체결** shows the latest matching trades, timestamps and explorer links.
-2. Press **공지와 근거 링크 복사** (copy notice and evidence). Open its single link. Compare each request's original URL, UTC collection time, HTTP status and raw response. When clipboard access fails, the app selects the notice for manual copying. A loopback link opens only on the device that created it.
-3. Switch saved cases with **BONK**, **MOTHER** or **부분 429**. For other mainnet pools, enter their address, choose **실시간 API** (live), the data provider, and the base or quote mint. A live error offers explicit saved examples. Editing the address or changing provider invalidates the previous answer.
+1. Keep **Saved observations** selected. Enter `DpN1dwfsCMPhsrTBpUv9xoU3UjLxR4JPxj6KhjgzaL5A` and press **Check**. A is the reported pool. Compare the USD price, 24-hour trades, volume and reserve with B/C. **Latest recorded trades** shows the latest matching trades, timestamps and explorer links.
+2. Press **Copy notice**, or **Open evidence**. The copied text ends with one link. Open it and compare each request's original URL, UTC collection time, HTTP status and raw response; each raw response opens in a viewer that recomputes its SHA-256. When clipboard access fails, the app selects the notice for manual copying. A loopback link opens only on the device that created it.
+3. Switch saved cases with **BONK**, **MOTHER** or **Archived 429**. For other mainnet pools, enter their address, choose **Live API**, the data provider, and the base or quote mint. A live error offers a saved example. Editing the address or changing provider invalidates the previous answer. Switching language re-renders the current result without a new request.
 4. For a path-mounted local server, run `python3 server.py --port 8766 --base-path /desk/pools`. Start at `http://127.0.0.1:8766/desk/pools/`. Links inherit the browser origin and mount. Offline saved replay is available after the service worker has cached the saved responses.
 
 ## How CoinGecko API is used
@@ -35,7 +35,7 @@ All market observations come from on-chain DEX data. Saved examples and the defa
 | `/tokens/{mint}/pools?page=1` | Same-mint USD prices, buys, sells, USD volume and reserve | [Pools by token](https://docs.coingecko.com/demo/reference/top-pools-contract-address) |
 | `/pools/{pool}/trades` | Mint side, USD execution price, UTC block time and transaction signature | [Latest trades](https://docs.coingecko.com/demo/reference/pool-trades-contract-address) |
 
-With an authorized free Demo key set in the server environment, restart, select **실시간 API → CoinGecko Demo**, check SAMO and open the evidence page. Confirm HTTP 200 from the CoinGecko host for all three request types, with matching raw bytes and times. Anonymous checks of all three returned HTTP 401 on 2 December 2026 UTC. A real authenticated success has yet to be measured. Keys never belong in the browser, URL, report or source tree. Transport uses a fixed HTTPS destination and rejects redirects. [Demo authentication](https://docs.coingecko.com/demo/reference/authentication)
+With an authorized free Demo key set in the server environment, restart, select **Live API → CoinGecko Demo**, check SAMO and open the evidence page. Confirm HTTP 200 from the CoinGecko host for all three request types, with matching raw bytes and times. Anonymous checks of all three returned HTTP 401 on 2 December 2026 UTC. A real authenticated success has yet to be measured. Keys never belong in the browser, URL, report or source tree. Transport uses a fixed HTTPS destination and rejects redirects. [Demo authentication](https://docs.coingecko.com/demo/reference/authentication)
 
 A pool qualifies with ≥1 trade, ≥$100 in 24-hour volume and ≥$1,000 in reserve. Corroboration requires the reported pool and an eligible pool on a different DEX within 1% of the reported price. Only the first returned page is sampled. Exact base/quote mint matching selects the correct USD price, including for quote-side tokens. A missing value, an empty trade response and an explicit zero trade count have distinct meanings. A reserve figure does not determine executable sale proceeds.
 
@@ -47,15 +47,23 @@ Pool accounts and token mints are case-sensitive, 32-byte base58 addresses on So
 
 [Saved responses](evidence/) preserve the GeckoTerminal bytes and per-request receipts. The [archived partial observation](archives/partial/requests.tsv) preserves four attempted requests from 2 December 2026. The Raydium SAMO/RAY trade call returned HTTP 429. The following Orca SAMO/USDC trade lookup was skipped. Both trade details remain unknown.
 
-Each `reports/{sha256}` URL identifies the HTML bytes. Its raw and receipt links also include their SHA-256 digests. New live reads create new observations. Keep `POOL_OBSERVATIONS_DIR` on persistent storage outside release directories to retain old links across server restarts and new releases. The default store is `.observations` beside the server. The standard WSGI entry point is `server:application`. A failed write returns HTTP 507 without issuing a new evidence link.
+Each `reports/{sha256}` URL identifies the HTML bytes. One evidence page holds the English record (shown by default) and the Korean record (`#ko`), so both languages share one link. Its raw and receipt links also include their SHA-256 digests. New live reads create new observations. Keep `POOL_OBSERVATIONS_DIR` on persistent storage outside release directories to retain old links across server restarts and new releases. The default store is `.observations` beside the server. The standard WSGI entry point is `server:application`. A failed write returns HTTP 507 without issuing a new evidence link.
+
+## Static hosting hooks
+
+All app URLs are relative, so the desk works under a sub-path (for example `https://host/pool-citation-desk/`). A static host can define these before `app.js` loads:
+
+- `window.poolDeskFetch(url, options)` replaces `fetch` for `./api/cases` and `./api/check`.
+- `window.poolDeskHosting = {mode: "archive"}` hides the live option, so every result is labelled as a saved observation with its original capture time.
+- `window.poolDeskMarket.recorded(mint)` / `.live(mint)` may return `{usd, updatedAt, observedAt, mode, source, raw, receipt, status}`. The value appears as one "CoinGecko market reference" row in the provenance section with its own timestamp, separate from the pool prices and the verdict. A missing value or an HTTP error shows one quiet line instead.
 
 ## Built from 1 December 2026 onward
 
-The working desk was built on 2–3 December KST. It adds mint-side comparison and trade deduplication, three evidence-based replays, live lookups, partial-response handling, a one-link moderator notice, immutable observation pages, a direct CoinGecko Demo provider and a WSGI entry point with a configurable permanent store. Source market snapshots were collected on 2 December UTC. Zero real users participated. Changes in moderation time and accuracy have not been measured.
+The working desk was built on 2–3 December KST. On 4 December KST the interface became English-first with a Korean switch, and the evidence page was rewritten as a bilingual receipt. It adds mint-side comparison and trade deduplication, three evidence-based replays, live lookups, partial-response handling, a one-link moderator notice, immutable observation pages, a direct CoinGecko Demo provider and a WSGI entry point with a configurable permanent store. Source market snapshots were collected on 2 December UTC. Zero real users participated. Changes in moderation time and accuracy have not been measured.
 
 ## Screens
 
-| SAMO · 57.05× and copy confirmation | BONK · 18 of 19 eligible peers within 1% |
+| SAMO · 57.05×, 0 trades vs 412, notice copied | BONK · 18 of 19 eligible peers within 1% |
 | --- | --- |
 | ![Saved SAMO verdict and copy confirmation](screenshots/01-samo.png) | ![Saved BONK comparison](screenshots/02-bonk.png) |
 | MOTHER · one eligible pool in 20 rows | Archived WEN/SAMO · one limited and one skipped trade query |
