@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<script src="./archive-runtime.js"></script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Check whether a reported Solana pool price is safe to quote, with one evidence link." />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+    <title data-t="docTitle">Pool Citation Desk · Check a reported Solana pool price</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./strings.js"></script>
+    <script defer src="./market-reference/reader.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-in">
+        <a href="./" class="name" data-t="appName">Pool Citation Desk</a>
+        <span class="tagline" data-t="tagline">Check a reported Solana pool price before you quote it.</span>
+        <nav class="lang" aria-label="Language" data-ta="aria-label:langNav">
+          <a href="?lang=en" data-lang="en" hreflang="en" lang="en" title="English">EN</a>
+          <a href="?lang=ko" data-lang="ko" hreflang="ko" lang="ko" title="한국어">KO</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <form id="form" class="lookup" novalidate>
+        <label for="address" class="label" data-t="addressLabel">Reported pool address</label>
+        <div class="field">
+          <input
+            id="address"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            aria-describedby="message"
+            placeholder="Paste a Solana pool address"
+            data-ta="placeholder:addressPlaceholder"
+          />
+          <select id="provider" aria-label="Live data source" data-ta="aria-label:providerLabel" hidden>
+            <option value="geckoterminal">GeckoTerminal</option>
+            <option value="demo">CoinGecko Demo</option>
+          </select>
+          <select id="side" aria-label="Token to check" data-ta="aria-label:sideLabel" hidden>
+            <option value="base" data-t="sideBase">Base token</option>
+            <option value="quote" data-t="sideQuote">Quote token</option>
+          </select>
+          <button class="btn" type="submit" data-t="check">Check</button>
+        </div>
+        <div class="options">
+          <fieldset class="mode" id="modeSet">
+            <legend class="vh" data-t="modeLegend">Data</legend>
+            <label><input type="radio" name="mode" value="saved" checked /> <span data-t="modeSaved">Saved observations</span></label>
+            <label id="liveOption"><input type="radio" name="mode" value="live" /> <span data-t="modeLive">Live API</span></label>
+          </fieldset>
+          <p class="cases">
+            <span data-t="casesLabel">Saved cases</span>
+            <button type="button" class="case" data-case="SAMO">SAMO</button>
+            <button type="button" class="case" data-case="BONK">BONK</button>
+            <button type="button" class="case" data-case="MOTHER">MOTHER</button>
+            <button type="button" class="case" data-case="WEN/SAMO" data-t="casePartial">Archived 429</button>
+          </p>
+          <span id="status" class="status" role="status" data-t="statusStart">Opening saved observations…</span>
+        </div>
+      </form>
+      <div id="message" class="message" hidden></div>
+      <div id="results" hidden></div>
+      <details class="methods">
+        <summary data-t="methodsSummary">How the check works</summary>
+        <p data-t="methods1">A mint is a token's unique address. Enter a Solana mainnet pool address and the app reads both mints from the pool detail. A live check uses the base mint by default; switch to quote next to the address. Saved cases use the mint that was checked when they were captured.</p>
+        <p data-t="methods2">The app reads the first page of pools for that mint and takes the USD price on the side whose address matches. A pool is eligible with at least 1 trade (buys plus sells) in 24 hours, $100 in 24-hour volume and $1,000 in reserve. The price is corroborated when the reported pool is eligible and an eligible pool on a different DEX is within 1% of it. Reserves are the value of the pool's assets. They don't tell you what a sale of a given size would get.</p>
+        <p data-t="methods3">Latest trades are the most recent records for the mint in each response, up to the observation time. The same signature means one transaction. Zero trades in 24 hours is an aggregate; an empty trade list alone does not tell when the last trade happened. Failed requests and missing values are shown as unknown.</p>
+        <p class="refs">
+          <a href="https://www.geckoterminal.com/dex-api" target="_blank" rel="noopener" data-t="linkGtData">GeckoTerminal data</a>
+          <a href="https://api.geckoterminal.com/docs/index.html" target="_blank" rel="noopener" data-t="linkGtApi">GeckoTerminal public API</a>
+          <a href="https://docs.coingecko.com/demo/reference/pool-address" target="_blank" rel="noopener" data-t="linkDemo">CoinGecko Demo onchain API</a>
+          <a href="https://solana.com/docs/core/accounts" target="_blank" rel="noopener" data-t="linkSolana">Solana addresses</a>
+        </p>
+      </details>
+    </main>
+    <footer class="wrap foot">
+      <span id="credit">On-chain data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a></span>
+    </footer>
+  </body>
+</html>

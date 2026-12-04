@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="One stored public API response, its receipt and its SHA-256." />
+    <title data-t="rawTitle">Raw response</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./strings.js"></script>
+    <script defer src="./raw.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-in">
+        <a href="./" class="name" data-t="appName">Pool Citation Desk</a>
+        <nav class="lang" aria-label="Language">
+          <a href="?lang=en" data-lang="en" hreflang="en" lang="en" title="English">EN</a>
+          <a href="?lang=ko" data-lang="ko" hreflang="ko" lang="ko" title="한국어">KO</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap raw">
+      <section class="block">
+        <h1 class="raw-title" data-t="rawTitle">Raw response</h1>
+        <p class="sub" data-t="rawIntro">The bytes received from the public API, unchanged. The file name is their SHA-256.</p>
+        <dl class="receipt" id="receipt"><dt data-t="rawLoading">Reading the stored bytes…</dt></dl>
+        <details class="more" id="body" hidden>
+          <summary id="bodySummary"></summary>
+          <p class="sub" data-t="rawFormatted">Formatted for reading. The exact bytes are linked above.</p>
+          <pre id="json"></pre>
+        </details>
+      </section>
+    </main>
+    <footer class="wrap foot">
+      <span>On-chain data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a></span>
+    </footer>
+  </body>
+</html>
