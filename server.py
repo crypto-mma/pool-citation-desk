@@ -163,13 +163,15 @@ def saved_reports():
 
 def offline_script():
     raw = sorted((ROOT / "evidence").glob("*/*"))
-    static = sorted((ROOT / "static").glob("*"))
+    static = sorted(path for path in (ROOT / "static").rglob("*") if path.is_file())
     files = raw + static + sorted(ARCHIVE.glob("*")) + [ROOT / "analysis.py", ROOT / "server.py", ROOT / "citation.py"]
     revision = sha256()
     for path in files:
         revision.update(str(path.relative_to(ROOT)).encode() + b"\x00" + path.read_bytes())
     assets = ["/", "/app.js", "/style.css", "/strings.js", "/raw.html", "/raw.js", "/api/cases"]
     assets.extend("/" + path.relative_to(ROOT).as_posix() for path in raw)
+    assets.extend("/" + path.relative_to(ROOT / "static").as_posix() for path in static
+                  if path.parent == ROOT / "static/market-reference")
     assets.extend("/api/check?address=" + address + "&mode=saved" for address in catalog().values())
     for data in saved_reports():
         assets.append("/" + data["reportPath"])
@@ -462,6 +464,8 @@ def route(path, query, cookie=""):
     if path == "/":
         return response(200, index_page(lang), "text/html")
     if path in ("/app.js", "/style.css", "/strings.js", "/raw.html", "/raw.js"):
+        file = ROOT / "static" / path[1:]
+    elif re.fullmatch(r"/market-reference/(?:reader\.js|manifest\.json|[0-9a-f]{64}\.json)", path):
         file = ROOT / "static" / path[1:]
     elif re.fullmatch(r"/evidence/(SAMO|BONK|MOTHER)/[a-z0-9-]+\.(json|capture)", path):
         file = ROOT / path[1:]
