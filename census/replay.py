@@ -55,6 +55,9 @@ def replay(run_file, meta, folder=OUT, with_history=True):
             t = analyze.token_census(mint, rows, pools_receipt["observedAt"], price)
             t["cohort"] = pools_receipt["cohort"]
             t["http"] = pools_receipt["http"]
+            if pools_receipt["http"] != 200:
+                # A failed read measures nothing: keep the token out of every ratio instead of calling it unquotable.
+                t["status"] = "unmeasured"
             t["raw"], t["priceRaw"] = pools_receipt["raw"], r["raw"]
             tokens.append(t)
             pending = None
@@ -68,15 +71,16 @@ def replay(run_file, meta, folder=OUT, with_history=True):
                                          "owner": value.get("owner") if isinstance(value, dict) else None}
         elif r["kind"] == "solana-vault":
             owner = r["request"]["params"][0]
-            values = analyze.obj(analyze.obj(data).get("result")).get("value") if ok else None
+            result = analyze.obj(analyze.obj(data).get("result")) if ok else {}
+            values = result.get("value")
             if isinstance(values, list):
-                vaults[owner] = analyze.sol_in_vaults(values)
+                vaults[owner] = (analyze.sol_in_vaults(values), analyze.obj(result.get("context")).get("slot"))
         elif r["kind"] == "solana-signatures":
             values = analyze.obj(data).get("result") if ok else None
             if isinstance(values, list):
                 rates[r["request"]["params"][0]] = analyze.tx_rate(values)
-    for address, sol in vaults.items():
-        accounts[address] = dict(accounts.get(address) or {}, solVault=sol)
+    for address, (sol, slot) in vaults.items():
+        accounts[address] = dict(accounts.get(address) or {}, solVault=sol, vaultSlot=slot)
     for address, rate in rates.items():
         accounts[address] = dict(accounts.get(address) or {}, txRate=rate)
     summary = analyze.summarize(top_rows, tokens, accounts, meta, history(folder) if with_history else ())

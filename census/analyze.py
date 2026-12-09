@@ -165,7 +165,8 @@ def summarize(top_rows, tokens, accounts, meta, history=()):
     thin_mints = {p["base"] for p in thin if p["base"]}
     by_mint = {t["mint"]: t for t in tokens}
     thin_tokens = [by_mint[m] for m in thin_mints if m in by_mint]
-    leaders = [t for t in tokens if t.get("cohort") == "volume leader"]
+    leaders = [t for t in tokens if t.get("cohort") == "volume leader" and t["status"] != "unmeasured"]
+    unmeasured = [t for t in tokens if t["status"] == "unmeasured"]
     unquotable = [t for t in leaders if t["status"] == "no-liquid-reference"]
     return dict(
         schema=2,
@@ -207,6 +208,7 @@ def summarize(top_rows, tokens, accounts, meta, history=()):
             tokens=len(leaders),
             unquotable=len(unquotable),
             unquotableListed=sum(t["aggregate"] is not None for t in unquotable),
+            unmeasured=sum(t.get("cohort") == "volume leader" for t in unmeasured),
         ),
         history=list(history),
         tokens=sorted(studied, key=lambda t: -len(t["ghosts"])),
@@ -226,10 +228,11 @@ def headline(summary):
             f"either way it is not a figure to quote."
         )
     proof = next((w for w in v["worst"] if (w.get("account") or {}).get("solVault") is not None), None)
-    if proof and meta.get("slot"):
+    slot = proof and (proof["account"].get("vaultSlot") or meta.get("slot"))
+    if proof and slot:
         lines.append(
             f"On chain, {proof['name']} (reported ${proof['volume'] / 1e6:,.1f}M of 24h volume) held "
-            f"{proof['account']['solVault']:.2g} SOL in its own vault at finalized slot {meta['slot']:,}."
+            f"{proof['account']['solVault']:.2g} SOL in its own vault at finalized slot {slot:,}."
         )
     if v["implausible"]:
         w = max(v["implausible"], key=lambda x: x["volume"] or 0)
@@ -245,6 +248,7 @@ def headline(summary):
             f"activity and depth check (1 trade, $100 volume, $1,000 reserve, average trade under $1M). "
             f"CoinGecko lists an aggregate price "
             f"for {lead['unquotableListed']} of those {lead['unquotable']}."
+            + (f" {lead['unmeasured']} more {'was' if lead['unmeasured'] == 1 else 'were'} not readable (provider error) and {'is' if lead['unmeasured'] == 1 else 'are'} left out." if lead.get("unmeasured") else "")
         )
     if p["worst"]:
         w = p["worst"][0]

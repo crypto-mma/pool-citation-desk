@@ -40,6 +40,12 @@ POOLS = [
 
 
 class CensusRules(unittest.TestCase):
+    def test_failed_token_read_is_unmeasured_not_unquotable(self):
+        token = lambda status: dict(mint=status, observed="t", reference=None, pools=0, ghosts=[], status=status,
+                                    aggregate=None, aggregateGap=None, cohort="volume leader")
+        leaders = analyze.summarize([], [token("no-liquid-reference"), token("unmeasured")], {}, {})["leaders"]
+        self.assertEqual((leaders["tokens"], leaders["unquotable"], leaders["unmeasured"]), (1, 1, 1))
+
     def sample(self):
         return [
             row(POOLS[0], 1.00, 50, 50, 20000, 90000),          # liquid reference (largest eligible reserve)
