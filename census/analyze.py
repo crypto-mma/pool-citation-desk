@@ -13,6 +13,10 @@ from analysis import number, obj, pool, relation
 # token's eligible pool (>=1 trade, >=$100 volume, >=$1,000 reserve) with the
 # largest reserve.
 GHOST_GAP = 5.0
+# Reported 24h volume divided by reported trades. Above this, the volume figure is
+# implausible (e.g. a lookalike "USDT/USDT" pair reporting ~$1B from 17 trades), so
+# the pool can neither serve as a liquid reference nor count as real volume.
+IMPLAUSIBLE_AVG_TRADE_USD = 1_000_000
 THIN_RESERVE = 1000
 # Wrapped SOL and the main USD stablecoins are quote assets, not subjects.
 WSOL = "So11111111111111111111111111111111111111112"
@@ -42,6 +46,15 @@ def gap(price, reference):
     return (price / reference - 1) * 100
 
 
+def avg_trade(volume, trades):
+    return volume / trades if volume is not None and trades else None
+
+
+def implausible(volume, trades):
+    a = avg_trade(volume, trades)
+    return a is not None and a > IMPLAUSIBLE_AVG_TRADE_USD
+
+
 def top_pool(row, rank):
     """One row of the network-wide top pools list (ranked by 24h volume)."""
     attr = obj(obj(row).get("attributes"))
@@ -60,6 +73,7 @@ def top_pool(row, rank):
         volume=volume,
         trades=int(buys + sells) if buys is not None and sells is not None else None,
         turnover=volume / reserve if volume is not None and reserve else None,
+        implausible=implausible(volume, int(buys + sells) if buys is not None and sells is not None else None),
         orderBook=any(word in (relation(obj(row), "dex") or "") for word in ORDER_BOOK_DEXES),
     )
 
@@ -76,7 +90,7 @@ def token_census(mint, rows, observed, aggregate=None):
         if p and p["price"]:
             sample.setdefault(p["address"], p)
     pools = list(sample.values())
-    eligible = [p for p in pools if p["eligible"] is True]
+    eligible = [p for p in pools if p["eligible"] is True and not implausible(p["volume"], p["count"])]
     if not eligible:
         return dict(mint=mint, observed=observed, reference=None, pools=len(pools), ghosts=[],
                     status="no-liquid-reference", aggregate=aggregate, aggregateGap=None)
@@ -156,7 +170,7 @@ def summarize(top_rows, tokens, accounts, meta, history=()):
     return dict(
         schema=2,
         meta=meta,
-        rules=dict(ghostGapPercent=GHOST_GAP, thinReserveUsd=THIN_RESERVE, orderBookDexes=list(ORDER_BOOK_DEXES),
+        rules=dict(ghostGapPercent=GHOST_GAP, implausibleAvgTradeUsd=IMPLAUSIBLE_AVG_TRADE_USD, thinReserveUsd=THIN_RESERVE, orderBookDexes=list(ORDER_BOOK_DEXES),
                    eligible="at least 1 trade, $100 volume and $1,000 reserve in 24 hours",
                    sort="h24_volume_usd_desc"),
         volume=dict(
@@ -165,6 +179,8 @@ def summarize(top_rows, tokens, accounts, meta, history=()):
             thinPools=len(thin),
             thinUsd=thin_volume,
             orderBookPools=sum(p["orderBook"] for p in priced),
+            implausible=[dict(rank=p["rank"], name=p["name"], dex=p["dex"], address=p["address"], volume=p["volume"],
+                              trades=p["trades"], reserve=p["reserve"]) for p in priced if p["implausible"]],
             worst=sorted(thin, key=lambda p: -(p["volume"] or 0))[:12],
         ),
         price=dict(
@@ -206,7 +222,8 @@ def headline(summary):
         lines.append(
             f"{v['thinPools']} of the top {v['pools']} Solana pools by reported 24h volume hold under "
             f"${THIN_RESERVE:,} of reserve, yet report ${v['thinUsd'] / 1e6:,.1f}M of volume between them. "
-            f"That volume cannot be real dollars at depth."
+            f"Either that volume was priced off near-zero depth or the pools were drained during the day; "
+            f"either way it is not a figure to quote."
         )
     proof = next((w for w in v["worst"] if (w.get("account") or {}).get("solVault") is not None), None)
     if proof and meta.get("slot"):
@@ -214,11 +231,19 @@ def headline(summary):
             f"On chain, {proof['name']} (reported ${proof['volume'] / 1e6:,.1f}M of 24h volume) held "
             f"{proof['account']['solVault']:.2g} SOL in its own vault at finalized slot {meta['slot']:,}."
         )
+    if v["implausible"]:
+        w = max(v["implausible"], key=lambda x: x["volume"] or 0)
+        lines.append(
+            f"{len(v['implausible'])} top pool{'s report' if len(v['implausible']) != 1 else ' reports'} an average trade "
+            f"above ${IMPLAUSIBLE_AVG_TRADE_USD / 1e6:.0f}M. The largest, {w['name']} (rank #{w['rank']}), reports "
+            f"${w['volume'] / 1e6:,.0f}M from {w['trades']} trades."
+        )
     lead = summary["leaders"]
     if lead["tokens"]:
         lines.append(
             f"{lead['unquotable']} of the {lead['tokens']} tokens leading that ranking have no pool that passes a basic "
-            f"activity and depth check (1 trade, $100 volume, $1,000 reserve). CoinGecko lists an aggregate price "
+            f"activity and depth check (1 trade, $100 volume, $1,000 reserve, average trade under $1M). "
+            f"CoinGecko lists an aggregate price "
             f"for {lead['unquotableListed']} of those {lead['unquotable']}."
         )
     if p["worst"]:

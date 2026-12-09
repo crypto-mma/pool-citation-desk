@@ -70,7 +70,7 @@ function bars(rows, { width = 720, label, value, max, color, note }) {
 function render() {
   const { meta, volume: v, price: p, aggregate: a } = data;
   $("run").textContent = `Recorded ${meta.startedAt.replace("T", " ").replace("Z", " UTC")} · ${meta.requests} requests, ${meta.failed} failed · Solana slot ${meta.slot?.toLocaleString("en-US") ?? "unknown"}`;
-  $("lead").innerHTML = `<em>${v.thinPools} of the top ${v.pools}</em> Solana pools by reported volume are nearly empty. Their ${usd(v.thinUsd)} of “volume” can't be real money at depth.`;
+  $("lead").innerHTML = `<em>${v.thinPools} of the top ${v.pools}</em> Solana pools by reported volume are nearly empty. Their ${usd(v.thinUsd)} of reported volume is not a figure to quote.`;
   $("findings").innerHTML = data.headline.map((l) => `<li>${esc(l)}</li>`).join("");
   $("tiles").innerHTML =
     [
@@ -84,7 +84,7 @@ function render() {
       .join("") + `<p class="embedfoot">Ghost Price Census · data by CoinGecko API · ${esc(meta.startedAt.slice(0, 10))} · <a href="./census.html" target="_blank" rel="noopener">full census</a></p>`;
   if (embed) return;
 
-  $("volumeNote").textContent = `Pools ranked by reported 24h USD volume (sort=h24_volume_usd_desc). ${v.thinPools} of the top ${v.pools} report under $1,000 of reserve; ${v.orderBookPools} order-book markets, which hold no pooled reserve by design, are excluded from that count. In a nearly empty pool each swap moves the price wildly, so USD volume computed from those prices can balloon: repeated swaps of the same few tokens can add up to millions in “volume” with almost nothing at stake. We read each SOL-paired pool's own vault on Solana mainnet to confirm it is really empty. This is a measurement of the reported figures, not proof of who traded.`;
+  $("volumeNote").textContent = `Pools ranked by reported 24h USD volume (sort=h24_volume_usd_desc). ${v.thinPools} of the top ${v.pools} report under $1,000 of reserve; ${v.orderBookPools} order-book markets, which hold no pooled reserve by design, are excluded from that count. In a nearly empty pool each swap moves the price wildly, so USD volume computed from those prices can balloon: repeated swaps of the same few tokens can add up to millions in “volume” with almost nothing at stake. We read each SOL-paired pool's own vault on Solana mainnet to confirm it is really empty. A pool that was deep earlier and drained during the day fits the same data; either way its 24h volume can't be quoted as money at depth. This measures the reported figures, not who traded.${v.implausible?.length ? ` Separately, ${v.implausible.length} pool(s) report an average trade above $1M and are excluded as references: ${v.implausible.map((x) => `${x.name}${/[^\x00-\x7F]/.test(x.name) ? " (lookalike non-Latin letters)" : ""} (#${x.rank}, ${usd(x.volume)} from ${x.trades} trades)`).join(", ")}.` : ""}`;
   const thin = v.worst.slice(0, 10);
   $("volumeChart").innerHTML = bars(thin, {
     label: (r) => `${r.name}`.slice(0, 22),
@@ -138,7 +138,7 @@ function render() {
 
 const ago = (t) => {
   const s = Math.round(Date.parse(data.meta.startedAt) / 1000 - t);
-  return s < 0 ? "after start" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h";
+  return s < 0 ? "during the run" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h";
 };
 const gtToken = (m) => `https://www.geckoterminal.com/solana/tokens/${encodeURIComponent(m)}`;
 
@@ -256,7 +256,8 @@ function classify(mint, rows) {
     const eligible = checks.some(([v, l]) => v != null && v < l) ? false : checks.some(([v]) => v == null) ? null : true;
     pools.push({ address: at.address, name: at.name || short(at.address), dex: relId(row, "dex") || row?.relationships?.dex?.data?.id, price: p, count, volume, reserve, eligible });
   }
-  const eligible = pools.filter((p) => p.eligible === true);
+  // Same as census/analyze.py: a reported average trade above $1M is implausible.
+  const eligible = pools.filter((p) => p.eligible === true && !(p.count && p.volume / p.count > 1e6));
   if (!eligible.length) return { pools, ref: null, ghosts: [] };
   const ref = eligible.reduce((m, p) => ((p.reserve || 0) > (m.reserve || 0) || ((p.reserve || 0) === (m.reserve || 0) && (p.volume || 0) > (m.volume || 0)) ? p : m));
   const ghosts = pools

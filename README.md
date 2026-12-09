@@ -4,13 +4,16 @@
 
 [Open the Ghost Price Census](https://f-lab-jd.github.io/pool-citation-desk/census.html) · [Open the Desk](https://f-lab-jd.github.io/pool-citation-desk/)
 
-**Latest recorded census** (2026-12-09T07:27:18Z, Solana slot 479,315,476, 107 requests, 0 failed):
+**Latest recorded census** (2026-12-09T07:47:23Z, Solana slot 479,321,222, 107 requests, 0 failed):
 
-- 70 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $765.3M of volume between them. That volume cannot be real dollars at depth.
-- On chain, QRL / SOL (reported $41.6M of 24h volume) held 0.00018 SOL in its own vault at finalized slot 479,315,476.
-- 21 of the 25 tokens leading that ranking have no pool that passes a basic activity and depth check (1 trade, $100 volume, $1,000 reserve). CoinGecko lists an aggregate price for 0 of those 21.
-- Ghost prices: 4 of 22 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (24 pools). Worst: a DRIFT pool on meteora at 141× the liquid price.
-- CoinGecko's aggregate price ignored them: for all 3 listed tokens with ghost pools it stayed within 1.3% of the liquid pool.
+- 71 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $772.1M of volume between them. Either that volume was priced off near-zero depth or the pools were drained during the day; either way it is not a figure to quote.
+- On chain, QRL / SOL (reported $41.6M of 24h volume) held 2e-05 SOL in its own vault at finalized slot 479,321,222.
+- 1 top pool reports an average trade above $1M. The largest, ՍЅᎠТ / ՍЅᎠТ (rank #1), reports $998M from 17 trades.
+- 22 of the 25 tokens leading that ranking have no pool that passes a basic activity and depth check (1 trade, $100 volume, $1,000 reserve, average trade under $1M). CoinGecko lists an aggregate price for 0 of those 22.
+- Ghost prices: 3 of 21 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (22 pools). Worst: a DRIFT pool on meteora at 141× the liquid price.
+- CoinGecko's aggregate price ignored them: for all 3 listed tokens with ghost pools it stayed within 0.9% of the liquid pool.
+
+Recorded runs so far: 20261209T072718Z: 70/100 near-empty, $765.3M · 20261209T074723Z: 71/100 near-empty, $772.1M.
 
 ![Ghost Price Census share card](screenshots/09-share-card.png)
 

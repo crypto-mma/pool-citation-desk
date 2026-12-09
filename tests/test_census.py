@@ -55,6 +55,12 @@ class CensusRules(unittest.TestCase):
         self.assertAlmostEqual(t["ghosts"][0]["gap"], 5600.0)
         self.assertAlmostEqual(t["aggregateGap"], 0.2)
 
+    def test_implausible_volume_cannot_be_the_liquid_reference(self):
+        rows = self.sample()
+        rows.insert(0, row(POOLS[3], 0.99, 9, 8, 998_000_000, 1_700_000_000, "meteora-damm-v2"))
+        t = analyze.token_census(MINT, rows, "x")
+        self.assertEqual(t["reference"]["address"], POOLS[0])
+
     def test_no_eligible_pool_means_no_reference(self):
         t = analyze.token_census(MINT, [row(POOLS[2], 57.0, 0, 0, 0, 2000)], "x")
         self.assertEqual(t["status"], "no-liquid-reference")
@@ -66,9 +72,12 @@ class CensusRules(unittest.TestCase):
         script = ("const {classify}=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d)"
                   ".on('end',()=>{const r=classify(process.argv[2],JSON.parse(s));"
                   "console.log(JSON.stringify({ref:r.ref&&r.ref.address,ghosts:r.ghosts.map(g=>g.address)}))})")
-        out = subprocess.run([node, "-e", script, str(ROOT / "static/census.js"), MINT],
-                             input=json.dumps(self.sample()), capture_output=True, text=True, check=True)
-        self.assertEqual(json.loads(out.stdout), {"ref": POOLS[0], "ghosts": [POOLS[2]]})
+        rows = self.sample()
+        rows.insert(0, row(POOLS[3], 0.99, 9, 8, 998_000_000, 1_700_000_000, "meteora-damm-v2"))
+        for sample in (self.sample(), rows):
+            out = subprocess.run([node, "-e", script, str(ROOT / "static/census.js"), MINT],
+                                 input=json.dumps(sample), capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(out.stdout), {"ref": POOLS[0], "ghosts": [POOLS[2]]})
 
     def test_sol_vault_sum_ignores_other_mints(self):
         values = [
