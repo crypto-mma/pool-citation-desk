@@ -118,6 +118,15 @@ code,
   color: var(--sub);
   font-size: 14px;
 }
+.censuslink {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.censuslink + .lang {
+  margin-left: 0;
+}
 .lang {
   margin-left: auto;
   display: flex;
