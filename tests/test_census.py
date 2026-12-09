@@ -1,0 +1,112 @@
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import unittest
+
+from census import analyze, replay
+import server
+
+ROOT = Path(__file__).resolve().parents[1]
+CENSUS = ROOT / "static/census"
+MINT = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+SOL = "So11111111111111111111111111111111111111112"
+
+
+def row(address, price, buys, sells, volume, reserve, dex="orca"):
+    return {
+        "attributes": {
+            "address": address,
+            "name": "SAMO / SOL",
+            "base_token_price_usd": str(price),
+            "transactions": {"h24": {"buys": buys, "sells": sells}},
+            "volume_usd": {"h24": str(volume)},
+            "reserve_in_usd": str(reserve),
+        },
+        "relationships": {
+            "base_token": {"data": {"id": "solana_" + MINT}},
+            "quote_token": {"data": {"id": "solana_" + SOL}},
+            "dex": {"data": {"id": dex}},
+        },
+    }
+
+
+POOLS = [
+    "DpN1dwfsCMPhsrTBpUv9xoU3UjLxR4JPxj6KhjgzaL5A",
+    "7qbRF6YsyGuLUVs6Y1q64bdVrfe4ZcUUz1JRdoVNUJnm",
+    "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+    "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+]
+
+
+class CensusRules(unittest.TestCase):
+    def sample(self):
+        return [
+            row(POOLS[0], 1.00, 50, 50, 20000, 90000),          # liquid reference (largest eligible reserve)
+            row(POOLS[1], 1.004, 10, 10, 500, 5000, "raydium"),   # eligible, agrees
+            row(POOLS[2], 57.0, 0, 0, 0, 2000, "meteora"),         # ghost: 57x, zero trades
+            row(POOLS[3], 1.03, 0, 0, 0, 3000, "meteora"),         # dead but only 3% off: not a ghost
+        ]
+
+    def test_ghost_needs_both_gap_and_no_trading(self):
+        t = analyze.token_census(MINT, self.sample(), "2026-12-09T00:00:00Z", aggregate=1.002)
+        self.assertEqual(t["reference"]["address"], POOLS[0])
+        self.assertEqual([g["address"] for g in t["ghosts"]], [POOLS[2]])
+        self.assertAlmostEqual(t["ghosts"][0]["gap"], 5600.0)
+        self.assertAlmostEqual(t["aggregateGap"], 0.2)
+
+    def test_no_eligible_pool_means_no_reference(self):
+        t = analyze.token_census(MINT, [row(POOLS[2], 57.0, 0, 0, 0, 2000)], "x")
+        self.assertEqual(t["status"], "no-liquid-reference")
+
+    def test_browser_live_check_uses_the_same_rules(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        script = ("const {classify}=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d)"
+                  ".on('end',()=>{const r=classify(process.argv[2],JSON.parse(s));"
+                  "console.log(JSON.stringify({ref:r.ref&&r.ref.address,ghosts:r.ghosts.map(g=>g.address)}))})")
+        out = subprocess.run([node, "-e", script, str(ROOT / "static/census.js"), MINT],
+                             input=json.dumps(self.sample()), capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(out.stdout), {"ref": POOLS[0], "ghosts": [POOLS[2]]})
+
+    def test_sol_vault_sum_ignores_other_mints(self):
+        values = [
+            {"account": {"data": {"parsed": {"info": {"mint": SOL, "tokenAmount": {"uiAmountString": "0.25"}}}}}},
+            {"account": {"data": {"parsed": {"info": {"mint": MINT, "tokenAmount": {"uiAmountString": "999"}}}}}},
+        ]
+        self.assertEqual(analyze.sol_in_vaults(values), 0.25)
+
+
+class RecordedCensus(unittest.TestCase):
+    def test_published_summary_is_recomputed_from_stored_bytes(self):
+        latest = json.loads((CENSUS / "latest.json").read_text())
+        meta = {k: v for k, v in latest["meta"].items() if k != "slot"}
+        again = replay.replay(CENSUS / meta["receipts"], meta)
+        self.assertEqual(json.loads(json.dumps(again)), latest)
+
+    def test_every_receipt_points_to_a_stored_object(self):
+        latest = json.loads((CENSUS / "latest.json").read_text())
+        receipts = json.loads((CENSUS / latest["meta"]["receipts"]).read_text())
+        self.assertEqual(len(receipts), latest["meta"]["requests"])
+        for r in receipts:
+            replay.load(r["raw"])  # raises on a digest mismatch
+            self.assertNotIn("key", r["source"].lower())
+
+    def test_headline_numbers_come_from_the_summary(self):
+        latest = json.loads((CENSUS / "latest.json").read_text())
+        self.assertEqual(latest["headline"], analyze.headline(latest))
+        ghost = f"{latest['price']['tokensWithGhost']} of {latest['price']['tokens']} quotable tokens"
+        self.assertTrue(any(ghost in line for line in latest["headline"]))
+
+    def test_server_serves_census_page_and_data(self):
+        for path in ("/census.html", "/census.js", "/census.css", "/census/latest.json"):
+            code, body, _ = server.route(path, "")
+            self.assertEqual(code, 200, path)
+            self.assertTrue(body)
+        code, _, _ = server.route("/census/../server.py", "")
+        self.assertNotEqual(code, 200)
+
+
+if __name__ == "__main__":
+    unittest.main()

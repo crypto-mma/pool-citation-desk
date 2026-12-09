@@ -1,4 +1,40 @@
-# Pool Citation Desk
+# Pool Citation Desk · Ghost Price Census
+
+**Which Solana prices and volumes are safe to quote?** The **Ghost Price Census** measures it across the market. It ranks Solana pools by reported 24-hour volume, finds the near-empty pools that report millions in "volume", and finds pool prices nobody traded at. It then confirms the flagged pools on Solana mainnet and checks whether CoinGecko's aggregate price was fooled. Every number is recomputed from stored provider bytes with a receipt. The **Desk** turns one reported price into a one-link verdict for a moderator.
+
+[Open the Ghost Price Census](https://f-lab-jd.github.io/pool-citation-desk/census.html) · [Open the Desk](https://f-lab-jd.github.io/pool-citation-desk/)
+
+**Latest recorded census** (2026-12-09T07:27:18Z, Solana slot 479,315,476, 107 requests, 0 failed):
+
+- 70 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $765.3M of volume between them. That volume cannot be real dollars at depth.
+- On chain, QRL / SOL (reported $41.6M of 24h volume) held 0.00018 SOL in its own vault at finalized slot 479,315,476.
+- 21 of the 25 tokens leading that ranking have no pool that passes a basic activity and depth check (1 trade, $100 volume, $1,000 reserve). CoinGecko lists an aggregate price for 0 of those 21.
+- Ghost prices: 4 of 22 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (24 pools). Worst: a DRIFT pool on meteora at 141× the liquid price.
+- CoinGecko's aggregate price ignored them: for all 3 listed tokens with ghost pools it stayed within 1.3% of the liquid pool.
+
+![Ghost Price Census share card](screenshots/09-share-card.png)
+
+## Ghost Price Census (built 9 December 2026)
+
+Who it's for: moderators, newsletter writers and bot builders who repeat "the price" or "the volume" of a Solana token. Next week they can open the page, or paste a mint, before they quote a number.
+
+- **Near-empty pools:** the top 100 Solana pools sorted by `h24_volume_usd_desc`. A pool reporting under $1,000 of reserve is flagged. Order-book markets (Manifest, Phoenix, OpenBook) hold no pooled reserve by design and are excluded. Each SOL-paired flagged pool's own wrapped-SOL vault is read on Solana mainnet. For the first three, the time of their newest transaction signature is read too.
+- **Ghost prices:** two cohorts of tokens. One is the first 25 distinct tokens of that ranking. The other is a fixed list of established Solana tokens, chosen before any run and excluding the Desk's own examples. For each token, every pool on its first page is compared with its liquid pool, meaning its eligible pool with the largest reserve. A ghost is 5%+ away and has zero trades in 24 hours.
+- **CoinGecko as the filter:** each token's CoinGecko aggregate USD price is compared with its liquid pool. This shows whether the aggregate ignored the ghost pools, and whether CoinGecko lists the tokens behind the near-empty pools at all.
+- **Share:** a 1200×675 PNG card, a four-post X thread and an `<iframe>` embed (`census.html?embed=1`) are generated from the same numbers.
+- **Live:** paste any mint under "Check any token now". The browser reads its pools and CoinGecko's aggregate directly and applies the same rules. A test runs the browser code against the Python rules.
+
+Reproduce or refresh it:
+
+```sh
+python3 census/capture.py          # ~8 minutes on the key-free public hosts; writes static/census/
+python3 census/replay.py           # recompute latest.json from the stored bytes, no network
+COINGECKO_API_KEY=... COINGECKO_API_PLAN=pro python3 census/capture.py   # with the hackathon Analyst key
+```
+
+Limits: these are snapshots of the first page of pools only. Reserves are not executable sale proceeds. Huge volume on a near-empty pool shows the figure can't be real money at depth. It does not identify who traded.
+
+## The Desk
 
 A tool for Solana community moderators deciding whether a reported pool price belongs in an announcement. Paste a pool address, compare the same mint across pools, inspect the latest trades, and copy a short verdict with one permanent evidence link. The interface is in English by default; add `?lang=ko` or use the EN/KO switch in the header for Korean (the choice is remembered in a cookie). The copied notice follows the chosen language. Numbers, UTC times and the evidence link are identical in both.
 
@@ -28,7 +64,9 @@ Open [the local app](http://127.0.0.1:8765/). It binds to loopback. Press Ctrl+C
 
 ## How CoinGecko API is used
 
-The pool comparisons use on-chain DEX data. The separate market reference reads CoinGecko’s [token price by contract address](https://docs.coingecko.com/reference/simple-token-price) with the exact Solana mint, USD currency and the provider’s last-update timestamp. Each saved market reference is verified against its SHA-256 receipt and raw bytes. Saved examples and the default live provider use GeckoTerminal. The **CoinGecko Demo** live option calls CoinGecko Onchain directly. Each provider supplies pool detail, first-page token pools and recent trades via its own host. The notice and immutable report identify which provider supplied the observation. On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). The direct option is powered by [CoinGecko API](https://www.coingecko.com/en/api/). [Provider relationship](https://www.geckoterminal.com/dex-api) · [GeckoTerminal API](https://api.geckoterminal.com/docs/index.html) · [Attribution guide](https://brand.coingecko.com/resources/attribution-guide)
+**Census.** CoinGecko data produces both findings. The onchain endpoints are [top pools](https://docs.coingecko.com/reference/top-pools-network) sorted by 24h volume and [pools by token](https://docs.coingecko.com/reference/top-pools-contract-address). They supply prices, 24h trades, volume and reserve. [Token price by contract address](https://docs.coingecko.com/reference/simple-token-price) supplies the aggregate price that each pool is judged against. Without a key, the onchain calls go to the GeckoTerminal public host, which serves the same CoinGecko onchain dataset. With `COINGECKO_API_KEY` and `COINGECKO_API_PLAN=pro|demo` in the environment, every call goes to the CoinGecko API host with the official header. The key never appears in a URL, receipt or file.
+
+**Desk.** The pool comparisons use on-chain DEX data. The separate market reference reads CoinGecko’s [token price by contract address](https://docs.coingecko.com/reference/simple-token-price) with the exact Solana mint, USD currency and the provider’s last-update timestamp. Each saved market reference is verified against its SHA-256 receipt and raw bytes. Saved examples and the default live provider use GeckoTerminal. The **CoinGecko Demo** live option calls CoinGecko Onchain directly. Each provider supplies pool detail, first-page token pools and recent trades via its own host. The notice and immutable report identify which provider supplied the observation. On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). The direct option is powered by [CoinGecko API](https://www.coingecko.com/en/api/). [Provider relationship](https://www.geckoterminal.com/dex-api) · [GeckoTerminal API](https://api.geckoterminal.com/docs/index.html) · [Attribution guide](https://brand.coingecko.com/resources/attribution-guide)
 
 | Live selection | HTTPS GET base | Access |
 | --- | --- | --- |
@@ -47,7 +85,9 @@ A pool qualifies with ≥1 trade, ≥$100 in 24-hour volume and ≥$1,000 in res
 
 ## How Solana is used
 
-Pool accounts and token mints are case-sensitive, 32-byte base58 addresses on Solana mainnet. For each recent trade, the app matches the mint on the from/to side and validates the 64-byte signature before linking to Solana Explorer. Two pools can show the same transaction. In the saved SAMO case, the two 04:44:28 UTC records share one signature. The app reads on-chain observations without connecting a wallet. [Solana accounts](https://solana.com/docs/core/accounts) · [Recorded SAMO transaction](https://explorer.solana.com/tx/5pGb1syT2ThS3Nu6My8sGYxLdpXnN6NDee1tDpBejLXbeiDz3uY3SSxtahPMoVGvbzxGvpwuqo1GvMaB6ZL5eXZf)
+**Census.** For every flagged pool, the app calls `getMultipleAccounts` on Solana mainnet at `finalized` commitment. This proves the account exists and names its owner program, for example PumpSwap AMM, Orca Whirlpool or Meteora DLMM. For SOL-paired near-empty pools it calls `getTokenAccountsByOwner` on the pool to read the wrapped-SOL its vault really holds. For the first three, it calls `getSignaturesForAddress` (limit 100) to show when the empty pool last transacted. Every RPC request and response is stored with its receipt, and the slot is printed on the page.
+
+**Desk.** Pool accounts and token mints are case-sensitive, 32-byte base58 addresses on Solana mainnet. For each recent trade, the app matches the mint on the from/to side and validates the 64-byte signature before linking to Solana Explorer. Two pools can show the same transaction. In the saved SAMO case, the two 04:44:28 UTC records share one signature. The app reads on-chain observations without connecting a wallet. [Solana accounts](https://solana.com/docs/core/accounts) · [Recorded SAMO transaction](https://explorer.solana.com/tx/5pGb1syT2ThS3Nu6My8sGYxLdpXnN6NDee1tDpBejLXbeiDz3uY3SSxtahPMoVGvbzxGvpwuqo1GvMaB6ZL5eXZf)
 
 ## Evidence and scope
 
@@ -67,12 +107,16 @@ All app URLs are relative, so the desk works under a sub-path (for example `http
 
 The working desk was built on 2–3 December KST. On 4 December KST the interface became English-first with a Korean switch, and the evidence page was rewritten as a bilingual receipt. It adds mint-side comparison and trade deduplication, three evidence-based replays, live lookups, partial-response handling, a one-link moderator notice, immutable observation pages, a direct CoinGecko Demo provider and a WSGI entry point with a configurable permanent store. Source market snapshots were collected on 2 December UTC. Zero real users participated. Changes in moderation time and accuracy have not been measured.
 
+On 9 December KST the Ghost Price Census was added. It includes `census/` for capture, pure analysis and offline replay, `static/census.*`, `tests/test_census.py`, the Solana RPC checks, and the share card, thread, embed and live check.
+
 ## Screens
 
-| SAMO · reported price and moderator notice | BONK · comparison across active pools |
+| Census · headline and key figures | Census · near-empty pools confirmed on chain |
 | --- | --- |
-| ![SAMO saved observation in English](screenshots/01-samo.png) | ![BONK saved observation in English](screenshots/02-bonk.png) |
+| ![Ghost Price Census headline](screenshots/06-census.png) | ![Near-empty pools with on-chain vault balances](screenshots/07-census-proof.png) |
 
-![Timestamped evidence receipt for the SAMO observation](screenshots/05-evidence.png)
+| Census · ghost prices | Desk · timestamped evidence receipt |
+| --- | --- |
+| ![Ghost prices table](screenshots/08-census-ghosts.png) | ![Timestamped evidence receipt for the SAMO observation](screenshots/05-evidence.png) |
 
 On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). Market reference powered by [CoinGecko API](https://www.coingecko.com/en/api).
