@@ -87,6 +87,30 @@ class CensusRules(unittest.TestCase):
         self.assertEqual(analyze.sol_in_vaults(values), 0.25)
 
 
+class CaptureGate(unittest.TestCase):
+    def recorder(self, statuses):
+        from census import capture
+        rec = capture.Recorder(capture.Provider())
+        rec.receipts = [dict(kind=k, http=h) for k, h in statuses]
+        return capture, rec
+
+    def test_incomplete_ranking_is_skipped_not_published(self):
+        capture, rec = self.recorder([("top-pools", 200)] * 4 + [("top-pools", 429)])
+        with self.assertRaises(capture.Skip):
+            capture.gate(rec, [(i, {}) for i in range(80)])
+
+    def test_too_many_failed_requests_is_skipped(self):
+        capture, rec = self.recorder([("top-pools", 200)] * 5 + [("token-pools", 429)] * 20 + [("token-pools", 200)] * 20)
+        with self.assertRaises(capture.Skip):
+            capture.gate(rec, [(i, {}) for i in range(100)])
+
+    def test_healthy_run_passes_and_nothing_is_written_before_flush(self):
+        capture, rec = self.recorder([("top-pools", 200)] * 5 + [("token-pools", 200)] * 40 + [("token-pools", 429)] * 3)
+        capture.gate(rec, [(i, {}) for i in range(100)])
+        name = rec.store(b'{"probe": true}')
+        self.assertFalse((CENSUS / "objects" / name).exists())
+
+
 class RecordedCensus(unittest.TestCase):
     def test_published_summary_is_recomputed_from_stored_bytes(self):
         latest = json.loads((CENSUS / "latest.json").read_text())

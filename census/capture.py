@@ -85,19 +85,34 @@ class Provider:
             self.pause = 3.2
 
 
+# A run is published only if it passes this gate; otherwise nothing it fetched is
+# written and the attempt is logged in skipped.json. No partial or invented values.
+MAX_FAILED_SHARE = 0.15
+SKIPPED = OUT / "skipped.json"
+
+
+class Skip(Exception):
+    pass
+
+
 class Recorder:
     def __init__(self, provider):
         self.provider = provider
         self.receipts = []
-        (OUT / "objects").mkdir(parents=True, exist_ok=True)
+        self.pending = {}
 
     def store(self, body):
         name = sha256(body).hexdigest() + ".json"
-        file = OUT / "objects" / name
-        if file.exists() and file.read_bytes() != body:
-            raise ValueError("Conflicting immutable object")
-        file.write_bytes(body)
+        self.pending[name] = body
         return name
+
+    def flush(self):
+        (OUT / "objects").mkdir(parents=True, exist_ok=True)
+        for name, body in self.pending.items():
+            file = OUT / "objects" / name
+            if file.exists() and file.read_bytes() != body:
+                raise ValueError("Conflicting immutable object")
+            file.write_bytes(body)
 
     def fetch(self, kind, url, data=None, keyed=True, retry=True):
         headers = {"Accept": "application/json", "User-Agent": "PoolCitationDesk-Census/1"}
@@ -131,10 +146,42 @@ class Recorder:
             return status, None
 
 
+def gate(rec, top_rows):
+    top = [r for r in rec.receipts if r["kind"] == "top-pools"]
+    if len(top) != TOP_PAGES or any(r["http"] != 200 for r in top) or len(top_rows) < TOP_PAGES * 20:
+        raise Skip(f"top-pools ranking incomplete: HTTP {[r['http'] for r in top]}, {len(top_rows)} rows")
+    failed = sum(r["http"] != 200 for r in rec.receipts)
+    if failed > MAX_FAILED_SHARE * len(rec.receipts):
+        raise Skip(f"{failed} of {len(rec.receipts)} requests failed (limit {MAX_FAILED_SHARE:.0%})")
+
+
+def log_skip(started, rec, reason):
+    entries = json.loads(SKIPPED.read_text()) if SKIPPED.exists() else []
+    statuses = {}
+    for r in rec.receipts:
+        statuses[str(r["http"])] = statuses.get(str(r["http"]), 0) + 1
+    entries.append(dict(startedAt=started, stoppedAt=instant(), reason=reason,
+                        requests=len(rec.receipts), statuses=statuses))
+    SKIPPED.write_text(json.dumps(entries, indent=1) + "\n")
+
+
 def main():
     provider = Provider()
     rec = Recorder(provider)
     started = instant()
+    try:
+        run(provider, rec, started)
+    except Skip as exc:
+        log_skip(started, rec, str(exc))
+        print("SKIPPED:", exc)
+        sys.exit(3)
+    except Exception as exc:  # network shapes we did not expect: log, publish nothing
+        log_skip(started, rec, f"{type(exc).__name__}: {exc}"[:300])
+        print("SKIPPED after error:", type(exc).__name__)
+        sys.exit(3)
+
+
+def run(provider, rec, started):
     top_rows, leaders = [], []
     for page in range(1, TOP_PAGES + 1):
         status, data = rec.fetch("top-pools", f"{provider.onchain}/pools?page={page}&sort=h24_volume_usd_desc")
@@ -166,6 +213,7 @@ def main():
         t["http"] = status
         tokens.append(t)
         print(cohort[:11].ljust(11), mint[:8], status, s2, t["status"], len(t["ghosts"]), "ghosts")
+    gate(rec, top_rows)
     flagged = []
     preview = analyze.summarize(top_rows, tokens, {}, {})
     for g in preview["price"]["worst"]:
@@ -201,18 +249,24 @@ def main():
                                "params": [p["address"], {"limit": 100, "commitment": "finalized"}]}).encode()
             rec.fetch("solana-signatures", RPC, data=body, keyed=False)
         vault_reads += 1
+    gate(rec, top_rows)
     run_id = started.replace(":", "").replace("-", "")
     meta = dict(run=run_id, startedAt=started, finishedAt=instant(), provider=provider.label,
                 slot=slot, requests=len(rec.receipts),
                 failed=sum(r["http"] != 200 for r in rec.receipts),
                 receipts=f"runs/{run_id}.json")
+    rec.flush()
     (OUT / "runs").mkdir(exist_ok=True)
     run_file = OUT / "runs" / f"{run_id}.json"
     run_file.write_text(json.dumps(rec.receipts, indent=1) + "\n")
     meta.pop("slot")
-    summary = replay.replay(run_file, meta)
-    if summary["meta"].get("slot") != slot:
-        raise ValueError("Replay disagrees with the live run")
+    try:
+        summary = replay.replay(run_file, meta)
+        if summary["meta"].get("slot") != slot:
+            raise ValueError("Replay disagrees with the live run")
+    except Exception:
+        run_file.unlink()  # never leave a run that the published summary can't reproduce
+        raise
     staged = OUT / "latest.new"
     staged.write_text(json.dumps(summary, indent=1, allow_nan=False) + "\n")
     staged.replace(OUT / "latest.json")

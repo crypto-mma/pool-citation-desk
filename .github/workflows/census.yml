@@ -1,0 +1,97 @@
+name: Ghost Price Census
+
+# Every 4 hours: capture a census run, verify it, record it on main and publish Pages.
+# Key-free by default. If the repository secret COINGECKO_API_KEY exists, capture.py
+# sends it only as CoinGecko's official header (plan from the variable
+# COINGECKO_API_PLAN, default "pro"); it is never printed, stored or committed.
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: census
+  cancel-in-progress: false
+
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Capture census run
+        id: capture
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_API_PLAN: ${{ vars.COINGECKO_API_PLAN || 'pro' }}
+        run: |
+          set +e
+          python3 -u census/capture.py
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 3 ]; then
+            echo "::warning::Census run skipped; the reason is logged in static/census/skipped.json"
+          elif [ "$code" != 0 ]; then
+            exit "$code"
+          fi
+
+      - name: Verify the published summary against stored bytes
+        run: python3 -m unittest discover -s tests
+
+      - name: Record on main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898019+github-actions[bot]@users.noreply.github.com"
+          git add static/census
+          if git diff --cached --quiet; then
+            echo "Nothing to record."
+            exit 0
+          fi
+          if [ "${{ steps.capture.outputs.code }}" = 0 ]; then
+            msg="Census run $(python3 -c 'import json; print(json.load(open("static/census/latest.json"))["meta"]["run"])')"
+          else
+            msg="Census run skipped (logged in skipped.json)"
+          fi
+          git commit -q -m "$msg"
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Publish GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site="$RUNNER_TEMP/site"
+          python3 deployment/pages/build.py --output "$site" --previous gh-pages
+          rsync -a --delete --exclude .git "$site/" gh-pages/
+          cd gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898019+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Pages already current."
+            exit 0
+          fi
+          git commit -q -m "Publish census (source $(git -C .. rev-parse --short HEAD))"
+          git push -q origin HEAD:gh-pages
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent || echo "::notice::Pages build request not accepted; the branch push still triggers a build."

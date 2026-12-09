@@ -466,7 +466,7 @@ def route(path, query, cookie=""):
     if path in ("/app.js", "/style.css", "/strings.js", "/raw.html", "/raw.js"):
         file = ROOT / "static" / path[1:]
     elif path in ("/census.html", "/census.js", "/census.css") or re.fullmatch(
-            r"/census/(?:latest\.json|runs/[0-9TZ]+\.json|objects/[0-9a-f]{64}\.json)", path):
+            r"/census/(?:latest\.json|skipped\.json|runs/[0-9TZ]+\.json|objects/[0-9a-f]{64}\.json)", path):
         file = ROOT / "static" / path[1:]
     elif re.fullmatch(r"/market-reference/(?:reader\.js|manifest\.json|[0-9a-f]{64}\.json)", path):
         file = ROOT / "static" / path[1:]

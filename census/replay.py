@@ -29,7 +29,8 @@ def history(folder=OUT):
     rows = []
     for run in sorted((folder / "runs").glob("*.json")):
         s = replay(run, {"run": run.stem}, folder, with_history=False)
-        rows.append(dict(run=run.stem, thinPools=s["volume"]["thinPools"], pools=s["volume"]["pools"],
+        first = json.loads(run.read_text())[0]
+        rows.append(dict(run=run.stem, startedAt=first["startedAt"], thinPools=s["volume"]["thinPools"], pools=s["volume"]["pools"],
                          thinUsd=s["volume"]["thinUsd"], tokens=s["price"]["tokens"],
                          tokensWithGhost=s["price"]["tokensWithGhost"], ghostPools=s["price"]["ghostPools"]))
     return rows

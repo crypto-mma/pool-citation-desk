@@ -89,6 +89,19 @@
   background: var(--tint);
   color: var(--ink);
 }
+.trendcharts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.trendcharts figure {
+  margin: 0;
+}
+.trendcharts figcaption {
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
 .census h2 {
   font-size: 20px;
   margin: 0 0 6px;
