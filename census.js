@@ -104,7 +104,7 @@ function render() {
     [
       [`${v.thinPools}/${v.pools}`, `top pools by reported volume hold under $1K`, true],
       [usd(v.thinUsd), "24h volume reported by those near-empty pools", true],
-      [`${data.leaders.unquotable}/${data.leaders.tokens}`, "volume-leader tokens with no pool passing a basic depth check", true],
+      [`${data.leaders.unquotable}/${data.leaders.tokens}`, "volume-leader tokens with no pool passing a basic depth check" + (data.leaders.unmeasured ? ` (${data.leaders.unmeasured} unreadable, left out)` : ""), true],
       [`${data.leaders.unquotableListed}/${data.leaders.unquotable}`, "of those listed with a CoinGecko aggregate price", false],
       [`${p.tokensWithGhost}/${p.tokens}`, "quotable tokens with a ghost price (5%+ off, 0 trades)", false],
     ]
@@ -198,7 +198,7 @@ function thread() {
   const t = v.worst.find((r) => r.account?.solVault != null) || v.worst[0];
   return [
     `1/ ${v.thinPools} of the top ${v.pools} Solana pools by reported 24h volume hold under $1K. Together they report ${usd(v.thinUsd)} of "volume". Census of ${meta.startedAt.slice(0, 10)}, data by @coingecko_api.`,
-    `2/ Example: ${t.name} reports ${usd(t.volume)} in 24h. Its own SOL vault on Solana held ${t.account?.solVault != null ? t.account.solVault.toPrecision(2) + " SOL" : "unknown"} at slot ${meta.slot?.toLocaleString("en-US")}. Huge volume, nothing at stake.`,
+    `2/ Example: ${t.name} reports ${usd(t.volume)} in 24h. Its own SOL vault on Solana held ${t.account?.solVault != null ? t.account.solVault.toPrecision(2) + " SOL" : "unknown"} at slot ${(t.account?.vaultSlot ?? meta.slot)?.toLocaleString("en-US")}. Huge volume, nothing at stake.`,
     `3/ Ghost prices: ${p.tokensWithGhost} of ${p.tokens} quotable tokens have a pool quoting ${GHOST_GAP}%+ off the liquid pool with zero trades in 24h. Worst: ${w.symbol} on ${w.dex}, ${gapText(w.gap, w.price, w.reference)} the liquid price.`,
     `4/ ${data.leaders.unquotable} of the ${data.leaders.tokens} tokens leading that ranking have no pool passing a basic depth check; CoinGecko prices ${data.leaders.unquotableListed} of them. Where ghosts exist, its aggregate stayed within ${data.aggregate.ghostTokensMaxGap?.toFixed(1)}% of the liquid pool. Quote the aggregate. Receipts: ${pageUrl()} @superteam`,
   ].join("\n\n");
