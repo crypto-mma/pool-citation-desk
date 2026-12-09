@@ -4,16 +4,18 @@
 
 [Open the Ghost Price Census](https://f-lab-jd.github.io/pool-citation-desk/census.html) · [Open the Desk](https://f-lab-jd.github.io/pool-citation-desk/)
 
-**Latest recorded census** (2026-12-09T07:47:23Z, Solana slot 479,321,222, 107 requests, 0 failed):
+**Latest recorded census at the time of writing** (2026-12-09T11:59:56Z, Solana slot 479,394,540, 107 requests, 1 failed). The page always shows the newest published run:
 
-- 71 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $772.1M of volume between them. Either that volume was priced off near-zero depth or the pools were drained during the day; either way it is not a figure to quote.
-- On chain, QRL / SOL (reported $41.6M of 24h volume) held 2e-05 SOL in its own vault at finalized slot 479,321,222.
-- 1 top pool reports an average trade above $1M. The largest, ՍЅᎠТ / ՍЅᎠТ (rank #1), reports $998M from 17 trades.
-- 22 of the 25 tokens leading that ranking have no pool that passes a basic activity and depth check (1 trade, $100 volume, $1,000 reserve, average trade under $1M). CoinGecko lists an aggregate price for 0 of those 22.
-- Ghost prices: 3 of 21 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (22 pools). Worst: a DRIFT pool on meteora at 141× the liquid price.
-- CoinGecko's aggregate price ignored them: for all 3 listed tokens with ghost pools it stayed within 0.9% of the liquid pool.
+- 73 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $755.4M of volume between them. Either that volume was priced off near-zero depth or the pools were drained during the day; either way it is not a figure to quote.
+- On chain, QRL / SOL (reported $41.6M of 24h volume) held 0.00012 SOL in its own vault at finalized slot 479,394,540.
+- 1 top pool reports an average trade above $1M. The largest, ՍЅᎠТ / ՍЅᎠТ (rank #1), reports $954M from 16 trades.
+- 21 of the 25 tokens leading that ranking have no pool that passes a basic activity and depth check (1 trade, $100 volume, $1,000 reserve, average trade under $1M). CoinGecko lists an aggregate price for 0 of those 21.
+- Ghost prices: 3 of 22 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (23 pools). Worst: a DRIFT pool on meteora at 147× the liquid price.
+- CoinGecko's aggregate price ignored them: for all 3 listed tokens with ghost pools it stayed within 2.6% of the liquid pool.
 
-Recorded runs so far: 20261209T072718Z: 70/100 near-empty, $765.3M · 20261209T074723Z: 71/100 near-empty, $772.1M.
+A GitHub Actions job (`.github/workflows/census.yml`) captures a new run every 4 hours with the repository's `GITHUB_TOKEN` only, replays it, runs the tests, commits it as `github-actions[bot]` and republishes Pages. If the providers fail (incomplete ranking or more than 15% failed requests), nothing is published and the attempt is logged in `static/census/skipped.json`. The page's "Run by run" charts show every published run.
+
+Published runs when this README was written: 20261209T072718Z: 70/100 near-empty, $765.3M, 22 ghost pools · 20261209T074723Z: 71/100 near-empty, $772.1M, 22 ghost pools · 20261209T115956Z: 73/100 near-empty, $755.4M, 23 ghost pools.
 
 ![Ghost Price Census share card](screenshots/09-share-card.png)
 
@@ -24,7 +26,7 @@ Who it's for: moderators, newsletter writers and bot builders who repeat "the pr
 - **Near-empty pools:** the top 100 Solana pools sorted by `h24_volume_usd_desc`. A pool reporting under $1,000 of reserve is flagged. Order-book markets (Manifest, Phoenix, OpenBook) hold no pooled reserve by design and are excluded. Each SOL-paired flagged pool's own wrapped-SOL vault is read on Solana mainnet. For the first three, the time of their newest transaction signature is read too.
 - **Ghost prices:** two cohorts of tokens. One is the first 25 distinct tokens of that ranking. The other is a fixed list of established Solana tokens, chosen before any run and excluding the Desk's own examples. For each token, every pool on its first page is compared with its liquid pool, meaning its eligible pool with the largest reserve. A ghost is 5%+ away and has zero trades in 24 hours.
 - **CoinGecko as the filter:** each token's CoinGecko aggregate USD price is compared with its liquid pool. This shows whether the aggregate ignored the ghost pools, and whether CoinGecko lists the tokens behind the near-empty pools at all.
-- **Share:** a 1200×675 PNG card, a four-post X thread and an `<iframe>` embed (`census.html?embed=1`) are generated from the same numbers.
+- **Share:** a 1200×675 PNG card, a four-post X thread and an `<iframe>` embed (`census.html?embed=1`) are generated from the same numbers. The embed loads `latest.json` on every view, so it shows each new published run.
 - **Live:** paste any mint under "Check any token now". The browser reads its pools and CoinGecko's aggregate directly and applies the same rules. A test runs the browser code against the Python rules.
 
 Reproduce or refresh it:
