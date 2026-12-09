@@ -90,7 +90,7 @@ function renderTrend(skipped) {
   if (h.length < 3) return;
   $("trendSection").hidden = false;
   const first = h[0], last = h[h.length - 1];
-  $("trendNote").textContent = `${h.length} published runs from ${first.startedAt?.replace("T", " ").slice(0, 16)} to ${last.startedAt?.replace("T", " ").slice(0, 16)} UTC, captured every 4 hours by a scheduled job.${skipped.length ? ` ${skipped.length} attempt${skipped.length === 1 ? " was" : "s were"} skipped because the providers failed; nothing from a skipped attempt is shown.` : ""} Near-empty top pools: ${Math.min(...h.map((r) => r.thinPools))}–${Math.max(...h.map((r) => r.thinPools))} of ${last.pools} per run.`;
+  $("trendNote").textContent = `${h.length} published runs from ${first.startedAt?.replace("T", " ").slice(0, 16)} to ${last.startedAt?.replace("T", " ").slice(0, 16)} UTC. New runs come from a job scheduled every 4 hours; a run that fails is skipped, not published.${skipped.length ? ` ${skipped.length} attempt${skipped.length === 1 ? " was" : "s were"} skipped because the providers failed; nothing from a skipped attempt is shown.` : ""} Near-empty top pools: ${Math.min(...h.map((r) => r.thinPools))}–${Math.max(...h.map((r) => r.thinPools))} of ${last.pools} per run.`;
   $("trendVolume").innerHTML = columns(h, (r) => r.thinUsd, (r) => usd(r.thinUsd), "var(--ghost)");
   $("trendGhosts").innerHTML = columns(h, (r) => r.ghostPools, (r) => String(r.ghostPools), "var(--depth)");
 }
