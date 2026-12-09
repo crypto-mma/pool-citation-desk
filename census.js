@@ -67,6 +67,34 @@ function bars(rows, { width = 720, label, value, max, color, note }) {
   return `<svg viewBox="0 0 ${width} ${rows.length * h + 4}" role="img">${body}</svg>`;
 }
 
+function columns(rows, value, label, color) {
+  const w = 480, h = 150, top = 18, base = 122;
+  const max = Math.max(...rows.map(value), 1);
+  const step = w / rows.length;
+  const bw = Math.min(36, step * 0.6);
+  const body = rows
+    .map((r, i) => {
+      const bh = Math.max(1, ((base - top) * value(r)) / max);
+      const x = i * step + (step - bw) / 2;
+      const when = r.startedAt ? r.startedAt.slice(5, 16).replace("T", " ") : r.run;
+      return `<rect x="${x}" y="${base - bh}" width="${bw}" height="${bh}" rx="2" fill="${color}"><title>${esc(when)} UTC: ${esc(label(r))}</title></rect>
+        <text x="${x + bw / 2}" y="${base - bh - 4}" text-anchor="middle" class="muted">${esc(label(r))}</text>
+        ${rows.length <= 8 || i % Math.ceil(rows.length / 8) === 0 ? `<text x="${x + bw / 2}" y="${base + 16}" text-anchor="middle" class="muted">${esc(when.slice(6))}</text>` : ""}`;
+    })
+    .join("");
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${body}<line x1="0" x2="${w}" y1="${base}" y2="${base}" stroke="var(--line)"></line></svg>`;
+}
+
+function renderTrend(skipped) {
+  const h = data.history || [];
+  if (h.length < 3) return;
+  $("trendSection").hidden = false;
+  const first = h[0], last = h[h.length - 1];
+  $("trendNote").textContent = `${h.length} published runs from ${first.startedAt?.replace("T", " ").slice(0, 16)} to ${last.startedAt?.replace("T", " ").slice(0, 16)} UTC, captured every 4 hours by a scheduled job.${skipped.length ? ` ${skipped.length} attempt${skipped.length === 1 ? " was" : "s were"} skipped because the providers failed; nothing from a skipped attempt is shown.` : ""} Near-empty top pools: ${Math.min(...h.map((r) => r.thinPools))}–${Math.max(...h.map((r) => r.thinPools))} of ${last.pools} per run.`;
+  $("trendVolume").innerHTML = columns(h, (r) => r.thinUsd, (r) => usd(r.thinUsd), "var(--ghost)");
+  $("trendGhosts").innerHTML = columns(h, (r) => r.ghostPools, (r) => String(r.ghostPools), "var(--depth)");
+}
+
 function render() {
   const { meta, volume: v, price: p, aggregate: a } = data;
   $("run").textContent = `Recorded ${meta.startedAt.replace("T", " ").replace("Z", " UTC")} · ${meta.requests} requests, ${meta.failed} failed · Solana slot ${meta.slot?.toLocaleString("en-US") ?? "unknown"}`;
@@ -132,7 +160,7 @@ function render() {
 
   $("method").textContent = `Source: ${meta.provider}, plus CoinGecko /simple/token_price and Solana mainnet RPC. Run ${meta.run}, ${meta.startedAt} to ${meta.finishedAt}. Every response was stored byte for byte with a receipt; the numbers above are recomputed from those bytes by census/replay.py, and the test suite checks they match.`;
   if (data.history?.length > 1)
-    $("method").textContent += " Earlier runs: " + data.history.map((h) => `${h.run}: ${h.thinPools}/${h.pools} near-empty, ${h.tokensWithGhost}/${h.tokens} tokens with ghosts`).join(" · ") + ".";
+    $("method").textContent += ` Published runs so far: ${data.history.length}; every one is replayed from its own receipts when the summary is rebuilt.`;
   $("evidence").innerHTML = `Evidence: ${link("./census/" + meta.receipts, "all " + meta.requests + " request receipts (URL, UTC time, HTTP status, SHA-256 of the raw body)")} · ${link("./census/latest.json", "summary JSON")}`;
 }
 
@@ -307,10 +335,16 @@ async function live(event) {
 
 async function boot() {
   try {
-    const res = await fetch("./census/latest.json");
+    const res = await fetch("./census/latest.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     data = await res.json();
     render();
+    let skipped = [];
+    try {
+      const sk = await fetch("./census/skipped.json", { cache: "no-cache" });
+      if (sk.ok) skipped = await sk.json();
+    } catch {}
+    if (!embed) renderTrend(Array.isArray(skipped) ? skipped : []);
   } catch (err) {
     $("run").textContent = "The recorded census could not be loaded (" + err.message + ").";
     return;

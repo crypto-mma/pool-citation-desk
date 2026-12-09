@@ -31,6 +31,15 @@
 
       <section class="tiles" id="tiles" aria-label="Key figures"></section>
 
+      <section class="trend" id="trendSection" aria-labelledby="h-trend" hidden>
+        <h2 id="h-trend">Run by run</h2>
+        <p class="sub" id="trendNote"></p>
+        <div class="trendcharts">
+          <figure><figcaption>24h volume reported by near-empty top pools</figcaption><div id="trendVolume" class="chart"></div></figure>
+          <figure><figcaption>Ghost-price pools found</figcaption><div id="trendGhosts" class="chart"></div></figure>
+        </div>
+      </section>
+
       <section class="share" aria-label="Share">
         <button class="btn primary" type="button" id="card">Download share card (PNG)</button>
         <button class="btn ghostbtn" type="button" id="thread">Copy X thread</button>
