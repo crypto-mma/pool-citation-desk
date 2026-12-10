@@ -1,8 +1,8 @@
-# Demo script (`pool-citation-final-1080p.mp4`, 2:47, English captions)
+# Demo script (2:47, 1080p, English narration and captions)
 
-- **Final video file:** `pool-citation-final-1080p.mp4` (2:47, 1920×1080, 30 fps, H.264 High, burned-in English captions, silent AAC track; no voice-over and no music). A clean cut without burned captions (`pool-citation-final-1080p-nocaps.mp4`) and matching `pool-citation-final-1080p.en.srt` (21 cues) are packaged alongside it for YouTube/Loom.
-- **Public YouTube URL:** `<INSERT_FINAL_YOUTUBE_URL>`
-- **Recorded census run:** `20261210T032208Z` (`2026-12-10 03:22:08 UTC`, 107 requests, 0 failed, Solana slot `479,650,455`, 4 published runs so far).
+- **Final video:** 2:47, 1920x1080, 30 fps, H.264 High, ElevenLabs jd-ko English narration, calm background music, and burned-in English captions (`pool-citation-final-1080p.en.srt`, 21 cues).
+- **Public YouTube URL:** https://youtu.be/6UL1I-K9D5k
+- **Recorded census run:** `20261210T032208Z` (`2026-12-10 03:22:08 UTC`, 107 requests, 0 failed, Solana slot `479,650,455`, 4 published runs at recording time; subsequent runs including the authenticated CoinGecko Analyst key run `20261210T091308Z` appear automatically on the live site).
 
 Every figure in the captions and data cards is asserted against `static/census/latest.json` and the live page text logged during recording (`2026-12-10 04:41 UTC`). When a newer run is published, regenerate the cards and recording rather than editing numbers by hand.
 
@@ -24,4 +24,4 @@ Every figure in the captions and data cards is asserted against `static/census/l
 - **Live product recording (2:20 of 2:47, 84% of runtime):** public GitHub Pages URLs (`https://f-lab-jd.github.io/pool-citation-desk/census.html` and `https://f-lab-jd.github.io/pool-citation-desk/?lang=en`), captured with headless Chromium via Playwright at `1280×720` CSS px ×3 DPR (3840×2160 frames), light mode, `en-US`, UTC. No `127.0.0.1` URL appears. Recording frames carry `Live site · recorded 2026-12-10 04:41 UTC`; Explorer frames carry `Solana Explorer · live at recording time`.
 - **Opening hook (0:00–0:07.8):** Veo 3.1 Lite 1080p clip of a drained swimming pool, labelled `AI-generated scene (Veo 3.1)` on screen; native audio stripped. Contains no UI, text, or numbers.
 - **Data cards & composition:** typeset directly from `static/census/latest.json` (run `20261210T032208Z`) in Python/PIL and assembled with `ffmpeg` (x264 CRF 18, `yuv420p`, `faststart`). Highlight markers on the raw JSON files match verified substrings and SHA-256 digests checked before recording.
-- **Audio & captions:** no synthetic voice and no music; silent AAC track included for social-platform compatibility. English captions are burned into `pool-citation-final-1080p.mp4` and provided separately in `pool-citation-final-1080p.en.srt` alongside `pool-citation-final-1080p-nocaps.mp4`.
+- **Audio and captions:** ElevenLabs jd-ko English narration mixed with calm background music, plus burned-in English captions matched to `pool-citation-final-1080p.en.srt` (21 cues).
