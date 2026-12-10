@@ -5,12 +5,14 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="description" content="Check whether a reported Solana pool price is safe to quote, with one evidence link." />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
     <title data-t="docTitle">Pool Citation Desk · Check a reported Solana pool price</title>
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
     <script defer src="./strings.js"></script>
     <script defer src="./market-reference/reader.js"></script>
@@ -20,10 +22,13 @@
     <header class="top">
       <div class="wrap top-in">
         <a href="./" class="name" data-t="appName">Pool Citation Desk</a>
-        <span class="tagline" data-t="tagline">Check a reported Solana pool price before you quote it.</span>
-        <a href="./census.html" class="censuslink" data-t="censusLink">Census</a>
+        <nav class="pages" aria-label="Pages">
+          <a href="./" aria-current="page" data-t="deskLink">Desk</a>
+          <a href="./census.html" data-t="censusLink">Census</a>
+        </nav>
         <nav class="lang" aria-label="Language" data-ta="aria-label:langNav">
           <a href="?lang=en" data-lang="en" hreflang="en" lang="en" title="English">EN</a>
+          <span class="lang-sep" aria-hidden="true">·</span>
           <a href="?lang=ko" data-lang="ko" hreflang="ko" lang="ko" title="한국어">KO</a>
         </nav>
       </div>
@@ -49,7 +54,7 @@
             <option value="base" data-t="sideBase">Base token</option>
             <option value="quote" data-t="sideQuote">Quote token</option>
           </select>
-          <button class="btn" type="submit" data-t="check">Check</button>
+          <button class="btn primary" type="submit" data-t="check">Check</button>
         </div>
         <div class="options">
           <fieldset class="mode" id="modeSet">
@@ -60,8 +65,11 @@
           <p class="cases">
             <span data-t="casesLabel">Saved cases</span>
             <button type="button" class="case" data-case="SAMO">SAMO</button>
+            <span class="case-sep" aria-hidden="true">·</span>
             <button type="button" class="case" data-case="BONK">BONK</button>
+            <span class="case-sep" aria-hidden="true">·</span>
             <button type="button" class="case" data-case="MOTHER">MOTHER</button>
+            <span class="case-sep" aria-hidden="true">·</span>
             <button type="button" class="case" data-case="WEN/SAMO" data-t="casePartial">Archived 429</button>
           </p>
           <span id="status" class="status" role="status" data-t="statusStart">Opening saved observations…</span>
@@ -82,8 +90,16 @@
         </p>
       </details>
     </main>
-    <footer class="wrap foot">
-      <span id="credit">On-chain data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a></span>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span id="credit">On-chain data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a></span>
+        <span aria-hidden="true">·</span>
+        <a href="./census.html" data-t="censusLink">Census</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://youtu.be/6UL1I-K9D5k" target="_blank" rel="noopener">Demo video (2:47)</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/f-lab-jd/pool-citation-desk" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </footer>
   </body>
 </html>

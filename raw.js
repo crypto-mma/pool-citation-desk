@@ -8,7 +8,7 @@ const cookie = (document.cookie.match(/(?:^|;\s*)pool_desk_lang=(en|ko)(?:;|$)/)
 let lang = pick(params.get("lang")) || pick(cookie) || "en";
 const t = (key, vars = {}) => (STRINGS[lang][key] ?? STRINGS.en[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
-const clock = at => at ? String(at).replace("T", " ").replace(/(\.\d+)?Z$/, "") : "—";
+const clock = at => at ? String(at).replace("T", " ").replace(/(\.\d+)?Z$/, "") : "-";
 const NAME = /^[0-9a-f]{64}\.(json|txt|capture)$/;
 const file = NAME.test(params.get("file") || "") ? params.get("file") : null;
 const receipt = NAME.test(params.get("receipt") || "") ? params.get("receipt") : null;
@@ -49,7 +49,7 @@ function render() {
   const rows = [];
   if (meta) {
     rows.push([t("rawUrl"), '<a class="url" href="' + esc(meta.url) + '">' + esc(meta.url) + '</a>']);
-    rows.push([t("rawHttp"), '<span class="' + (String(meta.http) === "200" ? "" : "hold") + '">' + esc(meta.http ?? "—") + '</span>']);
+    rows.push([t("rawHttp"), '<span class="' + (String(meta.http) === "200" ? "" : "hold") + '">' + esc(meta.http ?? "-") + '</span>']);
     rows.push([t("rawStart"), esc(clock(meta.start))]);
     rows.push([t("rawEnd"), esc(clock(meta.end))]);
   }
