@@ -26,7 +26,7 @@ Repeated builds use the checked-in market reference, never the live network. The
 
 ## Publish after the private HTML has been sent
 
-Destination: https://f-lab-jd.github.io/pool-citation-desk/. Scope: branch `gh-pages` of `f-lab-jd/pool-citation-desk`, source path `/`. No production account, billing or custom domain is involved. The repository `main` holds reviewed source, including the assets from DESIGNER. Push only the confirmed English release. Never push the private review HTML or QA workspace to either branch.
+Destination: https://crypto-mma.github.io/pool-citation-desk/. Scope: branch `gh-pages` of `crypto-mma/pool-citation-desk`, source path `/`. No production account, billing or custom domain is involved. The repository `main` holds reviewed source, including the assets from DESIGNER. Push only the confirmed English release. Never push the private review HTML or QA workspace to either branch.
 
 1. Check out the previous `gh-pages` release into a separate private temporary working directory, if it already exists. For a first release, initialize an empty Git checkout with initial branch `gh-pages` and set origin to this project only.
 2. Build into a second, clean directory using `build.py --output <new-directory>`. If the previous branch exists, add `--previous <old-directory>`, so all historic content-addressed reports and source objects carry forward with digest validation.

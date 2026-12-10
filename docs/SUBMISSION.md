@@ -3,10 +3,10 @@
 Paste each answer into the matching field. Figures below match census run `20261210T091308Z` (`2026-12-10 09:13:08 UTC`, 5 published runs, authenticated `CoinGecko API (pro key)`, GitHub Actions run `48512244486`, commit `5a1a0b0`). The 2:47 demo video was recorded live against run 4 (`20261210T032208Z`), and the live site continues to add a new run every 4 hours. Before pasting, refresh the headline figures from `static/census/latest.json` if a newer run has been published.
 
 **Live URL**
-https://f-lab-jd.github.io/pool-citation-desk/census.html (Desk: https://f-lab-jd.github.io/pool-citation-desk/)
+https://crypto-mma.github.io/pool-citation-desk/census.html (Desk: https://crypto-mma.github.io/pool-citation-desk/)
 
 **Public GitHub repository**
-https://github.com/f-lab-jd/pool-citation-desk
+https://github.com/crypto-mma/pool-citation-desk
 
 **Demo video (up to 3 minutes, viewable by anyone with the link)**
 https://youtu.be/6UL1I-K9D5k

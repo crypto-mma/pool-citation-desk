@@ -21,7 +21,7 @@ Every figure in the captions and data cards is asserted against `static/census/l
 
 ## How it was made
 
-- **Live product recording (2:20 of 2:47, 84% of runtime):** public GitHub Pages URLs (`https://f-lab-jd.github.io/pool-citation-desk/census.html` and `https://f-lab-jd.github.io/pool-citation-desk/?lang=en`), captured with headless Chromium via Playwright at `1280×720` CSS px ×3 DPR (3840×2160 frames), light mode, `en-US`, UTC. No `127.0.0.1` URL appears. Recording frames carry `Live site · recorded 2026-12-10 04:41 UTC`; Explorer frames carry `Solana Explorer · live at recording time`.
+- **Live product recording (2:20 of 2:47, 84% of runtime):** public GitHub Pages URLs (`https://crypto-mma.github.io/pool-citation-desk/census.html` and `https://crypto-mma.github.io/pool-citation-desk/?lang=en`), captured with headless Chromium via Playwright at `1280×720` CSS px ×3 DPR (3840×2160 frames), light mode, `en-US`, UTC. No `127.0.0.1` URL appears. Recording frames carry `Live site · recorded 2026-12-10 04:41 UTC`; Explorer frames carry `Solana Explorer · live at recording time`.
 - **Opening hook (0:00–0:07.8):** Veo 3.1 Lite 1080p clip of a drained swimming pool, labelled `AI-generated scene (Veo 3.1)` on screen; native audio stripped. Contains no UI, text, or numbers.
 - **Data cards & composition:** typeset directly from `static/census/latest.json` (run `20261210T032208Z`) in Python/PIL and assembled with `ffmpeg` (x264 CRF 18, `yuv420p`, `faststart`). Highlight markers on the raw JSON files match verified substrings and SHA-256 digests checked before recording.
 - **Audio and captions:** ElevenLabs jd-ko English narration mixed with calm background music, plus burned-in English captions matched to `pool-citation-final-1080p.en.srt` (21 cues).
