@@ -73,9 +73,16 @@
         <h2 id="h-live">Check any token now</h2>
         <p class="sub">Paste a Solana token mint. Your browser reads its first page of pools and CoinGecko's aggregate price directly, then applies the same rules as the recorded census. Nothing is stored.</p>
         <form id="liveForm" class="field">
-          <input id="mint" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Token mint, e.g. 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU" aria-label="Token mint" />
+          <input id="mint" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Token mint, e.g. DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7" aria-label="Token mint" />
           <button class="btn primary" type="submit">Run</button>
         </form>
+        <p class="samples">
+          <span>Try live:</span>
+          <button type="button" class="case" data-sample-mint="DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7">DRIFT (ghost pools)</button>
+          <button type="button" class="case" data-sample-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK (clean)</button>
+          <button type="button" class="case" data-sample-mint="8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv">ՍЅᎠТ (lookalike)</button>
+          <button type="button" class="case" data-sample-mint="SnsJYYnDSQNG4ECzjeAG43NXLAUfGdFXNzXyMKC4ta2">bonk (impersonator)</button>
+        </p>
         <div id="liveOut" class="liveout" role="status"></div>
       </section>
 

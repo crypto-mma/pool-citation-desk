@@ -176,6 +176,26 @@
 .liveout {
   margin-top: 14px;
 }
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 10px 0 0;
+  color: var(--sub);
+  font-size: 13px;
+}
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ghost);
+  background: var(--ghost-tint);
+  vertical-align: middle;
+}
 .liveout .verdict {
   padding: 12px 14px;
   border-radius: 6px;
@@ -183,6 +203,14 @@
 }
 .liveout .verdict.bad {
   background: var(--ghost-tint);
+}
+.liveout .guard {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--ghost);
+  border-radius: 4px;
+  background: var(--ghost-tint);
+  font-size: 14px;
 }
 .census .methods {
   margin-top: 40px;

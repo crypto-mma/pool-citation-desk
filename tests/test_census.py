@@ -77,13 +77,61 @@ class CensusRules(unittest.TestCase):
             self.skipTest("node not installed")
         script = ("const {classify}=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d)"
                   ".on('end',()=>{const r=classify(process.argv[2],JSON.parse(s));"
-                  "console.log(JSON.stringify({ref:r.ref&&r.ref.address,ghosts:r.ghosts.map(g=>g.address)}))})")
-        rows = self.sample()
-        rows.insert(0, row(POOLS[3], 0.99, 9, 8, 998_000_000, 1_700_000_000, "meteora-damm-v2"))
-        for sample in (self.sample(), rows):
+                  "console.log(JSON.stringify({ref:r.ref&&r.ref.address,ghosts:r.ghosts.map(g=>g.address),"
+                  "implausible:r.implausible.map(p=>p.address)}))})")
+        extra_thin_traded = row("9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin", 1.25, 1, 1, 50, 400, "raydium")
+        rows_with_implausible = [row(POOLS[3], 0.99, 9, 8, 998_000_000, 1_700_000_000, "meteora-damm-v2")] + self.sample()
+        rows_with_thin_traded = self.sample() + [extra_thin_traded]
+        for sample, expected_implausible in (
+            (self.sample(), []),
+            (rows_with_implausible, [POOLS[3]]),
+            (rows_with_thin_traded, []),
+        ):
+            py_res = analyze.token_census(MINT, sample, "x")
             out = subprocess.run([node, "-e", script, str(ROOT / "static/census.js"), MINT],
                                  input=json.dumps(sample), capture_output=True, text=True, check=True)
-            self.assertEqual(json.loads(out.stdout), {"ref": POOLS[0], "ghosts": [POOLS[2]]})
+            self.assertEqual(
+                json.loads(out.stdout),
+                {
+                    "ref": py_res["reference"]["address"],
+                    "ghosts": [g["address"] for g in py_res["ghosts"]],
+                    "implausible": expected_implausible,
+                },
+            )
+
+    def test_browser_guards_for_lookalikes_and_rate_limits(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        script = (
+            "const {classify,detectLookalike,formatAggregateLine}=require(process.argv[1]);"
+            "const sol='So11111111111111111111111111111111111111112';"
+            "const fake='SnsJYYnDSQNG4ECzjeAG43NXLAUfGdFXNzXyMKC4ta2';"
+            "const r=classify(fake,[{attributes:{address:'5UF6iVpadXBzy4PPKCRkeS6CsmJrHfBobFsZWhxeA8fc',name:'bonk/SOL 0.3%',"
+            "base_token_price_usd:'0.001',transactions:{h24:{buys:5,sells:5}},volume_usd:{h24:'500'},reserve_in_usd:'10'},"
+            "relationships:{base_token:{data:{id:'solana_'+fake}},quote_token:{data:{id:'solana_'+sol}},dex:{data:{id:'pumpswap'}}}}]);"
+            "console.log(JSON.stringify({"
+            "homoglyph:detectLookalike('8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv',['\\u054d\\u0405\\u13a0\\u0422'],['\\u054d\\u0405\\u13a0\\u0422 / \\u054d\\u0405\\u13a0\\u0422']),"
+            "fakeBonk:r.lookalike,"
+            "realBonk:detectLookalike('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',['BONK'],['BONK / SOL']),"
+            "wCoin:detectLookalike(fake,['W Coin'],['W Coin / SOL']),"
+            "rate429:formatAggregateLine({status:'rate_limited'},1),"
+            "netErr:formatAggregateLine({status:'network'},1),"
+            "unlisted:formatAggregateLine({status:'unlisted'},1)"
+            "}))"
+        )
+        out = subprocess.run([node, "-e", script, str(ROOT / "static/census.js")],
+                             capture_output=True, text=True, check=True)
+        got = json.loads(out.stdout)
+        self.assertTrue(got["homoglyph"]["nonAscii"])
+        self.assertEqual(got["fakeBonk"]["impersonates"]["expectedSymbol"], "BONK")
+        self.assertFalse(got["realBonk"]["nonAscii"])
+        self.assertIsNone(got["realBonk"]["impersonates"])
+        self.assertIsNone(got["wCoin"]["impersonates"])
+        self.assertIn("429", got["rate429"])
+        self.assertNotIn("lists no aggregate", got["rate429"])
+        self.assertIn("network error", got["netErr"])
+        self.assertIn("lists no aggregate", got["unlisted"])
 
     def test_sol_vault_sum_ignores_other_mints(self):
         values = [

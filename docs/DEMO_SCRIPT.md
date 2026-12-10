@@ -8,7 +8,7 @@ Every figure in the captions and data cards is asserted against `static/census/l
 
 | Time | Screen | English captions (`pool-citation-final-1080p.en.srt`) |
 |---|---|---|
-| 0:00–0:07.8 | Opening hook — slow crane down into a drained, bone-dry swimming pool with rippling caustic light. Corner label: `AI-generated scene (Veo 3.1)`. | A pool can report millions of dollars in daily volume… / …and hold almost nothing. |
+| 0:00-0:07.8 | Opening hook: slow crane down into a drained, bone-dry swimming pool with rippling caustic light. Corner label: `AI-generated scene (Veo 3.1)`. | A pool can report millions of dollars in daily volume… / …and hold almost nothing. |
 | 0:07.4–0:21.2 | Three data cards typeset from `latest.json` (4.6 s each): (1) 69 of top 100 pools under $1,000 reserve ($748.0M reported volume) with 100-square rank grid; (2) STRN / SOL vault `0.000000082 SOL` with raw `tokenAmount` bytes; (3) DRIFT ghost pool at 154× with CoinGecko's aggregate on a log price axis. | *(On-card text only; no duplicate captions.)* |
 | 0:21.2–0:31 | Live Ghost Price Census headline (`census.html`, run `2026-12-10 03:22 UTC`). | Live census, run of 10 Dec, 03:22 UTC: 69 of the top 100 pools are nearly empty. |
 | 0:31–0:48 | Section 1 near-empty pool table: STRN / SOL (rank #2), $47.6M volume, 113,000 trades, $0.024 reported reserve, on-chain SOL vault and PumpSwap AMM program column. | Let's trace one: STRN / SOL, ranked #2 by reported 24h volume. / $47.6M of volume from 113,000 trades, on a reported reserve of $0.024. / Its SOL vault, read on Solana mainnet: 8.20e-8 SOL. *(Displayed as `0.000000082 SOL` in the RPC response at 1:17 and in the updated live UI.)* |
