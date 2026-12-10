@@ -1,7 +1,7 @@
 # Demo script (2:47, 1080p, English narration and captions)
 
 - **Final video:** 2:47, 1920x1080, 30 fps, H.264 High, ElevenLabs jd-ko English narration, calm background music, and burned-in English captions (`pool-citation-final-1080p.en.srt`, 21 cues).
-- **Public YouTube URL:** https://youtu.be/6UL1I-K9D5k
+- **Public YouTube URL:** https://youtu.be/I5Tn-NhYCew
 - **Recorded census run:** `20261210T032208Z` (`2026-12-10 03:22:08 UTC`, 107 requests, 0 failed, Solana slot `479,650,455`, 4 published runs at recording time; subsequent runs including the authenticated CoinGecko Analyst key run `20261210T091308Z` appear automatically on the live site).
 
 Every figure in the captions and data cards is asserted against `static/census/latest.json` and the live page text logged during recording (`2026-12-10 04:41 UTC`). When a newer run is published, regenerate the cards and recording rather than editing numbers by hand.

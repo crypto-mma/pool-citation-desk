@@ -9,7 +9,7 @@ https://crypto-mma.github.io/pool-citation-desk/census.html (Desk: https://crypt
 https://github.com/crypto-mma/pool-citation-desk
 
 **Demo video (up to 3 minutes, viewable by anyone with the link)**
-https://youtu.be/6UL1I-K9D5k
+https://youtu.be/I5Tn-NhYCew
 (2:47, 1080p, ElevenLabs jd-ko English narration, calm background music, and English captions; recorded live on run `20261210T032208Z`.)
 
 **Project name and one-line pitch**
