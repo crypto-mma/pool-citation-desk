@@ -349,9 +349,9 @@ function render() {
   ]
     .map((part) => `<span class="nowrap">${esc(part)}</span>`)
     .concat(`<a href="#evidence" class="nowrap">Receipts</a>`)
-    .join('<span aria-hidden="true">·</span>');
+    .join("");
 
-  $("lead").textContent = `${v.thinPools} of Solana's top ${v.pools} pools by volume are nearly empty.`;
+  $("lead").textContent = `${v.thinPools} of Solana's top ${v.pools} pools are nearly empty.`;
   $("leadDek").innerHTML = `Each holds under $1,000. Together they report <b>${esc(usd(v.thinUsd))}</b> of 24h volume, so that figure is not money at depth.`;
 
   renderWaffle(v);
@@ -409,7 +409,7 @@ function render() {
     `<thead><tr><th>Rank</th><th>Pool</th><th class="num">24h volume</th><th class="num">Reserve</th><th class="num">Trades</th><th class="num">SOL in vault (on chain)</th><th class="num">Newest tx</th><th>Program</th><th class="num">Links</th></tr></thead><tbody>` +
     thin
       .map((r) => {
-        const links = `${link(gtPool(r.address), "Pool")} · ${link(explorer(r.address), "Explorer")}`;
+        const pairLinks = `${link(gtPool(r.address), "Pool")}${link(explorer(r.address), "Explorer")}`;
         const newest = r.account?.txRate ? ago(r.account.txRate.newest) : "n/a";
         return (
           `<tr>` +
@@ -421,8 +421,8 @@ function render() {
           `<td class="num k-hide">${esc(sol(r.account?.solVault))}</td>` +
           `<td class="num k-hide">${esc(newest)}</td>` +
           `<td class="k-hide">${esc(program(r.account))}</td>` +
-          `<td class="num k-hide">${links}</td>` +
-          `<td class="m-meta">#${r.rank} · Reserve <span class="bad">${esc(usd(r.reserve))}</span> · Vault ${esc(sol(r.account?.solVault))} · ${esc(program(r.account))} · ${links}</td>` +
+          `<td class="num k-hide k-end"><span class="cell-links">${pairLinks}</span></td>` +
+          `<td class="m-meta">#${r.rank}, reserve <span class="bad">${esc(usd(r.reserve))}</span>, vault ${esc(sol(r.account?.solVault))}, ${esc(program(r.account))}<span class="m-links">${pairLinks}</span></td>` +
           `</tr>`
         );
       })
@@ -435,7 +435,7 @@ function render() {
     `<thead><tr><th>Token</th><th>Ghost pool</th><th>DEX</th><th class="num">Quoted</th><th class="num">Liquid price</th><th class="num">Off by</th><th class="num">24h trades</th><th>Program (on chain)</th><th class="num">Links</th></tr></thead><tbody>` +
     ghosts
       .map((g) => {
-        const links = `${link(gtPool(g.address), "Pool")} · ${link(explorer(g.address), "Explorer")}`;
+        const pairLinks = `${link(gtPool(g.address), "Pool")}${link(explorer(g.address), "Explorer")}`;
         return (
           `<tr>` +
           `<td class="k-hide">${esc(g.symbol)}</td>` +
@@ -446,8 +446,8 @@ function render() {
           `<td class="num bad k-val">${esc(gapText(g.gap, g.price, g.reference))}</td>` +
           `<td class="num k-hide">${g.trades ?? "unknown"}</td>` +
           `<td class="k-hide">${esc(program(g.account))}</td>` +
-          `<td class="num k-hide">${links}</td>` +
-          `<td class="m-meta">${esc(dexName(g.dex))} · Quoted ${esc(price(g.price))}, liquid ${esc(price(g.reference))} · ${g.trades ?? 0} trades · ${links}</td>` +
+          `<td class="num k-hide k-end"><span class="cell-links">${pairLinks}</span></td>` +
+          `<td class="m-meta">${esc(dexName(g.dex))}, quoted ${esc(price(g.price))}, liquid ${esc(price(g.reference))}, ${g.trades ?? 0} trades<span class="m-links">${pairLinks}</span></td>` +
           `</tr>`
         );
       })
@@ -465,7 +465,7 @@ function render() {
       .map((t) => {
         const rawLinks = [t.raw ? link("./census/objects/" + t.raw, "pools") : "", t.priceRaw ? link("./census/objects/" + t.priceRaw, "price") : ""]
           .filter(Boolean)
-          .join(" · ");
+          .join("");
         const gapStr = t.aggregateGap != null ? t.aggregateGap.toFixed(2) + "%" : "n/a";
         const aggStr = t.aggregate != null ? price(t.aggregate) : "not listed";
         return (
@@ -474,12 +474,12 @@ function render() {
           `<td class="k-hide">${esc(t.cohort)}</td>` +
           `<td class="num k-hide">${t.pools}</td>` +
           `<td class="num k-val${t.ghosts.length ? " bad" : ""}">${t.ghosts.length ? `${t.ghosts.length} ghost${t.ghosts.length === 1 ? "" : "s"}` : "0"}</td>` +
-          `<td class="k-hide">${esc(t.reference.name)} · ${esc(dexName(t.reference.dex))}</td>` +
+          `<td class="k-hide">${esc(t.reference.name)}, ${esc(dexName(t.reference.dex))}</td>` +
           `<td class="num k-hide">${esc(price(t.reference.price))}</td>` +
           `<td class="num k-hide">${esc(aggStr)}</td>` +
           `<td class="num k-hide">${esc(gapStr)}</td>` +
-          `<td class="num k-hide">${rawLinks}</td>` +
-          `<td class="m-meta">${esc(t.cohort)} · ${t.pools} pools · Liquid ${esc(price(t.reference.price))} · CoinGecko ${esc(aggStr)} (${esc(gapStr)})${rawLinks ? ` · ${rawLinks}` : ""}</td>` +
+          `<td class="num k-hide k-end"><span class="cell-links">${rawLinks}</span></td>` +
+          `<td class="m-meta">${esc(t.cohort)}, ${t.pools} pools, liquid ${esc(price(t.reference.price))}, CoinGecko ${esc(aggStr)} (${esc(gapStr)})${rawLinks ? `<span class="m-links">${rawLinks}</span>` : ""}</td>` +
           `</tr>`
         );
       })
@@ -490,7 +490,7 @@ function render() {
   if (data.history?.length > 1) {
     $("method").textContent += ` Published runs so far: ${data.history.length}; every one is replayed from its own receipts when the summary is rebuilt.`;
   }
-  $("evidence").innerHTML = `Evidence: ${link("./census/" + meta.receipts, "all " + meta.requests + " request receipts (URL, UTC time, HTTP status, SHA-256 of the raw body)")} · ${link("./census/latest.json", "summary JSON")}`;
+  $("evidence").innerHTML = `<span>Evidence:</span>${link("./census/" + meta.receipts, "all " + meta.requests + " request receipts (URL, UTC time, HTTP status, SHA-256)")}${link("./census/latest.json", "summary JSON")}`;
 }
 
 function say(text) {
@@ -558,8 +558,8 @@ function card() {
   // Editorial headline (left column)
   x.fillStyle = "#111418";
   x.font = font(700, 56);
-  x.fillText(`${v.thinPools} of Solana's top ${v.pools}`, 64, 152);
-  x.fillText(`pools by volume are`, 64, 218);
+  x.fillText(`${v.thinPools} of Solana's top`, 64, 152);
+  x.fillText(`${v.pools} pools are`, 64, 218);
   x.fillStyle = "#B4321F";
   x.fillText(`nearly empty.`, 64, 284);
 

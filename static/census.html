@@ -29,13 +29,13 @@
     </header>
 
     <main class="wrap census" id="census">
-      <p class="runline" id="run">Loading the recorded census…</p>
+      <p class="runline inline" id="run">Loading the recorded census…</p>
 
       <section class="lead-grid" aria-labelledby="lead">
         <div>
           <h1 class="lead-title" id="lead">Loading recorded Solana census…</h1>
           <p class="lead-dek" id="leadDek"></p>
-          <p class="lead-src" id="leadSrc">Source: CoinGecko API onchain pools, sorted by 24h volume. Vault balances read on Solana mainnet.</p>
+          <p class="lead-src" id="leadSrc">Source: CoinGecko API onchain pools, top 100 by 24h volume. Vault balances read on Solana mainnet.</p>
         </div>
         <figure class="waffle">
           <div id="waffle"></div>
@@ -72,14 +72,11 @@
               <input id="mint" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a Solana token mint" />
               <button class="btn primary" type="submit">Run</button>
             </form>
-            <p class="samples">
+            <p class="samples inline">
               <span>Try:</span>
               <button type="button" class="case" data-sample-mint="DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7">DRIFT (ghost pools)</button>
-              <span class="sep" aria-hidden="true">·</span>
               <button type="button" class="case" data-sample-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK (clean)</button>
-              <span class="sep" aria-hidden="true">·</span>
               <button type="button" class="case" data-sample-mint="8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv">ՍЅᎠТ (lookalike)</button>
-              <span class="sep" aria-hidden="true">·</span>
               <button type="button" class="case" data-sample-mint="SnsJYYnDSQNG4ECzjeAG43NXLAUfGdFXNzXyMKC4ta2">bonk (impersonator)</button>
             </p>
             <div id="liveOut" class="liveout" role="status" aria-live="polite"></div>
@@ -143,20 +140,16 @@
         <p id="method"></p>
         <p>A pool is <b>eligible</b> with at least 1 trade, $100 of volume and $1,000 of reserve in 24 hours, the same rule the Desk uses for a single report. Each token's <b>liquid reference</b> is its eligible pool with the largest reserve. A <b>ghost price</b> is any other pool on the token's first page whose USD price is at least 5% away from that reference and that recorded zero trades in 24 hours. A <b>near-empty pool</b> reports under $1,000 of reserve; order-book markets (Manifest, Phoenix, OpenBook) are excluded because they hold no pooled reserve by design. Every flagged pool account is read from Solana mainnet at finalized commitment (exists, owner program). For SOL-paired near-empty pools the pool's own wrapped-SOL vault balance is read too, and for the first three, the time of their newest transaction signature.</p>
         <p>Limits: snapshots, first page of pools only, a pool drained during the day looks the same as one that was never deep, pools whose reported average trade exceeds $1M are treated as implausible, and reserves are not executable sale proceeds. High reported volume on a near-empty pool shows the figure can't be real money at depth; it does not identify who traded or why. Two cohorts are studied: the first 25 distinct tokens of the volume ranking (they change hourly) and a fixed list of established Solana tokens chosen before any run, which excludes the Desk's own examples. Both are in <code>census/capture.py</code>.</p>
-        <p id="evidence"></p>
+        <p id="evidence" class="inline"></p>
       </details>
     </main>
 
     <footer class="foot">
-      <div class="wrap foot-in">
+      <div class="wrap foot-in inline">
         <span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></span>
-        <span aria-hidden="true">·</span>
         <span>On-chain DEX data by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a></span>
-        <span aria-hidden="true">·</span>
         <span>Accounts read from Solana mainnet</span>
-        <span aria-hidden="true">·</span>
         <a href="https://youtu.be/6UL1I-K9D5k" target="_blank" rel="noopener">Demo video (2:47)</a>
-        <span aria-hidden="true">·</span>
         <a href="https://github.com/f-lab-jd/pool-citation-desk" target="_blank" rel="noopener">GitHub</a>
       </div>
     </footer>
