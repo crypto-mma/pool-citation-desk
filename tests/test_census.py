@@ -228,5 +228,44 @@ class RecordedCensus(unittest.TestCase):
         self.assertNotEqual(code, 200)
 
 
+    def test_waffle_and_dumbbell_helpers(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        script = (
+            "const {waffleCounts,dumbbellScale,ghostMultiple}=require(process.argv[1]);"
+            "const w=waffleCounts({pools:100,thinPools:70,orderBookPools:3});"
+            "const s=dumbbellScale([{price:1.108,reference:0.007364,gap:14951},{price:0.20,reference:0.01,gap:1900}]);"
+            "console.log(JSON.stringify({"
+            "w,upper:s.upper,p1:Number(s.pos(1).toFixed(2)),p10:Number(s.pos(10).toFixed(2)),"
+            "p200:Number(s.pos(200).toFixed(2)),mLow:Number(ghostMultiple({price:0.1,reference:1.0,gap:-90}).toFixed(1))"
+            "}))"
+        )
+        out = subprocess.run([node, "-e", script, str(ROOT / "static/census.js")],
+                             capture_output=True, text=True, check=True)
+        got = json.loads(out.stdout)
+        self.assertEqual((got["w"]["cellsThin"], got["w"]["cellsDeep"], got["w"]["cellsBook"]), (70, 27, 3))
+        self.assertEqual(got["upper"], 200)
+        self.assertEqual(got["p1"], 0.0)
+        self.assertGreater(got["p10"], 40.0)
+        self.assertEqual(got["p200"], 100.0)
+        self.assertEqual(got["mLow"], 10.0)
+
+    def test_no_em_dash_in_tracked_files(self):
+        files = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines()
+        hits = []
+        for rel in files:
+            path = ROOT / rel
+            if not path.is_file() or path.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}:
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            if "\u2014" in text:
+                hits.append(rel)
+        self.assertEqual(hits, [], f"Found em dash (U+2014) in tracked files: {hits}")
+
+
 if __name__ == "__main__":
     unittest.main()

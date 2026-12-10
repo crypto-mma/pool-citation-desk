@@ -137,18 +137,18 @@ function sourceLabel(s, pools, sources) {
   return t("labelDetail");
 }
 
-function sourceTable(sources, pools = []) {
+function sourceTable(sources, pools = [], collapsible = false) {
   const rows = sources.map(s => {
-    const raw = s.raw ? link(s.raw, s.raw.startsWith("/observations/") ? short(s.raw.split("/").pop().split(".")[0]) : s.raw.split("/").pop(), "mono") : "—";
+    const raw = s.raw ? link(s.raw, s.raw.startsWith("/observations/") ? short(s.raw.split("/").pop().split(".")[0]) : s.raw.split("/").pop(), "mono") : "-";
     const receipt = s.receipt ? link(s.receipt, t("receipt")) : "";
     return '<tr><td data-l="' + escapeHTML(t("cRequest")) + '">' + escapeHTML(sourceLabel(s, pools, sources)) +
-      '<small class="url">' + link(s.url, s.url) + '</small></td>' +
+      '<small class="url' + (collapsible ? " rec-url" : "") + '">' + link(s.url, s.url) + '</small></td>' +
       '<td class="n' + (s.http === 200 ? "" : " hold") + '" data-l="' + t("cHttp") + '">' + escapeHTML(s.http ?? t("noResponse")) + '</td>' +
       '<td class="n" data-l="' + escapeHTML(t("cReceived")) + '">' + escapeHTML(clock(s.at)) + '</td>' +
-      '<td data-l="' + escapeHTML(t("cRaw")) + '">' + raw + (receipt ? ' · ' + receipt : "") + '</td></tr>';
+      '<td class="n" data-l="' + escapeHTML(t("cRaw")) + '">' + raw + (receipt ? ' · ' + receipt : "") + '</td></tr>';
   }).join("");
   return '<table class="data req"><thead><tr><th>' + t("cRequest") + '</th><th class="n">' + t("cHttp") + '</th><th class="n">' +
-    t("cReceived") + '</th><th>' + t("cRaw") + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    t("cReceived") + '</th><th class="n">' + t("cRaw") + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
 function errorBox(data) {
@@ -238,28 +238,63 @@ function copyButton(value, labelKey) {
     '" title="' + escapeHTML(t(labelKey)) + '">' + COPY_ICON + '</button>';
 }
 
+function compareBars(d) {
+  const [a, b] = d.pools;
+  if (!a || !b || !a.price || !b.price) return "";
+  const hold = d.verdict !== "confirmed";
+  const hi = Math.max(a.price, b.price);
+  const lo = Math.min(a.price, b.price);
+  const ratio = hi / lo;
+  let wA, wB;
+  if (ratio >= 2) {
+    const floor = lo / 4;
+    const span = Math.log10(hi) - Math.log10(floor);
+    wA = Math.max(12, Math.min(94, ((Math.log10(a.price) - Math.log10(floor)) / span) * 92));
+    wB = Math.max(12, Math.min(94, ((Math.log10(b.price) - Math.log10(floor)) / span) * 92));
+  } else {
+    wA = Math.max(20, (a.price / hi) * 88);
+    wB = Math.max(20, (b.price / hi) * 88);
+  }
+  const gapLabel = d.verdict === "inactive" && d.ratio != null
+    ? fmt(d.ratio, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + t("ratioUnit")
+    : d.gap != null
+      ? fmt(d.gap, {maximumFractionDigits: 3}) + "%"
+      : fmt(ratio, {maximumFractionDigits: 2}) + t("ratioUnit");
+  const aTrades = a.count == null ? unknown() : t("barTrades", {n: fmt(a.count)});
+  const bTrades = b.count == null ? unknown() : t("barTrades", {n: fmt(b.count)});
+  return '<div class="compare-bars">' +
+    '<div class="compare-bar-item"><div class="compare-bar-head"><span class="compare-bar-name">' + escapeHTML(t("barReported")) + '</span>' +
+    '<span class="compare-bar-val">' + escapeHTML(price(a.price)) + ' <span>· ' + escapeHTML(aTrades) + '</span></span></div>' +
+    '<div class="compare-bar-track"><div class="compare-bar-fill' + (hold ? " is-ghost" : "") + '" style="width:' + wA.toFixed(1) + '%"></div></div></div>' +
+    '<div class="compare-bar-gap' + (hold ? " is-hold" : "") + '"><span>' + escapeHTML(gapLabel) + '</span></div>' +
+    '<div class="compare-bar-item"><div class="compare-bar-head"><span class="compare-bar-name">' + escapeHTML(t("barComparison")) + '</span>' +
+    '<span class="compare-bar-val">' + escapeHTML(price(b.price)) + ' <span>· ' + escapeHTML(bTrades) + '</span></span></div>' +
+    '<div class="compare-bar-track"><div class="compare-bar-fill" style="width:' + wB.toFixed(1) + '%"></div></div></div>' +
+    '</div>';
+}
+
 function answer(d, text, copyText, url) {
   const [a, b] = d.pools;
   const f = figure(d);
   const hold = d.verdict !== "confirmed";
   const when = d.mode === "live" ? t("readAt", {time: utc(d.observed)}) : t("capturedAt", {time: utc(d.observed)});
-  const metrics = [[t("mReported"), price(a.price)]];
+  const metrics = [[t("mReported"), price(a.price), hold]];
   if (b) {
-    metrics.push([t("mComparison"), price(b.price)]);
-    metrics.push([t("mTrades"), t("mTradesValue", {a: a.count == null ? unknown() : fmt(a.count), b: b.count == null ? unknown() : fmt(b.count)})]);
-    metrics.push([t("mVolume"), money(b.volume)]);
+    metrics.push([t("mComparison"), price(b.price), false]);
+    metrics.push([t("mTrades"), t("mTradesValue", {a: a.count == null ? unknown() : fmt(a.count), b: b.count == null ? unknown() : fmt(b.count)}), false]);
+    metrics.push([t("mVolume"), money(b.volume), false]);
   } else {
-    metrics.push([t("mTrades"), count(a.count)]);
+    metrics.push([t("mTrades"), count(a.count), false]);
   }
   const gaps = d.pools.map((p, i) => ["found", "empty"].includes(p.tradeState) ? "" :
-    '<li>' + letters[i] + ' · ' + escapeHTML(dex(p) + " " + p.name) + ' — ' + escapeHTML(t("trade_" + p.tradeState)) + '</li>').join("");
+    '<li>' + letters[i] + ' · ' + escapeHTML(dex(p) + " " + p.name) + ': ' + escapeHTML(t("trade_" + p.tradeState)) + '</li>').join("");
   const warning = gaps ? '<div class="warn"><p>' + escapeHTML(t("limitsTitle")) + '</p><ul>' + gaps + '</ul></div>' : "";
   const within = d.verdict === "confirmed" && d.others ? '<p class="within">' + escapeHTML(t("within", {within: d.within, others: d.others})) + '</p>' : "";
   return '<section class="answer"><div class="verdict"><p class="meta">' + escapeHTML(t("metaLine", {symbol: d.symbol, mode: modeName(d), when})) + '</p>' +
     '<h1 class="title' + (hold ? " hold" : " ok") + '">' + escapeHTML(text.verdict) + '</h1>' +
-    '<p class="figure"><strong>' + escapeHTML(f.value) + '<span>' + escapeHTML(f.unit) + '</span></strong> ' + escapeHTML(f.caption) + '</p>' +
-    '<dl class="metrics">' + metrics.map(([k, v]) => '<div><dt>' + escapeHTML(k) + '</dt><dd>' + escapeHTML(v) + '</dd></div>').join("") + '</dl>' +
-    within + warning + '</div>' +
+    '<p class="figure' + (hold ? " is-hold" : "") + '"><strong>' + escapeHTML(f.value) + '<span>' + escapeHTML(f.unit) + '</span></strong> ' + escapeHTML(f.caption) + '</p>' +
+    '<dl class="metrics">' + metrics.map(([k, v, isGhost]) => '<div><dt>' + escapeHTML(k) + '</dt><dd' + (isGhost ? ' class="ghost-val"' : "") + '>' + escapeHTML(v) + '</dd></div>').join("") + '</dl>' +
+    compareBars(d) + within + warning + '</div>' +
     '<div class="share"><p class="share-label">' + escapeHTML(t("shareLabel")) + '</p><p class="notice-text" id="noticeText">' + escapeHTML(copyText) + '</p>' +
     '<div class="actions"><button type="button" class="btn primary" id="copy">' + escapeHTML(t("copy")) + '</button>' +
     '<a class="btn" id="openEvidence" target="_blank" rel="noopener" href="' + escapeHTML(url) + '">' + escapeHTML(t("openEvidence")) + '</a></div>' +
@@ -268,13 +303,18 @@ function answer(d, text, copyText, url) {
 
 function poolTable(d) {
   const a = d.pools[0];
+  const hold = d.verdict !== "confirmed";
   const head = [t("cPool"), t("cDex"), t("cPrice"), t("cVs"), t("cTrades"), t("cVolume"), t("cReserve")];
   const rows = d.pools.map((p, i) => {
     const cells = [dex(p), price(p.price), i ? vsReported(a, p) : t("reported"), count(p.count), money(p.volume), money(p.reserve)];
-    return '<tr' + (i ? "" : ' class="mark"') + '><td data-l="' + escapeHTML(head[0]) + '"><b>' + letters[i] + '</b> ' + link(poolPage(p.address), p.name) +
+    const rowCls = i ? "" : (hold ? ' class="mark is-hold"' : ' class="mark"');
+    return '<tr' + rowCls + '><td data-l="' + escapeHTML(head[0]) + '"><b>' + letters[i] + '</b> ' + link(poolPage(p.address), p.name) +
       '<small>' + escapeHTML(i ? t("comparison") : t("reported")) + ' · <code title="' + escapeHTML(p.address) + '">' + escapeHTML(short(p.address)) + '</code>' +
       copyButton(p.address, "copyAddress") + '</small></td>' +
-      cells.map((v, k) => '<td class="' + (k ? "n" : "") + '" data-l="' + escapeHTML(head[k + 1]) + '">' + escapeHTML(v) + '</td>').join("") + '</tr>';
+      cells.map((v, k) => {
+        const isAlert = !i && hold && (k === 1 || k === 3);
+        return '<td class="' + (k ? "n" : "") + (isAlert ? " hold" : "") + '" data-l="' + escapeHTML(head[k + 1]) + '">' + escapeHTML(v) + '</td>';
+      }).join("") + '</tr>';
   }).join("");
   let scope = t("poolsScope", {returned: d.returned, eligible: d.eligible});
   if (d.unpricedPeers) scope += " " + t("unpricedPeers", {n: d.unpricedPeers});
@@ -301,10 +341,10 @@ function tradeTable(d) {
     }
     const same = tx.signature && repeated.has(tx.signature);
     const sig = tx.signature ? link(explorer(tx.signature), short(tx.signature), "mono") + copyButton(tx.signature, "copySignature") +
-      (same ? '<small class="same">' + escapeHTML(t("sameTx")) + '</small>' : "") : "—";
+      (same ? '<small class="same">' + escapeHTML(t("sameTx")) + '</small>' : "") : "-";
     return '<tr' + (same ? ' class="same-row"' : "") + '>' + name +
       '<td class="n" data-l="' + escapeHTML(head[1]) + '">' + escapeHTML(clock(tx.at)) + '</td>' +
-      '<td data-l="' + escapeHTML(head[2]) + '">' + escapeHTML(tx.side ? t(tx.side) : "—") + '</td>' +
+      '<td data-l="' + escapeHTML(head[2]) + '">' + escapeHTML(tx.side ? t(tx.side) : "-") + '</td>' +
       '<td class="n" data-l="' + escapeHTML(head[3]) + '">' + escapeHTML(price(tx.price)) + '</td>' +
       '<td class="n" data-l="' + escapeHTML(head[4]) + '">' + escapeHTML(money(tx.usd)) + '</td>' +
       '<td data-l="' + escapeHTML(head[5]) + '">' + sig + '</td></tr>';
@@ -323,7 +363,9 @@ function provenance(d) {
   return '<section class="block" id="provenance"><h2>' + escapeHTML(t("requestsTitle")) + '</h2>' +
     '<p class="sub">' + escapeHTML(modeName(d) + " · " + utc(d.observed) + " · " + t("requestCount", {n: d.sources.length})) + '</p>' +
     '<p class="mint"><span>' + escapeHTML(t("mintLabel")) + '</span> ' + link(mintPage(d.mint), d.symbol) + ' <code>' + escapeHTML(d.mint) + '</code>' + copyButton(d.mint, "copyAddress") + '</p>' +
-    fallback + sourceTable(d.sources, d.pools) + savedNote + '<div id="market"></div></section>';
+    fallback + sourceTable(d.sources, d.pools, true) +
+    '<p class="url-toggle-row"><button type="button" class="textbtn" id="toggleUrls" aria-expanded="false">' + escapeHTML(t("showUrls")) + '</button></p>' +
+    savedNote + '<div id="market"></div></section>';
 }
 
 function reach() {
@@ -342,6 +384,12 @@ function render(d) {
   current.ticket = generation;
   el("results").hidden = false;
   el("copy").addEventListener("click", copyNotice);
+  el("toggleUrls")?.addEventListener("click", event => {
+    const sec = el("provenance");
+    const on = sec.classList.toggle("show-urls");
+    event.currentTarget.setAttribute("aria-expanded", String(on));
+    event.currentTarget.textContent = t(on ? "hideUrls" : "showUrls");
+  });
   if (market) renderMarket(market);
   updateCredit();
 }

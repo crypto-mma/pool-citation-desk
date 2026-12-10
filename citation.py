@@ -317,12 +317,12 @@ def evidence_section(result, text, lang):
             sig_html = (
                 link("https://explorer.solana.com/tx/" + sig, short(sig), f' title="{escape(sig)}" class="mono"')
                 + (f'<small class="same">{t["same"]}</small>' if sig in repeated else "")
-                if sig else "—"
+                if sig else "-"
             )
             trade_rows.append(
                 f'<tr><td data-l="{t["pool"]}"><b>{LETTERS[i]}</b> {escape(dex(p, lang) + " " + p["name"])}</td>'
                 f'<td class="n" data-l="{t["time"]}">{escape(utc(tx["at"]).removesuffix(" UTC"))}</td>'
-                f'<td data-l="{t["type"]}">{escape(side) or "—"}</td>'
+                f'<td data-l="{t["type"]}">{escape(side) or "-"}</td>'
                 f'<td class="n" data-l="{t["price"]}">{escape(amount(tx["price"], lang=lang))}</td>'
                 f'<td class="n" data-l="{t["value"]}">{escape(money(tx.get("usd"), lang))}</td>'
                 f'<td data-l="{t["signature"]}">{sig_html}</td></tr>'

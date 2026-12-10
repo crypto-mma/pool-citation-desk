@@ -3,12 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="How much of Solana's DEX volume and how many displayed prices you should not quote. A recorded census with CoinGecko data and Solana on-chain checks." />
     <title>Ghost Price Census · Solana pools you shouldn't quote</title>
     <meta property="og:title" content="Ghost Price Census · Solana" />
     <meta property="og:description" content="Near-empty pools reporting millions in volume, and pool prices nobody traded at. Every number has a receipt." />
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./census.css" />
     <script defer src="./census.js"></script>
@@ -17,76 +21,124 @@
     <header class="top">
       <div class="wrap top-in">
         <a href="./census.html" class="name">Ghost Price Census</a>
-        <span class="tagline">Which Solana prices and volumes are safe to quote, measured across the market.</span>
-        <nav class="lang" aria-label="Pages">
+        <nav class="pages" aria-label="Pages">
           <a href="./census.html" aria-current="page">Census</a>
           <a href="./">Desk</a>
         </nav>
       </div>
     </header>
+
     <main class="wrap census" id="census">
-      <p class="kicker" id="run">Loading the recorded census…</p>
-      <h1 class="lead" id="lead"></h1>
+      <p class="runline" id="run">Loading the recorded census…</p>
+
+      <section class="lead-grid" aria-labelledby="lead">
+        <div>
+          <h1 class="lead-title" id="lead">Loading recorded Solana census…</h1>
+          <p class="lead-dek" id="leadDek"></p>
+          <p class="lead-src" id="leadSrc">Source: CoinGecko API onchain pools, sorted by 24h volume. Vault balances read on Solana mainnet.</p>
+        </div>
+        <figure class="waffle">
+          <div id="waffle"></div>
+          <ul class="waffle-key" id="waffleKey"></ul>
+        </figure>
+      </section>
+
       <ol class="findings" id="findings"></ol>
 
       <section class="tiles" id="tiles" aria-label="Key figures"></section>
 
-      <section class="trend" id="trendSection" aria-labelledby="h-trend" hidden>
-        <h2 id="h-trend">Run by run</h2>
-        <p class="sub" id="trendNote"></p>
-        <div class="trendcharts">
-          <figure><figcaption>24h volume reported by near-empty top pools</figcaption><div id="trendVolume" class="chart"></div></figure>
-          <figure><figcaption>Ghost-price pools found</figcaption><div id="trendGhosts" class="chart"></div></figure>
+      <section class="c-section" id="gapSection" aria-labelledby="h-gap">
+        <header>
+          <h2 id="h-gap">The worst ghost prices compared to the tradable price</h2>
+          <p id="priceNote"></p>
+        </header>
+        <div class="gap-key" id="gapKey"></div>
+        <div class="gap" id="gapChart" role="img" aria-label="Log-scale dumbbell chart of ghost pool quotes versus tradable prices"></div>
+        <div class="gap-more-wrap" id="gapMoreWrap" hidden>
+          <button class="textbtn" type="button" id="gapMore"></button>
+        </div>
+        <p class="gap-histo" id="gapHisto"></p>
+      </section>
+
+      <section class="live-section" id="liveSection" aria-labelledby="h-live">
+        <div class="live-bar">
+          <div>
+            <h2 id="h-live">Check any token now</h2>
+            <p class="sub">Runs the same rules live against CoinGecko and GeckoTerminal pools. Nothing is stored.</p>
+          </div>
+          <div>
+            <form id="liveForm" class="live-form">
+              <label class="vh" for="mint">Solana token mint</label>
+              <input id="mint" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a Solana token mint" />
+              <button class="btn primary" type="submit">Run</button>
+            </form>
+            <p class="samples">
+              <span>Try:</span>
+              <button type="button" class="case" data-sample-mint="DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7">DRIFT (ghost pools)</button>
+              <span class="sep" aria-hidden="true">·</span>
+              <button type="button" class="case" data-sample-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK (clean)</button>
+              <span class="sep" aria-hidden="true">·</span>
+              <button type="button" class="case" data-sample-mint="8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv">ՍЅᎠТ (lookalike)</button>
+              <span class="sep" aria-hidden="true">·</span>
+              <button type="button" class="case" data-sample-mint="SnsJYYnDSQNG4ECzjeAG43NXLAUfGdFXNzXyMKC4ta2">bonk (impersonator)</button>
+            </p>
+            <div id="liveOut" class="liveout" role="status" aria-live="polite"></div>
+          </div>
         </div>
       </section>
 
-      <section class="share" aria-label="Share">
+      <section class="c-section" aria-labelledby="h-volume">
+        <header>
+          <h2 id="h-volume">1 · Volume you can't cross-check against depth</h2>
+          <p id="volumeNote"></p>
+        </header>
+        <div class="tablewrap"><table class="c-table" id="thinTable"></table></div>
+        <p class="footnote">Newest tx before capture is read on Solana mainnet for the top 3 pools only; "n/a" on lower rows means not queried.</p>
+      </section>
+
+      <section class="c-section" aria-labelledby="h-price">
+        <header>
+          <h2 id="h-price">2 · Ghost prices</h2>
+          <p id="ghostTableNote"></p>
+        </header>
+        <div class="tablewrap"><table class="c-table" id="ghostTable"></table></div>
+      </section>
+
+      <section class="c-section" aria-labelledby="h-tokens">
+        <header>
+          <h2 id="h-tokens">3 · Token by token</h2>
+          <p id="tokenNote"></p>
+        </header>
+        <div class="tablewrap"><table class="c-table" id="tokenTable"></table></div>
+      </section>
+
+      <section class="c-section" id="trendSection" aria-labelledby="h-trend" hidden>
+        <header>
+          <h2 id="h-trend">Run by run</h2>
+          <p id="trendNote"></p>
+        </header>
+        <div class="trendcharts">
+          <figure>
+            <figcaption>Volume reported by near-empty top pools<span id="trendVolSub"></span></figcaption>
+            <div id="trendVolume" class="spark"></div>
+          </figure>
+          <figure>
+            <figcaption>Ghost-price pools found<span>Pools quoting 5%+ away with 0 trades in 24h</span></figcaption>
+            <div id="trendGhosts" class="spark"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="share-bar" aria-label="Share">
+        <span class="share-label">Share this run:</span>
         <button class="btn primary" type="button" id="card">Download share card (PNG)</button>
-        <button class="btn ghostbtn" type="button" id="thread">Copy X thread</button>
-        <button class="btn ghostbtn" type="button" id="embed">Copy embed code</button>
+        <button class="btn" type="button" id="thread">Copy X thread</button>
+        <button class="btn" type="button" id="embed">Copy embed code</button>
         <span class="status" id="shareStatus" role="status"></span>
         <textarea id="manual" class="manual" readonly hidden aria-label="Text to copy"></textarea>
       </section>
 
-      <section aria-labelledby="h-volume">
-        <h2 id="h-volume">1 · Volume you can't cross-check against depth</h2>
-        <p class="sub" id="volumeNote"></p>
-        <div id="volumeChart" class="chart"></div>
-        <div class="tablewrap"><table id="thinTable"></table></div>
-        <p class="sub footnote">Newest tx before capture is read on Solana mainnet for the top 3 pools only; “–” on lower rows means not queried.</p>
-      </section>
-
-      <section aria-labelledby="h-price">
-        <h2 id="h-price">2 · Ghost prices: quotes nobody could trade at</h2>
-        <p class="sub" id="priceNote"></p>
-        <div id="gapChart" class="chart"></div>
-        <div class="tablewrap"><table id="ghostTable"></table></div>
-      </section>
-
-      <section aria-labelledby="h-tokens">
-        <h2 id="h-tokens">3 · Token by token, with CoinGecko's aggregate price</h2>
-        <p class="sub" id="tokenNote"></p>
-        <div class="tablewrap"><table id="tokenTable"></table></div>
-      </section>
-
-      <section aria-labelledby="h-live" class="live">
-        <h2 id="h-live">Check any token now</h2>
-        <p class="sub">Paste a Solana token mint. Your browser reads its first page of pools and CoinGecko's aggregate price directly, then applies the same rules as the recorded census. Nothing is stored.</p>
-        <form id="liveForm" class="field">
-          <input id="mint" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Token mint, e.g. DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7" aria-label="Token mint" />
-          <button class="btn primary" type="submit">Run</button>
-        </form>
-        <p class="samples">
-          <span>Try live:</span>
-          <button type="button" class="case" data-sample-mint="DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7">DRIFT (ghost pools)</button>
-          <button type="button" class="case" data-sample-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK (clean)</button>
-          <button type="button" class="case" data-sample-mint="8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv">ՍЅᎠТ (lookalike)</button>
-          <button type="button" class="case" data-sample-mint="SnsJYYnDSQNG4ECzjeAG43NXLAUfGdFXNzXyMKC4ta2">bonk (impersonator)</button>
-        </p>
-        <div id="liveOut" class="liveout" role="status"></div>
-      </section>
-
-      <details class="methods" open>
+      <details class="methods">
         <summary>Method, sources and limits</summary>
         <p id="method"></p>
         <p>A pool is <b>eligible</b> with at least 1 trade, $100 of volume and $1,000 of reserve in 24 hours, the same rule the Desk uses for a single report. Each token's <b>liquid reference</b> is its eligible pool with the largest reserve. A <b>ghost price</b> is any other pool on the token's first page whose USD price is at least 5% away from that reference and that recorded zero trades in 24 hours. A <b>near-empty pool</b> reports under $1,000 of reserve; order-book markets (Manifest, Phoenix, OpenBook) are excluded because they hold no pooled reserve by design. Every flagged pool account is read from Solana mainnet at finalized commitment (exists, owner program). For SOL-paired near-empty pools the pool's own wrapped-SOL vault balance is read too, and for the first three, the time of their newest transaction signature.</p>
@@ -94,8 +146,19 @@
         <p id="evidence"></p>
       </details>
     </main>
-    <footer class="wrap foot">
-      <span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · On-chain DEX data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a> · Accounts read from Solana mainnet · <a href="https://youtu.be/6UL1I-K9D5k" target="_blank" rel="noopener">Demo video (2:47)</a> · <a href="https://github.com/f-lab-jd/pool-citation-desk" target="_blank" rel="noopener">GitHub</a></span>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></span>
+        <span aria-hidden="true">·</span>
+        <span>On-chain DEX data by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a></span>
+        <span aria-hidden="true">·</span>
+        <span>Accounts read from Solana mainnet</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://youtu.be/6UL1I-K9D5k" target="_blank" rel="noopener">Demo video (2:47)</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/f-lab-jd/pool-citation-desk" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </footer>
   </body>
 </html>
