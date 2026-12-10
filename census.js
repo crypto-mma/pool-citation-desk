@@ -25,7 +25,51 @@ const DEX_NAMES = {
   "raydium-cpmm": "Raydium CPMM",
   zerofi: "ZeroFi",
 };
+const CANONICAL_MINTS = {
+  sol: ["SOL", "So11111111111111111111111111111111111111112"],
+  wsol: ["SOL", "So11111111111111111111111111111111111111112"],
+  usdc: ["USDC", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"],
+  usdt: ["USDT", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"],
+  jup: ["JUP", "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"],
+  bonk: ["BONK", "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"],
+  wif: ["WIF", "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"],
+  ray: ["RAY", "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"],
+  jto: ["JTO", "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL"],
+  pyth: ["PYTH", "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"],
+  orca: ["ORCA", "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE"],
+  popcat: ["POPCAT", "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"],
+  mew: ["MEW", "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5"],
+  w: ["W", "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ"],
+  tnsr: ["TNSR", "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6"],
+  drift: ["DRIFT", "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7"],
+  render: ["RENDER", "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof"],
+  hnt: ["HNT", "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux"],
+  pengu: ["PENGU", "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv"],
+  trump: ["TRUMP", "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN"],
+  fartcoin: ["FARTCOIN", "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"],
+  wen: ["WEN", "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk"],
+  samo: ["SAMO", "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"],
+};
 const dexName = (slug) => DEX_NAMES[slug] || slug || "unknown";
+const hasNonAscii = (text) => /[^\x00-\x7F]/.test(String(text || ""));
+const poolSymbol = (name, side = "base") => {
+  const parts = String(name || "").split("/");
+  const raw = (side === "base" ? parts[0] : parts[parts.length - 1] || "").trim();
+  return raw.replace(/\s+\d+(?:\.\d+)?%$/, "").trim();
+};
+function detectLookalike(mint, symbols, names = []) {
+  const nonAscii = symbols.some(hasNonAscii) || names.some(hasNonAscii);
+  let impersonates = null;
+  for (const raw of symbols) {
+    const sym = String(raw || "").trim();
+    const canonical = CANONICAL_MINTS[sym.toLowerCase()];
+    if (canonical && mint && mint !== canonical[1]) {
+      impersonates = { symbol: sym, expectedSymbol: canonical[0], expectedMint: canonical[1] };
+      break;
+    }
+  }
+  return { nonAscii, impersonates };
+}
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -148,7 +192,7 @@ function render() {
       .join("") + `<p class="embedfoot">Ghost Price Census · data by CoinGecko API · ${esc(meta.startedAt.slice(0, 10))} · <a href="./census.html" target="_blank" rel="noopener">full census</a></p>`;
   if (embed) return;
 
-  $("volumeNote").textContent = `Pools ranked by reported 24h USD volume (sort=h24_volume_usd_desc). ${v.thinPools} of the top ${v.pools} report under $1,000 of reserve; ${v.orderBookPools} order-book markets, which hold no pooled reserve by design, are excluded from that count. In a nearly empty pool each swap moves the price wildly, so USD volume computed from those prices can balloon: repeated swaps of the same few tokens can add up to millions in “volume” with almost nothing at stake. We read each SOL-paired pool's own vault on Solana mainnet to confirm it is really empty. A pool that was deep earlier and drained during the day fits the same data; either way its 24h volume can't be quoted as money at depth. This measures the reported figures, not who traded.${v.implausible?.length ? ` Separately, ${v.implausible.length} pool(s) report an average trade above $1M and are excluded as references: ${v.implausible.map((x) => `${x.name} (${/[^\x00-\x7F]/.test(x.name) ? "lookalike non-Latin letters, " : ""}rank #${x.rank}, ${usd(x.volume)} from ${x.trades} trades)`).join(", ")}.` : ""}`;
+  $("volumeNote").textContent = `Pools ranked by reported 24h USD volume (sort=h24_volume_usd_desc). ${v.thinPools} of the top ${v.pools} report under $1,000 of reserve; ${v.orderBookPools} order-book markets, which hold no pooled reserve by design, are excluded from that count. In a nearly empty pool each swap moves the price wildly, so USD volume computed from those prices can balloon: repeated swaps of the same few tokens can add up to millions in "volume" with almost nothing at stake. We read each SOL-paired pool's own vault on Solana mainnet to confirm it is really empty. A pool that was deep earlier and drained during the day fits the same data; either way its 24h volume can't be quoted as money at depth. This measures the reported figures, not who traded.${v.implausible?.length ? ` Separately, ${v.implausible.length} ${v.implausible.length === 1 ? "pool reports" : "pools report"} an average trade above $1M and ${v.implausible.length === 1 ? "is" : "are"} excluded as references: ${v.implausible.map((x) => `${x.name} (${hasNonAscii(x.name) ? "lookalike non-Latin letters, " : ""}rank #${x.rank}, ${usd(x.volume)} from ${x.trades} trades)`).join(", ")}.` : ""}`;
   const thin = v.worst.slice(0, 10);
   $("volumeChart").innerHTML = bars(thin, {
     label: (r) => `${r.name}`.slice(0, 22),
@@ -156,23 +200,31 @@ function render() {
     color: () => "var(--ghost)",
     note: (r) => `${usd(r.volume)} on ${usd(r.reserve)}`,
   });
+  const lookalikeTag = (r) => {
+    const flag = detectLookalike(r.base, [poolSymbol(r.name, "base")], [r.name]);
+    if (flag.nonAscii) return `<span class="tag" title="Contains non-Latin lookalike characters">lookalike</span>`;
+    if (flag.impersonates) {
+      return `<span class="tag" title="Mint ${esc(short(r.base))} is not canonical ${esc(flag.impersonates.expectedSymbol)} (${esc(short(flag.impersonates.expectedMint))})">lookalike</span>`;
+    }
+    return "";
+  };
   $("thinTable").innerHTML =
     `<thead><tr><th>Rank</th><th>Pool</th><th class="num">24h volume</th><th class="num">Reported reserve</th><th class="num">Trades</th><th class="num">SOL in vault (on chain)</th><th class="num">Newest tx before capture</th><th>Program</th><th>Links</th></tr></thead><tbody>` +
     thin
       .map(
-        (r) => `<tr><td>#${r.rank}</td><td>${esc(r.name)}</td><td class="num">${usd(r.volume)}</td><td class="num bad">${usd(r.reserve)}</td><td class="num">${r.trades?.toLocaleString("en-US") ?? "unknown"}</td><td class="num">${sol(r.account?.solVault)}</td><td class="num">${r.account?.txRate ? ago(r.account.txRate.newest) : "–"}</td><td>${esc(program(r.account))}</td><td>${link(gtPool(r.address), "Pool")} · ${link(explorer(r.address), "Explorer")}</td></tr>`,
+        (r) => `<tr><td>#${r.rank}</td><td>${esc(r.name)}${lookalikeTag(r)}</td><td class="num">${usd(r.volume)}</td><td class="num bad">${usd(r.reserve)}</td><td class="num">${r.trades?.toLocaleString("en-US") ?? "unknown"}</td><td class="num">${sol(r.account?.solVault)}</td><td class="num">${r.account?.txRate ? ago(r.account.txRate.newest) : "–"}</td><td>${esc(program(r.account))}</td><td>${link(gtPool(r.address), "Pool")} · ${link(explorer(r.address), "Explorer")}</td></tr>`,
       )
       .join("") +
     "</tbody>";
 
   const co = p.cohorts || {};
   const coText = Object.entries(co).map(([k, c]) => `${k}: ${c.tokensWithGhost} of ${c.tokens} tokens, ${c.ghostPools} pools`).join("; ");
-  $("priceNote").textContent = `For ${p.tokens} tokens, every pool on the first page was compared with the token's liquid pool (its eligible pool with the largest reserve). ${p.ghostPools} pools quoted a price at least ${GHOST_GAP}% away and recorded zero trades in 24 hours. By cohort: ${coText}. Anything that reads “a pool price” without checking activity can pick these up.`;
+  $("priceNote").textContent = `For ${p.tokens} tokens, every pool on the first page was compared with the token's liquid pool (its eligible pool with the largest reserve). ${p.ghostPools} pools quoted a price at least ${GHOST_GAP}% away and recorded zero trades in 24 hours. By cohort: ${coText}. Anything that reads "a pool price" without checking activity can pick these up.`;
   $("gapChart").innerHTML = bars(p.histogram, {
     label: (r) => `${r.label} away`,
     value: (r) => r.count,
     color: (r) => (r.label.startsWith("5") ? "var(--muted-bar)" : "var(--ghost)"),
-    note: (r) => `${r.count} pools`,
+    note: (r) => `${r.count} ${r.count === 1 ? "pool" : "pools"}`,
   });
   $("ghostTable").innerHTML =
     `<thead><tr><th>Token</th><th>Ghost pool</th><th>DEX</th><th class="num">Quoted</th><th class="num">Liquid price</th><th class="num">Off by</th><th class="num">Trades 24h</th><th>Program (on chain)</th><th>Links</th></tr></thead><tbody>` +
@@ -184,7 +236,11 @@ function render() {
       .join("") +
     "</tbody>";
 
-  $("tokenNote").textContent = `CoinGecko's aggregate USD price was within 1% of the liquid pool for ${a.within1} of the ${a.tokens} tokens it lists (median gap ${a.medianAbsGap?.toFixed(2) ?? "unknown"}%), and within ${a.ghostTokensMaxGap?.toFixed(1)}% for all ${a.ghostTokens} listed tokens that have ghost pools, so the ghosts did not move it. Of the ${a.thinTokens} studied tokens behind near-empty pools, CoinGecko lists an aggregate price for ${a.thinTokensListed}. Quote the aggregate, or a pool that passes the activity and depth check.`;
+  const ghostGapNote =
+    a.ghostTokens && a.ghostTokensMaxGap != null
+      ? `, and within ${a.ghostTokensMaxGap.toFixed(1)}% for all ${a.ghostTokens} listed tokens that have ghost pools, so the ghosts did not move it`
+      : "";
+  $("tokenNote").textContent = `CoinGecko's aggregate USD price was within 1% of the liquid pool for ${a.within1} of the ${a.tokens} tokens it lists (median gap ${a.medianAbsGap?.toFixed(2) ?? "unknown"}%)${ghostGapNote}. Of the ${a.thinTokens} studied tokens behind near-empty pools, CoinGecko lists an aggregate price for ${a.thinTokensListed}. Quote the aggregate, or a pool that passes the activity and depth check.`;
   $("tokenTable").innerHTML =
     `<thead><tr><th>Token</th><th>Cohort</th><th class="num">Pools</th><th class="num">Ghosts</th><th>Liquid reference pool</th><th class="num">Liquid price</th><th class="num">CoinGecko aggregate</th><th class="num">Gap</th><th>Raw</th></tr></thead><tbody>` +
     data.tokens
@@ -232,11 +288,15 @@ function thread() {
   const { volume: v, price: p, meta } = data;
   const w = p.worst[0];
   const t = v.worst.find((r) => r.account?.solVault != null) || v.worst[0];
+  const post3 = w
+    ? `3/ Ghost prices: ${p.tokensWithGhost} of ${p.tokens} quotable tokens have a pool quoting ${GHOST_GAP}%+ off the liquid pool with zero trades in 24h. Worst: ${w.symbol} on ${dexName(w.dex)}, ${gapText(w.gap, w.price, w.reference)} the liquid price.`
+    : `3/ Ghost prices: ${p.tokensWithGhost} of ${p.tokens} quotable tokens have a pool quoting ${GHOST_GAP}%+ off the liquid pool with zero trades in 24h.`;
+  const aggGap = data.aggregate.ghostTokensMaxGap != null ? ` Where ghosts exist, its aggregate stayed within ${data.aggregate.ghostTokensMaxGap.toFixed(1)}% of the liquid pool.` : "";
   return [
     `1/ ${v.thinPools} of the top ${v.pools} Solana pools by reported 24h volume hold under $1K. Together they report ${usd(v.thinUsd)} of "volume". Census of ${meta.startedAt.slice(0, 10)}, data by @coingecko_api.`,
-    `2/ Example: ${t.name} reports ${usd(t.volume)} in 24h. Its own SOL vault on Solana held ${t.account?.solVault != null ? sol(t.account.solVault) : "unknown"} at slot ${(t.account?.vaultSlot ?? meta.slot)?.toLocaleString("en-US")}. Huge volume, nothing at stake.`,
-    `3/ Ghost prices: ${p.tokensWithGhost} of ${p.tokens} quotable tokens have a pool quoting ${GHOST_GAP}%+ off the liquid pool with zero trades in 24h. Worst: ${w.symbol} on ${dexName(w.dex)}, ${gapText(w.gap, w.price, w.reference)} the liquid price.`,
-    `4/ ${data.leaders.unquotable} of the ${data.leaders.tokens} tokens leading that ranking have no pool passing a basic depth check; CoinGecko prices ${data.leaders.unquotableListed} of them. Where ghosts exist, its aggregate stayed within ${data.aggregate.ghostTokensMaxGap?.toFixed(1)}% of the liquid pool. Quote the aggregate. Receipts: ${pageUrl()} @superteam`,
+    `2/ Example: ${t.name} reports ${usd(t.volume)} in 24h. Its own SOL vault on Solana held ${t.account?.solVault != null ? sol(t.account.solVault) : "unknown"} at slot ${(t.account?.vaultSlot ?? meta.slot)?.toLocaleString("en-US")}. Reported volume cannot be quoted at depth.`,
+    post3,
+    `4/ ${data.leaders.unquotable} of the ${data.leaders.tokens} tokens leading that ranking have no pool passing a basic depth check; CoinGecko prices ${data.leaders.unquotableListed} of them.${aggGap} Quote the aggregate. Receipts: ${pageUrl()} @superteam`,
   ].join("\n\n");
 }
 
@@ -260,7 +320,7 @@ function card() {
   x.fillText(`top Solana pools by reported volume hold under $1K,`, 64, 310);
   x.fillText(`yet report ${usd(v.thinUsd)} of 24h "volume" between them.`, 64, 356);
   const tiles = [
-    [`${data.leaders.unquotable}/${data.leaders.tokens}`, "volume leaders: no quotable pool"],
+    [`${data.leaders.unquotable}/${data.leaders.tokens}`, "volume leaders: unquotable"],
     [`${data.leaders.unquotableListed}/${data.leaders.unquotable}`, "of those priced by CoinGecko"],
     [`${p.tokensWithGhost}/${p.tokens}`, "tokens with a ghost price"],
   ];
@@ -272,7 +332,7 @@ function card() {
     x.font = font(800, 60);
     x.fillText(b, left + 24, 490);
     x.fillStyle = "#9aa1ad";
-    x.font = font(500, 22);
+    x.font = font(500, 21);
     x.fillText(s, left + 24, 532);
   });
   x.fillStyle = "#9aa1ad";
@@ -318,54 +378,108 @@ function classify(mint, rows) {
     const reserve = num(at.reserve_in_usd);
     const checks = [[count, 1], [volume, 100], [reserve, 1000]];
     const eligible = checks.some(([v, l]) => v != null && v < l) ? false : checks.some(([v]) => v == null) ? null : true;
-    pools.push({ address: at.address, name: at.name || short(at.address), dex: relId(row, "dex") || row?.relationships?.dex?.data?.id, price: p, count, volume, reserve, eligible });
+    const name = at.name || short(at.address);
+    const symbol = poolSymbol(name, side);
+    const implausible = Boolean(count && volume != null && volume / count > 1e6);
+    pools.push({ address: at.address, name, symbol, side, dex: relId(row, "dex") || row?.relationships?.dex?.data?.id, price: p, count, volume, reserve, eligible, implausible });
   }
+  const lookalike = detectLookalike(mint, pools.map((p) => p.symbol), pools.map((p) => p.name));
+  const implausible = pools.filter((p) => p.implausible);
   // Same as census/analyze.py: a reported average trade above $1M is implausible.
-  const eligible = pools.filter((p) => p.eligible === true && !(p.count && p.volume / p.count > 1e6));
-  if (!eligible.length) return { pools, ref: null, ghosts: [] };
+  const eligible = pools.filter((p) => p.eligible === true && !p.implausible);
+  if (!eligible.length) return { pools, ref: null, ghosts: [], implausible, lookalike };
   const ref = eligible.reduce((m, p) => ((p.reserve || 0) > (m.reserve || 0) || ((p.reserve || 0) === (m.reserve || 0) && (p.volume || 0) > (m.volume || 0)) ? p : m));
   const ghosts = pools
     .filter((p) => p !== ref)
     .map((p) => ({ ...p, gap: (p.price / ref.price - 1) * 100 }))
-    .filter((p) => Math.abs(p.gap) >= GHOST_GAP && (p.count === 0 || p.eligible === false))
+    .filter((p) => Math.abs(p.gap) >= GHOST_GAP && p.count === 0)
     .sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
-  return { pools, ref, ghosts };
+  return { pools, ref, ghosts, implausible, lookalike };
+}
+
+let liveSeq = 0;
+let liveController = null;
+
+function formatAggregateLine(cgState, refPrice) {
+  if (cgState.status === "ok") {
+    const gapNote = refPrice ? ` (${((cgState.usd / refPrice - 1) * 100).toFixed(2)}% from the liquid pool)` : "";
+    return ` CoinGecko aggregate: ${price(cgState.usd)}${gapNote}.`;
+  }
+  if (cgState.status === "unlisted") return " CoinGecko lists no aggregate price for this mint.";
+  if (cgState.status === "rate_limited") return " CoinGecko aggregate lookup is rate limited (HTTP 429); try again in a minute.";
+  if (cgState.status === "http_error") return ` CoinGecko aggregate lookup returned HTTP ${cgState.http}.`;
+  return " CoinGecko aggregate lookup failed (network error).";
+}
+
+function guardBlock(r, mint) {
+  const warnings = [];
+  if (r.lookalike?.nonAscii) {
+    warnings.push("Lookalike character warning: pool names contain non-Latin characters (for example, homoglyphs mimicking USDT). Verify the exact mint address before quoting.");
+  }
+  if (r.lookalike?.impersonates) {
+    const imp = r.lookalike.impersonates;
+    warnings.push(`Lookalike token warning: pool symbol matches established ${imp.expectedSymbol}, but mint ${short(mint)} is not the canonical ${imp.expectedSymbol} mint (${short(imp.expectedMint)}).`);
+  }
+  if (r.implausible?.length) {
+    const top = r.implausible[0];
+    warnings.push(`Implausible volume guard: excluded ${r.implausible.length} ${r.implausible.length === 1 ? "pool" : "pools"} reporting an average trade above $1M (${top.name}: ${usd(top.volume)} from ${top.count} trades).`);
+  }
+  return warnings.length ? `<div class="guard">${warnings.map((w) => `<p>${esc(w)}</p>`).join("")}</div>` : "";
 }
 
 async function live(event) {
-  event.preventDefault();
+  if (event) event.preventDefault();
   const mint = $("mint").value.trim();
   const out = $("liveOut");
   if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(mint)) {
     out.innerHTML = `<p class="verdict">That doesn't look like a Solana mint address.</p>`;
     return;
   }
+  const seq = ++liveSeq;
+  liveController?.abort();
+  const ctrl = new AbortController();
+  liveController = ctrl;
+  const timer = setTimeout(() => ctrl.abort(), 15000);
   out.textContent = "Reading pools and CoinGecko's aggregate price…";
   const started = new Date().toISOString().slice(0, 19) + "Z";
   try {
     const [pr, cg] = await Promise.all([
-      fetch(`${GT}/tokens/${mint}/pools?page=1`, { headers: { Accept: "application/json" } }),
-      fetch(`${CG_PRICE}?contract_addresses=${mint}&vs_currencies=usd&include_last_updated_at=true`).catch(() => null),
+      fetch(`${GT}/tokens/${mint}/pools?page=1`, { headers: { Accept: "application/json" }, signal: ctrl.signal }),
+      fetch(`${CG_PRICE}?contract_addresses=${mint}&vs_currencies=usd&include_last_updated_at=true`, { signal: ctrl.signal }).catch(() => null),
     ]);
-    if (pr.status === 429) throw new Error("The public API is rate limited right now. Try again in a minute.");
+    if (seq !== liveSeq) return;
+    if (pr.status === 429) throw new Error("The public pool API is rate limited right now (HTTP 429). Try again in a minute.");
     if (pr.status === 404) throw new Error("No pools found for this mint.");
     if (!pr.ok) throw new Error(`Pool lookup returned HTTP ${pr.status}.`);
     const rows = (await pr.json()).data || [];
-    let agg = null;
-    if (cg && cg.ok) agg = num((await cg.json())?.[mint]?.usd);
+    let cgState = { status: "network" };
+    if (cg) {
+      if (cg.status === 429) cgState = { status: "rate_limited" };
+      else if (!cg.ok) cgState = { status: "http_error", http: cg.status };
+      else {
+        const agg = num((await cg.json())?.[mint]?.usd);
+        cgState = agg != null ? { status: "ok", usd: agg } : { status: "unlisted" };
+      }
+    }
+    if (seq !== liveSeq) return;
     const r = classify(mint, rows);
+    const guards = guardBlock(r, mint);
+    const aggLine = formatAggregateLine(cgState, r.ref?.price);
     if (!r.ref) {
-      out.innerHTML = `<p class="verdict bad">None of the ${r.pools.length} priced pools passes the activity and depth check. No pool price here is safe to quote.</p>`;
+      out.innerHTML = `<p class="verdict bad">None of the ${r.pools.length} priced pools passes the activity and depth check. No pool price here is safe to quote.${aggLine}</p>${guards}<p class="sub">Read live at ${started} from GeckoTerminal and CoinGecko. Not recorded.</p>`;
       return;
     }
-    const aggLine = agg ? ` CoinGecko aggregate: ${price(agg)} (${((agg / r.ref.price - 1) * 100).toFixed(2)}% from the liquid pool).` : " CoinGecko lists no aggregate price for this mint.";
     const list = r.ghosts
       .slice(0, 8)
       .map((g) => `<li>${esc(g.name)} on ${esc(dexName(g.dex))}: ${price(g.price)}, ${gapText(g.gap, g.price, r.ref.price)} off, ${g.count ?? "unknown"} trades · ${link(gtPool(g.address), "Pool")} · ${link(explorer(g.address), "Explorer")}</li>`)
       .join("");
-    out.innerHTML = `<p class="verdict${r.ghosts.length ? " bad" : ""}"><b>${r.ghosts.length} ghost price${r.ghosts.length === 1 ? "" : "s"}</b> among ${r.pools.length} priced pools. Liquid reference: ${esc(r.ref.name)} on ${esc(dexName(r.ref.dex))} at ${price(r.ref.price)} (${usd(r.ref.reserve)} reserve, ${r.ref.count} trades).${aggLine}</p>${list ? `<ul>${list}</ul>` : ""}<p class="sub">Read live at ${started} from GeckoTerminal and CoinGecko. Not recorded.</p>`;
+    out.innerHTML = `<p class="verdict${r.ghosts.length ? " bad" : ""}"><b>${r.ghosts.length} ghost price${r.ghosts.length === 1 ? "" : "s"}</b> among ${r.pools.length} priced pools. Liquid reference: ${esc(r.ref.name)} on ${esc(dexName(r.ref.dex))} at ${price(r.ref.price)} (${usd(r.ref.reserve)} reserve, ${r.ref.count} trades).${aggLine}</p>${guards}${list ? `<ul>${list}</ul>` : ""}<p class="sub">Read live at ${started} from GeckoTerminal and CoinGecko. Not recorded.</p>`;
   } catch (err) {
-    out.innerHTML = `<p class="verdict">${esc(err.message || "The live read failed.")} The recorded census above is unaffected.</p>`;
+    if (seq !== liveSeq) return;
+    const msg = err?.name === "AbortError" ? "The live read timed out after 15 seconds." : err.message || "The live read failed.";
+    out.innerHTML = `<p class="verdict">${esc(msg)} The recorded census above is unaffected.</p>`;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -391,7 +505,13 @@ async function boot() {
     copy(`<iframe src="${pageUrl()}?embed=1" width="100%" height="260" style="border:0" title="Ghost Price Census"></iframe>`),
   );
   $("liveForm").addEventListener("submit", live);
+  for (const btn of document.querySelectorAll("[data-sample-mint]")) {
+    btn.addEventListener("click", () => {
+      $("mint").value = btn.dataset.sampleMint;
+      live();
+    });
+  }
 }
 
 if (browser) boot();
-if (typeof module !== "undefined") module.exports = { classify, plainDecimal, usd, price, sol, dexName };
+if (typeof module !== "undefined") module.exports = { classify, detectLookalike, formatAggregateLine, plainDecimal, usd, price, sol, dexName };
