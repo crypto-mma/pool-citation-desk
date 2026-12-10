@@ -5,7 +5,7 @@ window.POOL_DESK_STRINGS = {
     "docTitle": "Pool Citation Desk · Check a reported Solana pool price",
     "appName": "Pool Citation Desk",
     "tagline": "Check a reported Solana pool price before you quote it.",
-    "censusLink": "Ghost Price Census",
+    "censusLink": "Census",
     "langNav": "Language",
     "addressLabel": "Reported pool address",
     "addressPlaceholder": "Paste a Solana pool address",

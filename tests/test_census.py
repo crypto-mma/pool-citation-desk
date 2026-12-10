@@ -92,6 +92,35 @@ class CensusRules(unittest.TestCase):
         ]
         self.assertEqual(analyze.sol_in_vaults(values), 0.25)
 
+    def test_human_readable_formatting_avoids_scientific_notation_and_marks_lookalikes(self):
+        self.assertEqual(analyze.fmt_sol(8.2e-8), "0.000000082 SOL")
+        self.assertEqual(analyze.fmt_sol(1e-9), "0.000000001 SOL")
+        self.assertEqual(analyze.fmt_sol(0.00012), "0.00012 SOL")
+        self.assertEqual(analyze.fmt_sol(0.0), "0 SOL")
+        self.assertEqual(analyze.dex_name("meteora"), "Meteora")
+        self.assertEqual(analyze.dex_name("raydium-clmm"), "Raydium CLMM")
+        node = shutil.which("node")
+        if node:
+            script = (
+                "const {usd,price,sol,dexName}=require(process.argv[1]);"
+                "console.log(JSON.stringify({"
+                "vault:sol(8.2e-8),lamport:sol(1e-9),res:usd(2.8086e-6),"
+                "bonk:price(1.896760631e-6),dex:dexName('raydium-clmm')"
+                "}))"
+            )
+            out = subprocess.run([node, "-e", script, str(ROOT / "static/census.js")],
+                                 capture_output=True, text=True, check=True)
+            self.assertEqual(
+                json.loads(out.stdout),
+                {
+                    "vault": "0.000000082 SOL",
+                    "lamport": "0.000000001 SOL",
+                    "res": "$0.0000028",
+                    "bonk": "$0.000001897",
+                    "dex": "Raydium CLMM",
+                },
+            )
+
 
 class CaptureGate(unittest.TestCase):
     def recorder(self, statuses):
@@ -137,6 +166,10 @@ class RecordedCensus(unittest.TestCase):
         self.assertEqual(latest["headline"], analyze.headline(latest))
         ghost = f"{latest['price']['tokensWithGhost']} of {latest['price']['tokens']} quotable tokens"
         self.assertTrue(any(ghost in line for line in latest["headline"]))
+        for line in latest["headline"]:
+            self.assertNotRegex(line, r"\d(?:\.\d+)?e[+-]?\d+", line)
+        if any(not x["name"].isascii() for x in latest["volume"].get("implausible", [])):
+            self.assertTrue(any("lookalike non-Latin letters" in line for line in latest["headline"]))
 
     def test_server_serves_census_page_and_data(self):
         for path in ("/census.html", "/census.js", "/census.css", "/census/latest.json"):

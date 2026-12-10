@@ -4,18 +4,18 @@
 
 [Open the Ghost Price Census](https://f-lab-jd.github.io/pool-citation-desk/census.html) · [Open the Desk](https://f-lab-jd.github.io/pool-citation-desk/)
 
-**Latest recorded census at the time of writing** (2026-12-09T11:59:56Z, Solana slot 479,394,540, 107 requests, 1 failed). The page always shows the newest published run:
+**Latest recorded census at the time of writing** (2026-12-10T03:22:08Z, Solana slot 479,650,455, 107 requests, 0 failed). The page always shows the newest published run:
 
-- 73 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $755.4M of volume between them. Either that volume was priced off near-zero depth or the pools were drained during the day; either way it is not a figure to quote.
-- On chain, QRL / SOL (reported $41.6M of 24h volume) held 0.00012 SOL in its own vault at finalized slot 479,394,543.
-- 1 top pool reports an average trade above $1M. The largest, ՍЅᎠТ / ՍЅᎠТ (rank #1), reports $954M from 16 trades.
-- 20 of the 24 tokens leading that ranking have no pool that passes a basic activity and depth check (1 trade, $100 volume, $1,000 reserve, average trade under $1M). CoinGecko lists an aggregate price for 0 of those 20. 1 more was not readable (provider error) and is left out.
-- Ghost prices: 3 of 22 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (23 pools). Worst: a DRIFT pool on meteora at 147× the liquid price.
-- CoinGecko's aggregate price ignored them: for all 3 listed tokens with ghost pools it stayed within 2.6% of the liquid pool.
+- 69 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $748.0M of volume between them. Either that volume was priced off near-zero depth or the pools were drained during the day; either way it is not a figure to quote.
+- On chain, STRN / SOL (reported $47.6M of 24h volume) held 0.000000082 SOL in its own vault at finalized slot 479,650,458.
+- 1 top pool reports an average trade above $1M. The largest, ՍЅᎠТ / ՍЅᎠТ (lookalike non-Latin letters, rank #4), reports $29M from 2 trades.
+- 21 of the 25 tokens leading that ranking have no pool that passes a basic activity and depth check (1 trade, $100 volume, $1,000 reserve, average trade under $1M). CoinGecko lists an aggregate price for 0 of those 21.
+- Ghost prices: 3 of 22 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (23 pools). Worst: a DRIFT pool on Meteora at 154× the liquid price.
+- CoinGecko's aggregate price ignored them: for all 3 listed tokens with ghost pools it stayed within 0.9% of the liquid pool.
 
-A GitHub Actions job (`.github/workflows/census.yml`) is scheduled to capture a new run every 4 hours (run 3 came from it via a manual dispatch; runs 1–2 were captured by hand) with the repository's `GITHUB_TOKEN` only, replays it, runs the tests, commits it as `github-actions[bot]` and republishes Pages. If the providers fail (incomplete ranking or more than 15% failed requests), nothing is published and the attempt is logged in `static/census/skipped.json`. The page's "Run by run" charts show every published run.
+A GitHub Actions job (`.github/workflows/census.yml`) is scheduled to capture a new run every 4 hours (runs 1–2 were captured by hand, run 3 came from a manual dispatch, and run 4 from the scheduled cron) with the repository's `GITHUB_TOKEN` only, replays it, runs the tests, commits it as `github-actions[bot]` and republishes Pages. If the providers fail (incomplete ranking or more than 15% failed requests), nothing is published and the attempt is logged in `static/census/skipped.json` (1 skipped attempt so far). The page's "Run by run" charts show every published run.
 
-Published runs when this README was written: 20261209T072718Z: 70/100 near-empty, $765.3M, 22 ghost pools · 20261209T074723Z: 71/100 near-empty, $772.1M, 22 ghost pools · 20261209T115956Z: 73/100 near-empty, $755.4M, 23 ghost pools.
+Published runs when this README was written: 20261209T072718Z: 70/100 near-empty, $765.3M, 22 ghost pools · 20261209T074723Z: 71/100 near-empty, $772.1M, 22 ghost pools · 20261209T115956Z: 73/100 near-empty, $755.4M, 23 ghost pools · 20261210T032208Z: 69/100 near-empty, $748.0M, 23 ghost pools.
 
 ![Ghost Price Census share card](screenshots/09-share-card.png)
 

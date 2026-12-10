@@ -22,11 +22,39 @@ THIN_RESERVE = 1000
 WSOL = "So11111111111111111111111111111111111111112"
 # Order-book venues hold no pooled reserve by design, so a zero reserve there is not "thin".
 ORDER_BOOK_DEXES = ("manifest", "phoenix", "openbook")
+DEX_NAMES = {
+    "meteora": "Meteora",
+    "meteora-dlmm": "Meteora DLMM",
+    "meteora-damm-v2": "Meteora DAMM v2",
+    "orca": "Orca",
+    "pumpswap": "PumpSwap",
+    "raydium": "Raydium",
+    "raydium-clmm": "Raydium CLMM",
+    "raydium-cpmm": "Raydium CPMM",
+    "zerofi": "ZeroFi",
+}
 QUOTE_MINTS = {
     "So11111111111111111111111111111111111111112",
     "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
     "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
 }
+
+
+def dex_name(slug):
+    return DEX_NAMES.get(slug, slug)
+
+
+def fmt_sol(amount):
+    """Format a SOL balance in plain decimal without scientific notation."""
+    if amount == 0:
+        return "0 SOL"
+    if abs(amount) >= 1:
+        text = f"{amount:,.4f}".rstrip("0").rstrip(".")
+    else:
+        text = f"{amount:.9f}".rstrip("0").rstrip(".")
+        if text in ("", "0", "-0"):
+            text = f"{amount:.12f}".rstrip("0").rstrip(".") or "0"
+    return f"{text} SOL"
 
 
 def sol_in_vaults(values):
@@ -232,13 +260,14 @@ def headline(summary):
     if proof and slot:
         lines.append(
             f"On chain, {proof['name']} (reported ${proof['volume'] / 1e6:,.1f}M of 24h volume) held "
-            f"{proof['account']['solVault']:.2g} SOL in its own vault at finalized slot {slot:,}."
+            f"{fmt_sol(proof['account']['solVault'])} in its own vault at finalized slot {slot:,}."
         )
     if v["implausible"]:
         w = max(v["implausible"], key=lambda x: x["volume"] or 0)
+        tag = f"lookalike non-Latin letters, rank #{w['rank']}" if not w["name"].isascii() else f"rank #{w['rank']}"
         lines.append(
             f"{len(v['implausible'])} top pool{'s report' if len(v['implausible']) != 1 else ' reports'} an average trade "
-            f"above ${IMPLAUSIBLE_AVG_TRADE_USD / 1e6:.0f}M. The largest, {w['name']} (rank #{w['rank']}), reports "
+            f"above ${IMPLAUSIBLE_AVG_TRADE_USD / 1e6:.0f}M. The largest, {w['name']} ({tag}), reports "
             f"${w['volume'] / 1e6:,.0f}M from {w['trades']} trades."
         )
     lead = summary["leaders"]
@@ -257,7 +286,7 @@ def headline(summary):
         lines.append(
             f"Ghost prices: {p['tokensWithGhost']} of {p['tokens']} quotable tokens have a pool quoting "
             f"{GHOST_GAP:.0f}%+ away from their liquid pool with zero trades in 24h ({p['ghostPools']} pools). "
-            f"Worst: a {w['symbol']} pool on {w['dex']} at {size}."
+            f"Worst: a {w['symbol']} pool on {dex_name(w['dex'])} at {size}."
         )
     if a["ghostTokens"]:
         lines.append(
