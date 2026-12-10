@@ -120,12 +120,29 @@ code,
 }
 .censuslink {
   margin-left: auto;
+  color: var(--sub);
+  text-decoration: none;
   font-size: 14px;
-  font-weight: 600;
+  padding: 10px 8px;
   white-space: nowrap;
+}
+.censuslink:hover {
+  color: var(--ink);
 }
 .censuslink + .lang {
   margin-left: 0;
+  padding-left: 12px;
+  align-items: center;
+  position: relative;
+}
+.censuslink + .lang::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 14px;
+  border-left: 1px solid var(--line);
 }
 .lang {
   margin-left: auto;
@@ -603,6 +620,17 @@ details.more table {
   }
   .top-in {
     min-height: 52px;
+    gap: 4px 10px;
+    flex-wrap: wrap;
+  }
+  .censuslink {
+    padding: 10px 6px;
+  }
+  .censuslink + .lang {
+    padding-left: 8px;
+  }
+  .lang a {
+    padding: 10px 6px;
   }
   .lookup {
     padding: 14px 0 12px;

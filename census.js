@@ -14,11 +14,32 @@ const PROGRAMS = {
   CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK: "Raydium CLMM",
   CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C: "Raydium CPMM",
 };
+const DEX_NAMES = {
+  meteora: "Meteora",
+  "meteora-dlmm": "Meteora DLMM",
+  "meteora-damm-v2": "Meteora DAMM v2",
+  orca: "Orca",
+  pumpswap: "PumpSwap",
+  raydium: "Raydium",
+  "raydium-clmm": "Raydium CLMM",
+  "raydium-cpmm": "Raydium CPMM",
+  zerofi: "ZeroFi",
+};
+const dexName = (slug) => DEX_NAMES[slug] || slug || "unknown";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const short = (a) => (a ? a.slice(0, 4) + "…" + a.slice(-4) : "");
+const plainDecimal = (n, sig) => {
+  if (n === 0) return "0";
+  const sign = n < 0 ? "-" : "";
+  const a = Math.abs(n);
+  const exp = Math.floor(Math.log10(a));
+  const decimals = Math.min(Math.max(0, sig - 1 - exp), 12);
+  const s = a.toFixed(decimals);
+  return sign + (s.includes(".") ? s.replace(/\.?0+$/, "") : s);
+};
 const usd = (n) => {
   if (n == null) return "unknown";
   const a = Math.abs(n);
@@ -27,9 +48,16 @@ const usd = (n) => {
   if (a >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
   if (a >= 1) return "$" + n.toFixed(2);
   if (a === 0) return "$0";
-  return "$" + n.toPrecision(2);
+  return "$" + plainDecimal(n, 2);
 };
-const price = (n) => (n == null ? "unknown" : n >= 1 ? "$" + n.toFixed(4) : "$" + n.toPrecision(4));
+const price = (n) => (n == null ? "unknown" : n >= 1 ? "$" + n.toFixed(4) : "$" + plainDecimal(n, 4));
+const sol = (n) => {
+  if (n == null) return "n/a";
+  if (n === 0) return "0 SOL";
+  if (Math.abs(n) >= 1) return Number(n.toFixed(4)).toLocaleString("en-US", { maximumFractionDigits: 4 }) + " SOL";
+  const s = n.toFixed(9).replace(/\.?0+$/, "");
+  return (s && s !== "0" ? s : plainDecimal(n, 2)) + " SOL";
+};
 const gapText = (g, quoted, ref) => {
   if (g == null) return "unknown";
   const times = quoted / ref;
@@ -97,9 +125,17 @@ function renderTrend(skipped) {
 
 function render() {
   const { meta, volume: v, price: p, aggregate: a } = data;
-  $("run").textContent = `Recorded ${meta.startedAt.replace("T", " ").replace("Z", " UTC")} · ${meta.requests} requests, ${meta.failed} failed · Solana slot ${meta.slot?.toLocaleString("en-US") ?? "unknown"}`;
-  $("lead").innerHTML = `<em>${v.thinPools} of the top ${v.pools}</em> Solana pools by reported volume are nearly empty. Their ${usd(v.thinUsd)} of reported volume is not a figure to quote.`;
-  $("findings").innerHTML = data.headline.map((l) => `<li>${esc(l)}</li>`).join("");
+  $("run").innerHTML = [
+    `Recorded ${meta.startedAt.replace("T", " ").replace("Z", " UTC")}`,
+    `${meta.requests} requests, ${meta.failed} failed`,
+    `Solana slot ${meta.slot?.toLocaleString("en-US") ?? "unknown"}`,
+  ]
+    .map((part) => `<span class="nowrap">${esc(part)}</span>`)
+    .join(" · ");
+  $("lead").innerHTML = `<em>${v.thinPools} of the top ${v.pools}</em> Solana pools by reported volume hold under $1,000. Their ${usd(v.thinUsd)} of reported volume is not a figure to quote.`;
+  const leadPrefix = `${v.thinPools} of the top ${v.pools} `;
+  const bullets = data.headline.length > 1 && data.headline[0].startsWith(leadPrefix) ? data.headline.slice(1) : data.headline;
+  $("findings").innerHTML = bullets.map((l) => `<li>${esc(l)}</li>`).join("");
   $("tiles").innerHTML =
     [
       [`${v.thinPools}/${v.pools}`, `top pools by reported volume hold under $1K`, true],
@@ -112,7 +148,7 @@ function render() {
       .join("") + `<p class="embedfoot">Ghost Price Census · data by CoinGecko API · ${esc(meta.startedAt.slice(0, 10))} · <a href="./census.html" target="_blank" rel="noopener">full census</a></p>`;
   if (embed) return;
 
-  $("volumeNote").textContent = `Pools ranked by reported 24h USD volume (sort=h24_volume_usd_desc). ${v.thinPools} of the top ${v.pools} report under $1,000 of reserve; ${v.orderBookPools} order-book markets, which hold no pooled reserve by design, are excluded from that count. In a nearly empty pool each swap moves the price wildly, so USD volume computed from those prices can balloon: repeated swaps of the same few tokens can add up to millions in “volume” with almost nothing at stake. We read each SOL-paired pool's own vault on Solana mainnet to confirm it is really empty. A pool that was deep earlier and drained during the day fits the same data; either way its 24h volume can't be quoted as money at depth. This measures the reported figures, not who traded.${v.implausible?.length ? ` Separately, ${v.implausible.length} pool(s) report an average trade above $1M and are excluded as references: ${v.implausible.map((x) => `${x.name}${/[^\x00-\x7F]/.test(x.name) ? " (lookalike non-Latin letters)" : ""} (#${x.rank}, ${usd(x.volume)} from ${x.trades} trades)`).join(", ")}.` : ""}`;
+  $("volumeNote").textContent = `Pools ranked by reported 24h USD volume (sort=h24_volume_usd_desc). ${v.thinPools} of the top ${v.pools} report under $1,000 of reserve; ${v.orderBookPools} order-book markets, which hold no pooled reserve by design, are excluded from that count. In a nearly empty pool each swap moves the price wildly, so USD volume computed from those prices can balloon: repeated swaps of the same few tokens can add up to millions in “volume” with almost nothing at stake. We read each SOL-paired pool's own vault on Solana mainnet to confirm it is really empty. A pool that was deep earlier and drained during the day fits the same data; either way its 24h volume can't be quoted as money at depth. This measures the reported figures, not who traded.${v.implausible?.length ? ` Separately, ${v.implausible.length} pool(s) report an average trade above $1M and are excluded as references: ${v.implausible.map((x) => `${x.name} (${/[^\x00-\x7F]/.test(x.name) ? "lookalike non-Latin letters, " : ""}rank #${x.rank}, ${usd(x.volume)} from ${x.trades} trades)`).join(", ")}.` : ""}`;
   const thin = v.worst.slice(0, 10);
   $("volumeChart").innerHTML = bars(thin, {
     label: (r) => `${r.name}`.slice(0, 22),
@@ -124,7 +160,7 @@ function render() {
     `<thead><tr><th>Rank</th><th>Pool</th><th class="num">24h volume</th><th class="num">Reported reserve</th><th class="num">Trades</th><th class="num">SOL in vault (on chain)</th><th class="num">Newest tx before capture</th><th>Program</th><th>Links</th></tr></thead><tbody>` +
     thin
       .map(
-        (r) => `<tr><td>#${r.rank}</td><td>${esc(r.name)}</td><td class="num">${usd(r.volume)}</td><td class="num bad">${usd(r.reserve)}</td><td class="num">${r.trades?.toLocaleString("en-US") ?? "unknown"}</td><td class="num">${r.account?.solVault != null ? r.account.solVault.toPrecision(3) + " SOL" : "n/a"}</td><td class="num">${r.account?.txRate ? ago(r.account.txRate.newest) : "–"}</td><td>${esc(program(r.account))}</td><td>${link(gtPool(r.address), "Pool")} · ${link(explorer(r.address), "Explorer")}</td></tr>`,
+        (r) => `<tr><td>#${r.rank}</td><td>${esc(r.name)}</td><td class="num">${usd(r.volume)}</td><td class="num bad">${usd(r.reserve)}</td><td class="num">${r.trades?.toLocaleString("en-US") ?? "unknown"}</td><td class="num">${sol(r.account?.solVault)}</td><td class="num">${r.account?.txRate ? ago(r.account.txRate.newest) : "–"}</td><td>${esc(program(r.account))}</td><td>${link(gtPool(r.address), "Pool")} · ${link(explorer(r.address), "Explorer")}</td></tr>`,
       )
       .join("") +
     "</tbody>";
@@ -143,7 +179,7 @@ function render() {
     p.worst
       .slice(0, 15)
       .map(
-        (g) => `<tr><td>${esc(g.symbol)}</td><td>${esc(g.name)}</td><td>${esc(g.dex)}</td><td class="num">${price(g.price)}</td><td class="num">${price(g.reference)}</td><td class="num bad">${gapText(g.gap, g.price, g.reference)}</td><td class="num">${g.trades ?? "unknown"}</td><td>${esc(program(g.account))}</td><td>${link(gtPool(g.address), "Pool")} · ${link(explorer(g.address), "Explorer")}</td></tr>`,
+        (g) => `<tr><td>${esc(g.symbol)}</td><td>${esc(g.name)}</td><td>${esc(dexName(g.dex))}</td><td class="num">${price(g.price)}</td><td class="num">${price(g.reference)}</td><td class="num bad">${gapText(g.gap, g.price, g.reference)}</td><td class="num">${g.trades ?? "unknown"}</td><td>${esc(program(g.account))}</td><td>${link(gtPool(g.address), "Pool")} · ${link(explorer(g.address), "Explorer")}</td></tr>`,
       )
       .join("") +
     "</tbody>";
@@ -153,7 +189,7 @@ function render() {
     `<thead><tr><th>Token</th><th>Cohort</th><th class="num">Pools</th><th class="num">Ghosts</th><th>Liquid reference pool</th><th class="num">Liquid price</th><th class="num">CoinGecko aggregate</th><th class="num">Gap</th><th>Raw</th></tr></thead><tbody>` +
     data.tokens
       .map(
-        (t) => `<tr><td>${link(gtToken(t.mint), t.symbol)}</td><td>${esc(t.cohort)}</td><td class="num">${t.pools}</td><td class="num${t.ghosts.length ? " bad" : ""}">${t.ghosts.length}</td><td>${esc(t.reference.name)} · ${esc(t.reference.dex)}</td><td class="num">${price(t.reference.price)}</td><td class="num">${t.aggregate != null ? price(t.aggregate) : "not listed"}</td><td class="num">${t.aggregateGap != null ? t.aggregateGap.toFixed(2) + "%" : "–"}</td><td>${t.raw ? link("./census/objects/" + t.raw, "pools") : ""} ${t.priceRaw ? link("./census/objects/" + t.priceRaw, "price") : ""}</td></tr>`,
+        (t) => `<tr><td>${link(gtToken(t.mint), t.symbol)}</td><td>${esc(t.cohort)}</td><td class="num">${t.pools}</td><td class="num${t.ghosts.length ? " bad" : ""}">${t.ghosts.length}</td><td>${esc(t.reference.name)} · ${esc(dexName(t.reference.dex))}</td><td class="num">${price(t.reference.price)}</td><td class="num">${t.aggregate != null ? price(t.aggregate) : "not listed"}</td><td class="num">${t.aggregateGap != null ? t.aggregateGap.toFixed(2) + "%" : "–"}</td><td>${t.raw ? link("./census/objects/" + t.raw, "pools") : ""} ${t.priceRaw ? link("./census/objects/" + t.priceRaw, "price") : ""}</td></tr>`,
       )
       .join("") +
     "</tbody>";
@@ -198,8 +234,8 @@ function thread() {
   const t = v.worst.find((r) => r.account?.solVault != null) || v.worst[0];
   return [
     `1/ ${v.thinPools} of the top ${v.pools} Solana pools by reported 24h volume hold under $1K. Together they report ${usd(v.thinUsd)} of "volume". Census of ${meta.startedAt.slice(0, 10)}, data by @coingecko_api.`,
-    `2/ Example: ${t.name} reports ${usd(t.volume)} in 24h. Its own SOL vault on Solana held ${t.account?.solVault != null ? t.account.solVault.toPrecision(2) + " SOL" : "unknown"} at slot ${(t.account?.vaultSlot ?? meta.slot)?.toLocaleString("en-US")}. Huge volume, nothing at stake.`,
-    `3/ Ghost prices: ${p.tokensWithGhost} of ${p.tokens} quotable tokens have a pool quoting ${GHOST_GAP}%+ off the liquid pool with zero trades in 24h. Worst: ${w.symbol} on ${w.dex}, ${gapText(w.gap, w.price, w.reference)} the liquid price.`,
+    `2/ Example: ${t.name} reports ${usd(t.volume)} in 24h. Its own SOL vault on Solana held ${t.account?.solVault != null ? sol(t.account.solVault) : "unknown"} at slot ${(t.account?.vaultSlot ?? meta.slot)?.toLocaleString("en-US")}. Huge volume, nothing at stake.`,
+    `3/ Ghost prices: ${p.tokensWithGhost} of ${p.tokens} quotable tokens have a pool quoting ${GHOST_GAP}%+ off the liquid pool with zero trades in 24h. Worst: ${w.symbol} on ${dexName(w.dex)}, ${gapText(w.gap, w.price, w.reference)} the liquid price.`,
     `4/ ${data.leaders.unquotable} of the ${data.leaders.tokens} tokens leading that ranking have no pool passing a basic depth check; CoinGecko prices ${data.leaders.unquotableListed} of them. Where ghosts exist, its aggregate stayed within ${data.aggregate.ghostTokensMaxGap?.toFixed(1)}% of the liquid pool. Quote the aggregate. Receipts: ${pageUrl()} @superteam`,
   ].join("\n\n");
 }
@@ -325,9 +361,9 @@ async function live(event) {
     const aggLine = agg ? ` CoinGecko aggregate: ${price(agg)} (${((agg / r.ref.price - 1) * 100).toFixed(2)}% from the liquid pool).` : " CoinGecko lists no aggregate price for this mint.";
     const list = r.ghosts
       .slice(0, 8)
-      .map((g) => `<li>${esc(g.name)} on ${esc(g.dex)}: ${price(g.price)}, ${gapText(g.gap, g.price, r.ref.price)} off, ${g.count ?? "unknown"} trades · ${link(gtPool(g.address), "Pool")} · ${link(explorer(g.address), "Explorer")}</li>`)
+      .map((g) => `<li>${esc(g.name)} on ${esc(dexName(g.dex))}: ${price(g.price)}, ${gapText(g.gap, g.price, r.ref.price)} off, ${g.count ?? "unknown"} trades · ${link(gtPool(g.address), "Pool")} · ${link(explorer(g.address), "Explorer")}</li>`)
       .join("");
-    out.innerHTML = `<p class="verdict${r.ghosts.length ? " bad" : ""}"><b>${r.ghosts.length} ghost price${r.ghosts.length === 1 ? "" : "s"}</b> among ${r.pools.length} priced pools. Liquid reference: ${esc(r.ref.name)} on ${esc(r.ref.dex)} at ${price(r.ref.price)} (${usd(r.ref.reserve)} reserve, ${r.ref.count} trades).${aggLine}</p>${list ? `<ul>${list}</ul>` : ""}<p class="sub">Read live at ${started} from GeckoTerminal and CoinGecko. Not recorded.</p>`;
+    out.innerHTML = `<p class="verdict${r.ghosts.length ? " bad" : ""}"><b>${r.ghosts.length} ghost price${r.ghosts.length === 1 ? "" : "s"}</b> among ${r.pools.length} priced pools. Liquid reference: ${esc(r.ref.name)} on ${esc(dexName(r.ref.dex))} at ${price(r.ref.price)} (${usd(r.ref.reserve)} reserve, ${r.ref.count} trades).${aggLine}</p>${list ? `<ul>${list}</ul>` : ""}<p class="sub">Read live at ${started} from GeckoTerminal and CoinGecko. Not recorded.</p>`;
   } catch (err) {
     out.innerHTML = `<p class="verdict">${esc(err.message || "The live read failed.")} The recorded census above is unaffected.</p>`;
   }
@@ -358,4 +394,4 @@ async function boot() {
 }
 
 if (browser) boot();
-if (typeof module !== "undefined") module.exports = { classify };
+if (typeof module !== "undefined") module.exports = { classify, plainDecimal, usd, price, sol, dexName };
