@@ -1,6 +1,6 @@
 # Superteam Earn submission draft (Analytics, Data & Media)
 
-Paste each answer into the matching field. Figures below match census run `20261210T091308Z` (`2026-12-10 09:13:08 UTC`, 5 published runs, authenticated `CoinGecko API (pro key)`, GitHub Actions run `48512244486`, commit `5a1a0b0`). The 2:47 demo video was recorded live against run 4 (`20261210T032208Z`), and the live site continues to add a new run every 4 hours. Before pasting, refresh the headline figures from `static/census/latest.json` if a newer run has been published.
+Paste each answer into the matching field. Figures below match census run `20261210T091308Z` (`2026-12-10 09:13:08 UTC`, 5 published runs, authenticated `CoinGecko API (pro key)`, GitHub Actions run `48512244486`, commit `5a1a0b0`). The 2:53 demo video (updated hybrid Flow Ultra intro + v2 demo) was recorded live against the public site, and the live site continues to add a new run every 4 hours. Before pasting, refresh the headline figures from `static/census/latest.json` if a newer run has been published.
 
 **Live URL**
 https://crypto-mma.github.io/pool-citation-desk/census.html (Desk: https://crypto-mma.github.io/pool-citation-desk/)
@@ -9,8 +9,8 @@ https://crypto-mma.github.io/pool-citation-desk/census.html (Desk: https://crypt
 https://github.com/crypto-mma/pool-citation-desk
 
 **Demo video (up to 3 minutes, viewable by anyone with the link)**
-https://youtu.be/I5Tn-NhYCew
-(2:47, 1080p, ElevenLabs jd-ko English narration, calm background music, and English captions; recorded live on run `20261210T032208Z`.)
+https://youtu.be/kcrBqsSJNww
+(2:53, 1080p, updated hybrid Flow Ultra intro + v2 live-recorded demo with English narration, calm background music, and English captions.)
 
 **Project name and one-line pitch**
 Ghost Price Census (with Pool Citation Desk): a recorded, re-checkable census of which Solana pool prices and volumes are safe to quote. 70 of the top 100 Solana pools by reported 24h volume held under $1,000 of reserve yet reported $716.3M of volume in the 10 Dec 09:13 UTC run (69 to 73 across 5 published runs; a GitHub Actions job runs every 4 hours and logs skipped attempts), and every number links to its raw response and an on-chain Solana check.
