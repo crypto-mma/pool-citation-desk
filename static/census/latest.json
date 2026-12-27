@@ -1,14 +1,14 @@
 {
  "schema": 2,
  "meta": {
-  "run": "20261227T012358Z",
-  "startedAt": "2026-12-27T01:23:58Z",
-  "finishedAt": "2026-12-27T01:38:47Z",
+  "run": "20261227T050510Z",
+  "startedAt": "2026-12-27T05:05:10Z",
+  "finishedAt": "2026-12-27T05:19:49Z",
   "provider": "CoinGecko onchain data via GeckoTerminal public API (no key)",
   "requests": 107,
   "failed": 0,
-  "receipts": "runs/20261227T012358Z.json",
-  "slot": 486416138
+  "receipts": "runs/20261227T050510Z.json",
+  "slot": 486477595
  },
  "rules": {
   "ghostGapPercent": 5.0,
@@ -24,10 +24,10 @@
  },
  "volume": {
   "pools": 100,
-  "totalUsd": 1256675762.2114422,
-  "thinPools": 80,
-  "thinUsd": 979002100.4293884,
-  "orderBookPools": 3,
+  "totalUsd": 1173830097.2378614,
+  "thinPools": 83,
+  "thinUsd": 967623076.5099216,
+  "orderBookPools": 2,
   "implausible": [],
   "worst": [
    {
@@ -46,7 +46,7 @@
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
      "solVault": 6.238e-06,
-     "vaultSlot": 486416141,
+     "vaultSlot": 486477598,
      "txRate": {
       "count": 100,
       "seconds": 1666,
@@ -61,16 +61,16 @@
     "dex": "pumpswap",
     "base": "BxRqtgpyjaXa5r1eRoYUviVZwRes8g8uC2yi41gBDvHe",
     "reserve": 1.5286,
-    "volume": 85241548.1216554,
-    "trades": 74123,
-    "turnover": 55764456.44488774,
+    "volume": 73990994.9948252,
+    "trades": 62437,
+    "turnover": 48404419.07289363,
     "implausible": false,
     "orderBook": false,
     "account": {
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
      "solVault": 0.000222182,
-     "vaultSlot": 486416194,
+     "vaultSlot": 486477639,
      "txRate": {
       "count": 100,
       "seconds": 43574,
@@ -79,126 +79,107 @@
     }
    },
    {
-    "rank": 6,
-    "address": "H8vV6oeawneckW9efMMRUDyHXwnBcpn3ua72TxLW2c54",
-    "name": "KM / SOL",
+    "rank": 3,
+    "address": "2qo53CVRAGz2ZQkgY78FHNitURpBg1rwMcQYkPhuxfNy",
+    "name": "HELP / SOL",
     "dex": "pumpswap",
-    "base": "6QtDyF5GYjibY5dbmscSArdZTJghaiwtbp7WJfssWgLn",
-    "reserve": 0.0006170879801,
-    "volume": 28475117.5314661,
-    "trades": 95024,
-    "turnover": 46144339947.849365,
+    "base": "FYXEJgKPg1FByQ6nkbsbfL9ePgZWqzkfeRjguFzBHQbZ",
+    "reserve": 0.002345281747,
+    "volume": 39787232.0776652,
+    "trades": 133422,
+    "turnover": 16964798420.72689,
     "implausible": false,
     "orderBook": false,
     "account": {
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-     "solVault": 2.82e-07,
-     "vaultSlot": 486416262,
+     "solVault": 1.66e-06,
+     "vaultSlot": 486477679,
      "txRate": {
       "count": 100,
-      "seconds": 4843,
-      "newest": 1798275028
+      "seconds": 7729,
+      "newest": 1798345222
      }
     }
    },
    {
-    "rank": 7,
+    "rank": 5,
+    "address": "5ERZQ9b3PVG4ePtubJ2u7S3uxbybiuoFDZaK9mWen9SX",
+    "name": "UGR / SOL",
+    "dex": "pumpswap",
+    "base": "L9B9aPcfJkFSa49iA2YmY4nNXvrTjQHgYXAwRJRpump",
+    "reserve": 4.320491583e-05,
+    "volume": 30161772.9669914,
+    "trades": 115327,
+    "turnover": 698109749494.0172,
+    "implausible": false,
+    "orderBook": false,
+    "account": {
+     "exists": true,
+     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "solVault": 3.49e-07,
+     "vaultSlot": 486477710
+    }
+   },
+   {
+    "rank": 6,
     "address": "BCeMfp73rBnShDrhV8C1zGvZsYCqMA1CP8pCxkKrGLaK",
     "name": "Freenet / SOL",
     "dex": "pumpswap",
     "base": "Gd7BCo8qs6U8XZ61W7TbQ3ydF4DNmRzD3HG1ndtFCdXu",
-    "reserve": 0.0899,
-    "volume": 27462107.9110654,
-    "trades": 62408,
-    "turnover": 305473947.8427742,
+    "reserve": 0.001585050034,
+    "volume": 27462107.913599,
+    "trades": 62410,
+    "turnover": 17325704125.753166,
     "implausible": false,
     "orderBook": false,
     "account": {
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-     "solVault": 2.3871e-05,
-     "vaultSlot": 486416310
+     "solVault": 2.393e-05,
+     "vaultSlot": 486477722
     }
    },
    {
     "rank": 8,
-    "address": "DHmqpgWknxBjy28Mpck32XL7WMsXfdon5xo8YFpEqEYK",
-    "name": "FCR / SOL",
-    "dex": "pumpswap",
-    "base": "FzkHdGJ6UViV11pheGWjptuy7tTJvwrJAWnKV2LwVLPH",
-    "reserve": 0.018,
-    "volume": 26932063.5083501,
-    "trades": 22624,
-    "turnover": 1496225750.4638946,
-    "implausible": false,
-    "orderBook": false,
-    "account": {
-     "exists": true,
-     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-     "solVault": 5.0001e-05,
-     "vaultSlot": 486416325
-    }
-   },
-   {
-    "rank": 9,
     "address": "4dXm2BoBMMcQcwytgidMsUnBXjeCP3LZLHPLWXnDv324",
     "name": "UGR / SOL",
     "dex": "pumpswap",
     "base": "L9B9aPcfJkFSa49iA2YmY4nNXvrTjQHgYXAwRJRpump",
-    "reserve": 0.0839,
+    "reserve": 0.084,
     "volume": 23799358.5259107,
     "trades": 9423,
-    "turnover": 283663391.2504255,
+    "turnover": 283325696.7370321,
     "implausible": false,
     "orderBook": false,
     "account": {
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
      "solVault": 3.02e-07,
-     "vaultSlot": 486416340
+     "vaultSlot": 486477736
     }
    },
    {
     "rank": 10,
-    "address": "3Tg56w1z2a3moEeUNT7xYqZuKsaoqGSN8WWqzSdyftqa",
-    "name": "FCR / SOL",
+    "address": "H8vV6oeawneckW9efMMRUDyHXwnBcpn3ua72TxLW2c54",
+    "name": "KM / SOL",
     "dex": "pumpswap",
-    "base": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
-    "reserve": 3.13277279644052e-05,
-    "volume": 21831498.6301575,
-    "trades": 46578,
-    "turnover": 696874623495.2823,
+    "base": "6QtDyF5GYjibY5dbmscSArdZTJghaiwtbp7WJfssWgLn",
+    "reserve": 0.0006170879801,
+    "volume": 18194054.1386872,
+    "trades": 59963,
+    "turnover": 29483727969.776417,
     "implausible": false,
     "orderBook": false,
     "account": {
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-     "solVault": 2.66e-07,
-     "vaultSlot": 486416356
+     "solVault": 2.82e-07,
+     "vaultSlot": 486477750
     }
    },
    {
-    "rank": 12,
-    "address": "Go4xffmuQ1hm3mG1oAXrN1otd7uXCnjPu7aw9PwNYqT4",
-    "name": "FCR / SOL",
-    "dex": "pumpswap",
-    "base": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
-    "reserve": 0.000568312373756732,
-    "volume": 19473209.7581783,
-    "trades": 40043,
-    "turnover": 34264975843.22152,
-    "implausible": false,
-    "orderBook": false,
-    "account": {
-     "exists": true,
-     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-     "solVault": 1.442e-06,
-     "vaultSlot": 486416371
-    }
-   },
-   {
-    "rank": 14,
+    "rank": 11,
     "address": "8ePDcwEkzmbLF9q3pPmsE6PaPyQEnM7UeNb2CCGP9eAF",
     "name": "DUET / SOL",
     "dex": "pumpswap",
@@ -213,64 +194,83 @@
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
      "solVault": 2.27e-07,
-     "vaultSlot": 486416386
+     "vaultSlot": 486477764
     }
    },
    {
-    "rank": 15,
+    "rank": 13,
     "address": "2Q3s4pjrn5nqguuuUAZfDqNJeewo1iLQvTRGBfZcau1C",
     "name": "UGR / SOL",
     "dex": "pumpswap",
     "base": "42Y2EQdo6trYmB9apTiApACEBb4oTn5WDn6KWTWqpump",
-    "reserve": 0.6233,
+    "reserve": 0.6238,
     "volume": 16401357.5268021,
     "trades": 12380,
-    "turnover": 26313745.4304542,
+    "turnover": 26292653.938445173,
     "implausible": false,
     "orderBook": false,
     "account": {
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
      "solVault": 1.331e-06,
-     "vaultSlot": 486416400
+     "vaultSlot": 486477779
     }
    },
    {
-    "rank": 19,
-    "address": "J75qU421TRQWiwX9L2Jc3ysUTAsuQAivPfVT2Afbr3VJ",
-    "name": "ATTENTION / SOL",
+    "rank": 16,
+    "address": "3Tg56w1z2a3moEeUNT7xYqZuKsaoqGSN8WWqzSdyftqa",
+    "name": "FCR / SOL",
     "dex": "pumpswap",
-    "base": "4vaCnEsASkXp6Mv23uXuPBLUEPFMqE7J1Y9EU6fzisrx",
-    "reserve": 0.006,
-    "volume": 14894620.2245375,
-    "trades": 30849,
-    "turnover": 2482436704.089583,
+    "base": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
+    "reserve": 3.13277279644052e-05,
+    "volume": 15247518.2631363,
+    "trades": 32527,
+    "turnover": 486709993155.6047,
+    "implausible": false,
+    "orderBook": false,
+    "account": {
+     "exists": true,
+     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "solVault": 2.66e-07,
+     "vaultSlot": 486477794
+    }
+   },
+   {
+    "rank": 17,
+    "address": "3vLDu4H2EPKyLxBZF7o3afFNxZ2cp1tNeLqtuGYEkDoA",
+    "name": "HNY2027 / SOL",
+    "dex": "pumpswap",
+    "base": "C7yC2J5ebp2Lpq2ysUbe6krMn6kHo6Pn7B1Fng3rBzi9",
+    "reserve": 6.806305844e-07,
+    "volume": 15113289.0830529,
+    "trades": 33709,
+    "turnover": 22204833913503.61,
     "implausible": false,
     "orderBook": false,
     "account": {
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
      "solVault": 3.0001e-05,
-     "vaultSlot": 486416416
+     "vaultSlot": 486477810
     }
    },
    {
-    "rank": 20,
-    "address": "A15h5GrvjyVTCSVx4TN3MwcQTJBwsERBs6GiMiz6pCcg",
-    "name": "UGR / SOL",
+    "rank": 18,
+    "address": "HjdU456fKyS8LPg2epBnpKqdHbBJCb5ZaSNpFvw1Ep3C",
+    "name": "CUBA / SOL",
     "dex": "pumpswap",
-    "base": "7XgKeax3riJM36uhdyZgmGd6HL1PjVpz6Eoj2DKspump",
-    "reserve": 7.249516018e-05,
-    "volume": 14741250.5091941,
-    "trades": 13743,
-    "turnover": 203341167501.2882,
+    "base": "2A4q9GzgRHo8MQr79nHxEe9cd2Ecc9aSnF5Y76HSpTYW",
+    "reserve": 0.00179471819454503,
+    "volume": 14914979.4002227,
+    "trades": 29621,
+    "turnover": 8310485426.378441,
     "implausible": false,
     "orderBook": false,
     "account": {
      "exists": true,
      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-     "solVault": 5.33e-07,
-     "vaultSlot": 486416430
+     "solVault": 3.0001e-05,
+     "vaultSlot": 486477825
     }
    }
   ]
@@ -291,7 +291,7 @@
     "http": 200
    },
    {
-    "mint": "6QtDyF5GYjibY5dbmscSArdZTJghaiwtbp7WJfssWgLn",
+    "mint": "FYXEJgKPg1FByQ6nkbsbfL9ePgZWqzkfeRjguFzBHQbZ",
     "cohort": "volume leader",
     "status": "no-liquid-reference",
     "http": 200
@@ -303,13 +303,25 @@
     "http": 200
    },
    {
-    "mint": "FzkHdGJ6UViV11pheGWjptuy7tTJvwrJAWnKV2LwVLPH",
+    "mint": "6QtDyF5GYjibY5dbmscSArdZTJghaiwtbp7WJfssWgLn",
     "cohort": "volume leader",
     "status": "no-liquid-reference",
     "http": 200
    },
    {
     "mint": "ACQuwQwGKBu9VfirL7eMDwk1mQ4NZ67KS3H1pggZgnkK",
+    "cohort": "volume leader",
+    "status": "no-liquid-reference",
+    "http": 200
+   },
+   {
+    "mint": "C7yC2J5ebp2Lpq2ysUbe6krMn6kHo6Pn7B1Fng3rBzi9",
+    "cohort": "volume leader",
+    "status": "no-liquid-reference",
+    "http": 200
+   },
+   {
+    "mint": "2A4q9GzgRHo8MQr79nHxEe9cd2Ecc9aSnF5Y76HSpTYW",
     "cohort": "volume leader",
     "status": "no-liquid-reference",
     "http": 200
@@ -327,12 +339,6 @@
     "http": 200
    },
    {
-    "mint": "Gf4TK3TqmhoLMg5njhXmLQ6sVC1kvNFmdpX9yzrfrknC",
-    "cohort": "volume leader",
-    "status": "no-liquid-reference",
-    "http": 200
-   },
-   {
     "mint": "FZPmtN49WkbmxThq8Y5snYEAYZDFrgUAmM7weM5dCNHm",
     "cohort": "volume leader",
     "status": "no-liquid-reference",
@@ -340,12 +346,6 @@
    },
    {
     "mint": "DHXA8CBnHD5w5t5UjiaJNZsLBX37ae3trhp6DMTqtxMX",
-    "cohort": "volume leader",
-    "status": "no-liquid-reference",
-    "http": 200
-   },
-   {
-    "mint": "BXJ5YtFSobtmwtmcCRwMHL2d242FqqUBxcAZdbG9hG4P",
     "cohort": "volume leader",
     "status": "no-liquid-reference",
     "http": 200
@@ -381,9 +381,9 @@
     "http": 200
    }
   ],
-  "tokensWithGhost": 6,
-  "pools": 464,
-  "ghostPools": 58,
+  "tokensWithGhost": 7,
+  "pools": 475,
+  "ghostPools": 60,
   "cohorts": {
    "established": {
     "tokens": 17,
@@ -393,23 +393,23 @@
    },
    "volume leader": {
     "tokens": 9,
-    "tokensWithGhost": 4,
-    "pools": 124,
-    "ghostPools": 39
+    "tokensWithGhost": 5,
+    "pools": 135,
+    "ghostPools": 41
    }
   },
   "histogram": [
    {
     "label": "5\u201320%",
-    "count": 14
+    "count": 9
    },
    {
     "label": "20\u2013100%",
-    "count": 20
+    "count": 26
    },
    {
     "label": "2\u201310\u00d7",
-    "count": 8
+    "count": 9
    },
    {
     "label": "over 10\u00d7",
@@ -422,13 +422,13 @@
     "name": "DRIFT / SOL",
     "dex": "meteora",
     "price": 1.1083645552,
-    "gap": 17786.22726556145,
+    "gap": 17603.09004542393,
     "trades": 0,
     "volume": 0.0,
     "reserve": 26057.7194,
     "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
     "symbol": "DRIFT",
-    "reference": 0.006196748698,
+    "reference": 0.006260853627,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -440,13 +440,13 @@
     "name": "DRIFT / W",
     "dex": "meteora",
     "price": 0.7236379698,
-    "gap": 11577.70398747256,
+    "gap": 11458.135885485379,
     "trades": 0,
     "volume": 0.0,
     "reserve": 17018.5895,
     "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
     "symbol": "DRIFT",
-    "reference": 0.006196748698,
+    "reference": 0.006260853627,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -458,13 +458,13 @@
     "name": "KMNO / DRIFT",
     "dex": "orca",
     "price": 0.4780890778,
-    "gap": 7615.160015352942,
+    "gap": 7536.164431927232,
     "trades": 0,
     "volume": 0.0,
     "reserve": 82929.8792,
     "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
     "symbol": "DRIFT",
-    "reference": 0.006196748698,
+    "reference": 0.006260853627,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -476,13 +476,13 @@
     "name": "DRIFT / USDC",
     "dex": "orca",
     "price": 0.3018367824,
-    "gap": 4770.88951174376,
+    "gap": 4721.016436134612,
     "trades": 0,
     "volume": 0.0,
     "reserve": 19746.8115,
     "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
     "symbol": "DRIFT",
-    "reference": 0.006196748698,
+    "reference": 0.006260853627,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -494,13 +494,13 @@
     "name": "MEW / SOL",
     "dex": "raydium-clmm",
     "price": 0.00725751415884152,
-    "gap": 2601.334984765781,
+    "gap": 2596.8681134720887,
     "trades": 0,
     "volume": 0.0,
     "reserve": 3916597.9963,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -512,13 +512,13 @@
     "name": "MEW / TRUMP",
     "dex": "raydium-clmm",
     "price": 0.006447000403,
-    "gap": 2299.651913073627,
+    "gap": 2295.6838986267658,
     "trades": 0,
     "volume": 0.0,
     "reserve": 93053.2543,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -530,13 +530,31 @@
     "name": "MEW / compassSOL",
     "dex": "meteora",
     "price": 0.00564133108399499,
-    "gap": 1999.771999655992,
+    "gap": 1996.2998603909778,
     "trades": 0,
     "volume": 0.0,
     "reserve": 69783.0517,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
+    "cohort": "established",
+    "account": {
+     "exists": true,
+     "owner": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+    }
+   },
+   {
+    "address": "7g7kuTkDZrCTfovuFPwNkeZTKtKsJ9NbctFzu5fMhPWV",
+    "name": "MEW / JLP",
+    "dex": "meteora",
+    "price": 0.00480037140601455,
+    "gap": 1683.8020421816605,
+    "trades": 0,
+    "volume": 0.0,
+    "reserve": 189603.9284,
+    "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+    "symbol": "MEW",
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -548,13 +566,13 @@
     "name": "FCR / SOL",
     "dex": "pumpswap",
     "price": 4.9561945398,
-    "gap": 1902.1756411352435,
+    "gap": 1677.9556911357859,
     "trades": 0,
     "volume": 0.0,
     "reserve": 0.0004492103974,
     "mint": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
     "symbol": "FCR",
-    "reference": 0.2475404474,
+    "reference": 0.2787580458,
     "cohort": "volume leader",
     "account": {
      "exists": true,
@@ -562,35 +580,17 @@
     }
    },
    {
-    "address": "7g7kuTkDZrCTfovuFPwNkeZTKtKsJ9NbctFzu5fMhPWV",
-    "name": "MEW / JLP",
-    "dex": "meteora",
-    "price": 0.00480037140601455,
-    "gap": 1686.7565856745537,
-    "trades": 0,
-    "volume": 0.0,
-    "reserve": 189603.9284,
-    "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
-    "symbol": "MEW",
-    "reference": 0.0002686639828,
-    "cohort": "established",
-    "account": {
-     "exists": true,
-     "owner": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
-    }
-   },
-   {
     "address": "8b89XxwhTnJrBbuKbPmyxN3Jo2F2hWYwZUH1r7xDLBuu",
     "name": "OSAK / MEW",
     "dex": "meteora",
     "price": 0.00465421429043411,
-    "gap": 1632.3551307205998,
+    "gap": 1629.4905443410744,
     "trades": 0,
     "volume": 0.0,
     "reserve": 24453.2619,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -602,13 +602,13 @@
     "name": "$michi / MEW",
     "dex": "meteora",
     "price": 0.00421941412111046,
-    "gap": 1470.5172227166356,
+    "gap": 1467.9202481326006,
     "trades": 0,
     "volume": 0.0,
     "reserve": 177192.8719,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -620,13 +620,13 @@
     "name": "$michi / MEW",
     "dex": "meteora",
     "price": 0.00412899195241548,
-    "gap": 1436.8609924498892,
+    "gap": 1434.3196711075589,
     "trades": 0,
     "volume": 0.0,
     "reserve": 172720.4074,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -638,13 +638,13 @@
     "name": "MEW / SOL",
     "dex": "orca",
     "price": 0.003682757309,
-    "gap": 1270.7670342032911,
+    "gap": 1268.5003623725286,
     "trades": 0,
     "volume": 0.0,
     "reserve": 581451.1412,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -656,13 +656,13 @@
     "name": "MEW / SOL",
     "dex": "raydium-clmm",
     "price": 0.003483111547,
-    "gap": 1196.456454899246,
+    "gap": 1194.312661495403,
     "trades": 0,
     "volume": 0.0,
     "reserve": 39278.1548,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -674,13 +674,13 @@
     "name": "MEW / SOL",
     "dex": "orca",
     "price": 0.003259258835,
-    "gap": 1113.1357545705227,
+    "gap": 1111.1297385421508,
     "trades": 0,
     "volume": 0.0,
     "reserve": 1552058.7099,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -692,13 +692,31 @@
     "name": "MEW / SOL",
     "dex": "raydium-clmm",
     "price": 0.002918895534,
-    "gap": 986.4483968336376,
+    "gap": 984.6518683826079,
     "trades": 0,
     "volume": 0.0,
     "reserve": 668709.3453,
     "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
     "symbol": "MEW",
-    "reference": 0.0002686639828,
+    "reference": 0.0002691089758,
+    "cohort": "established",
+    "account": {
+     "exists": true,
+     "owner": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK"
+    }
+   },
+   {
+    "address": "99gCA5vEq5J7UZXzR7aG47C8o4PyFtbVTZUAidNnzNQg",
+    "name": "DRIFT / USDC",
+    "dex": "raydium-clmm",
+    "price": 0.04763940684,
+    "gap": 660.9091296201933,
+    "trades": 0,
+    "volume": 0.0,
+    "reserve": 5939.6215,
+    "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+    "symbol": "DRIFT",
+    "reference": 0.006260853627,
     "cohort": "established",
     "account": {
      "exists": true,
@@ -710,13 +728,13 @@
     "name": "FCR / SOL",
     "dex": "pumpswap",
     "price": 2.019818025,
-    "gap": 715.954744452805,
+    "gap": 624.5774805184117,
     "trades": 0,
     "volume": 0.0,
     "reserve": 0.0001268836586,
     "mint": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
     "symbol": "FCR",
-    "reference": 0.2475404474,
+    "reference": 0.2787580458,
     "cohort": "volume leader",
     "account": {
      "exists": true,
@@ -728,13 +746,13 @@
     "name": "FCR / SOL",
     "dex": "pumpswap",
     "price": 1.9597480734,
-    "gap": 691.6880226984674,
+    "gap": 603.0283440880686,
     "trades": 0,
     "volume": 0.0,
     "reserve": 0.000128298680558027,
     "mint": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
     "symbol": "FCR",
-    "reference": 0.2475404474,
+    "reference": 0.2787580458,
     "cohort": "volume leader",
     "account": {
      "exists": true,
@@ -742,35 +760,17 @@
     }
    },
    {
-    "address": "99gCA5vEq5J7UZXzR7aG47C8o4PyFtbVTZUAidNnzNQg",
-    "name": "DRIFT / USDC",
-    "dex": "raydium-clmm",
-    "price": 0.04763940684,
-    "gap": 668.7806809944643,
-    "trades": 0,
-    "volume": 0.0,
-    "reserve": 5939.6215,
-    "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
-    "symbol": "DRIFT",
-    "reference": 0.006196748698,
-    "cohort": "established",
-    "account": {
-     "exists": true,
-     "owner": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK"
-    }
-   },
-   {
-    "address": "EV3Uhpu7M3cY7pHsLKBP85Lyu1U8aT3LesrrXBWxVFYQ",
+    "address": "Go4xffmuQ1hm3mG1oAXrN1otd7uXCnjPu7aw9PwNYqT4",
     "name": "FCR / SOL",
     "dex": "pumpswap",
-    "price": 1.5543348339,
-    "gap": 527.9114586023003,
+    "price": 1.8777754188,
+    "gap": 573.6219625198706,
     "trades": 0,
     "volume": 0.0,
-    "reserve": 0.054,
+    "reserve": 0.000568312373756732,
     "mint": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
     "symbol": "FCR",
-    "reference": 0.2475404474,
+    "reference": 0.2787580458,
     "cohort": "volume leader",
     "account": {
      "exists": true,
@@ -781,11 +781,11 @@
  },
  "aggregate": {
   "tokens": 18,
-  "within1": 17,
-  "medianAbsGap": 0.1871058356877675,
+  "within1": 16,
+  "medianAbsGap": 0.1923842142480925,
   "ghostTokens": 2,
   "ghostTokensWithin1": 2,
-  "ghostTokensMaxGap": 0.2396982257496738,
+  "ghostTokensMaxGap": 0.660670724222312,
   "thinTokens": 23,
   "thinTokensListed": 0
  },
@@ -1815,13 +1815,23 @@
    "tokens": 26,
    "tokensWithGhost": 6,
    "ghostPools": 58
+  },
+  {
+   "run": "20261227T050510Z",
+   "startedAt": "2026-12-27T05:05:10Z",
+   "thinPools": 83,
+   "pools": 100,
+   "thinUsd": 967623076.5099216,
+   "tokens": 26,
+   "tokensWithGhost": 7,
+   "ghostPools": 60
   }
  ],
  "tokens": [
   {
    "mint": "yXTfwHhD1eUQtzp6yNnEKFtzBZPdUh5ACbd6fW5pump",
    "symbol": "FCR",
-   "observed": "2026-12-27T01:25:40Z",
+   "observed": "2026-12-27T05:06:51Z",
    "status": "ok",
    "pools": 18,
    "eligible": 2,
@@ -1829,10 +1839,10 @@
     "address": "ARdKedhQCtqSAwcB91FK8CQfZEJRDr4yH4ZyCSXGxLrm",
     "name": "FCR / SOL",
     "dex": "pumpswap",
-    "price": 3.7236268224,
-    "reserve": 3963662.3845,
-    "volume": 179624.375066629,
-    "trades": 218715
+    "price": 3.7880090636,
+    "reserve": 3999494.1168,
+    "volume": 182029.3816012,
+    "trades": 222200
    },
    "ghosts": [
     {
@@ -1840,7 +1850,7 @@
      "name": "FCR / SOL",
      "dex": "pump-fun",
      "price": 6.282684889e-06,
-     "gap": -99.99983127511996,
+     "gap": -99.99983414282322,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.0
@@ -1850,7 +1860,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 2.7599551558,
-     "gap": -25.87992064088962,
+     "gap": -27.13968975625869,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.000540840038195474
@@ -1860,7 +1870,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 2.7706483783,
-     "gap": -25.59274840237008,
+     "gap": -26.857398391046438,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.00010158420299193
@@ -1870,7 +1880,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 2.8324049499,
-     "gap": -23.934242473996846,
+     "gap": -25.227080971971727,
      "trades": 0,
      "volume": 0.0,
      "reserve": 8.77706262849491e-05
@@ -1880,7 +1890,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 2.8537234998,
-     "gap": -23.36172135636617,
+     "gap": -24.664290610542672,
      "trades": 0,
      "volume": 0.0,
      "reserve": 9.01250538021506e-05
@@ -1890,7 +1900,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 2.8569416984,
-     "gap": -23.275294902978295,
+     "gap": -24.57933308942889,
      "trades": 0,
      "volume": 0.0,
      "reserve": 8.46493041013676e-05
@@ -1900,7 +1910,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 2.8869523302,
-     "gap": -22.46934325338047,
+     "gap": -23.787079657715104,
      "trades": 0,
      "volume": 0.0,
      "reserve": 9.236835713e-05
@@ -1910,17 +1920,17 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 3.1487899233,
-     "gap": -15.437553936446802,
+     "gap": -16.87480493229093,
      "trades": 0,
      "volume": 0.0,
-     "reserve": 0.7377
+     "reserve": 0.737
     },
     {
      "address": "G3q3XKXsbMpKaeT9jMP5Z2HCGb3B6jiv9pCygfW9dEhS",
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 3.1726268593,
-     "gap": -14.797400206309131,
+     "gap": -16.245531464361406,
      "trades": 0,
      "volume": 0.0,
      "reserve": 9.57393277473472e-05
@@ -1930,7 +1940,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 3.1817472383,
-     "gap": -14.552467525484758,
+     "gap": -16.004761739504104,
      "trades": 0,
      "volume": 0.0,
      "reserve": 9.57344898e-05
@@ -1940,17 +1950,17 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 3.1970967143,
-     "gap": -14.140249096192559,
+     "gap": -15.59954950948338,
      "trades": 0,
      "volume": 0.0,
-     "reserve": 2.9372
+     "reserve": 2.9373
     },
     {
      "address": "HQq2swiPD2cTtmbM6xGHgiN1Xpp32PJmKtbL45hqtZ2K",
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 3.197573945,
-     "gap": -14.127432809202444,
+     "gap": -15.586951052299492,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.000251639238
@@ -1960,7 +1970,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 3.1975880398,
-     "gap": -14.127054285771601,
+     "gap": -15.586578962376695,
      "trades": 0,
      "volume": 0.0,
      "reserve": 9.753351481e-05
@@ -1970,7 +1980,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 3.2085594516,
-     "gap": -13.832411124056254,
+     "gap": -15.296943652223217,
      "trades": 0,
      "volume": 0.0,
      "reserve": 9.630588695472e-05
@@ -1980,7 +1990,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 3.3157636361,
-     "gap": -10.95338512029299,
+     "gap": -12.46685051622326,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.2339
@@ -1990,24 +2000,24 @@
    "aggregateGap": null,
    "cohort": "volume leader",
    "http": 200,
-   "raw": "793818e8be143925068bd7cccd28b8bb82eb67a1d0e855f59f85f7cb4ec79b21.json",
+   "raw": "713635c8a14bda5499f2905d47c12e7be9c0ca6ff8855fee8b4738dae976f421.json",
    "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
   },
   {
    "mint": "SdHHyepunt1cwoK2XcdLBEYJXLPz46k3RRXtorbpump",
    "symbol": "USFF",
-   "observed": "2026-12-27T01:27:25Z",
+   "observed": "2026-12-27T05:08:16Z",
    "status": "ok",
-   "pools": 18,
+   "pools": 19,
    "eligible": 3,
    "reference": {
     "address": "ARG6NRBkXqowoZaTdJzHXL79Pzb8KcwMrReynT9qUkwc",
     "name": "USFF / SOL",
     "dex": "pumpswap",
-    "price": 2.0187594636,
-    "reserve": 2924118.7184,
-    "volume": 201848.007221112,
-    "trades": 211861
+    "price": 2.0896948517,
+    "reserve": 2972067.9831,
+    "volume": 212720.344346307,
+    "trades": 214627
    },
    "ghosts": [
     {
@@ -2015,7 +2025,7 @@
      "name": "USFF / SOL",
      "dex": "pump-fun",
      "price": 6.288514366e-06,
-     "gap": -99.99968849610468,
+     "gap": -99.99969907020822,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.0
@@ -2025,7 +2035,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.2422208764,
-     "gap": -38.466127401588466,
+     "gap": -40.554915212169206,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.000337313169627488
@@ -2035,7 +2045,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.2688622047,
-     "gap": -37.14643930697559,
+     "gap": -39.280024369693955,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.006
@@ -2045,7 +2055,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.3207041728,
-     "gap": -34.57842815781413,
+     "gap": -36.79918521474147,
      "trades": 0,
      "volume": 0.0,
      "reserve": 7.111338457e-05
@@ -2055,7 +2065,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.4109079414,
-     "gap": -30.110150969449045,
+     "gap": -32.482585184520886,
      "trades": 0,
      "volume": 0.0,
      "reserve": 201821.1101
@@ -2065,7 +2075,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.4443633975,
-     "gap": -28.452922522809853,
+     "gap": -30.88161190974905,
      "trades": 0,
      "volume": 0.0,
      "reserve": 6.709622149e-05
@@ -2075,7 +2085,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.6149566443,
-     "gap": -20.00252266705955,
+     "gap": -22.71806369306949,
      "trades": 0,
      "volume": 0.0,
      "reserve": 8.402032732e-05
@@ -2085,7 +2095,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.6209725237,
-     "gap": -19.704523846077095,
+     "gap": -22.43018054136885,
      "trades": 0,
      "volume": 0.0,
      "reserve": 6.809450326e-05
@@ -2095,7 +2105,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.6235778596,
-     "gap": -19.57546756438646,
+     "gap": -22.305505118166245,
      "trades": 0,
      "volume": 0.0,
      "reserve": 6.620852156e-05
@@ -2105,7 +2115,7 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.6254471683,
-     "gap": -19.482870663482444,
+     "gap": -22.216051449919927,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.0004603644482
@@ -2115,27 +2125,27 @@
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.6264895402,
-     "gap": -19.431236384174046,
+     "gap": -22.166169913429002,
      "trades": 0,
      "volume": 0.0,
-     "reserve": 2.9372
+     "reserve": 2.9373
     },
     {
      "address": "FGpJKtzuHr53CNzhKyxn9Q5r7SDv8xdizh5qwpnLYByc",
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.6438986718,
-     "gap": -18.568868582863296,
+     "gap": -21.333075474504703,
      "trades": 0,
      "volume": 0.0,
-     "reserve": 260355.4663
+     "reserve": 260361.6262
     },
     {
      "address": "8FZ2BZ6ZQ9MZ1MgYmpytaxraHxMqR2F8EwNYgXvSo8AX",
      "name": "USFF / SOL",
      "dex": "pumpswap",
      "price": 1.7347155741,
-     "gap": -14.07021958888911,
+     "gap": -16.987134619737365,
      "trades": 0,
      "volume": 0.0,
      "reserve": 7.873098249e-05
@@ -2145,13 +2155,13 @@
    "aggregateGap": null,
    "cohort": "volume leader",
    "http": 200,
-   "raw": "3a516580d23b744457bea12a92834b386c48241082688d4afdfce03258d9d7c7.json",
+   "raw": "757ec1391312174e7ef1979ffe3271371bfcbc22e4ce5a920b79c71fbb71f300.json",
    "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
   },
   {
    "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
    "symbol": "MEW",
-   "observed": "2026-12-27T01:34:23Z",
+   "observed": "2026-12-27T05:15:38Z",
    "status": "ok",
    "pools": 20,
    "eligible": 1,
@@ -2159,10 +2169,10 @@
     "address": "879F697iuDJGMevRkRcnW21fcXiAeLJK1ffsw2ATebce",
     "name": "MEW / SOL",
     "dex": "raydium",
-    "price": 0.0002686639828,
-    "reserve": 5406757.0865,
-    "volume": 50397.8726657721,
-    "trades": 428
+    "price": 0.0002691089758,
+    "reserve": 5433553.5523,
+    "volume": 40491.4074164886,
+    "trades": 406
    },
    "ghosts": [
     {
@@ -2170,7 +2180,7 @@
      "name": "MEW / SOL",
      "dex": "raydium-clmm",
      "price": 0.00725751415884152,
-     "gap": 2601.334984765781,
+     "gap": 2596.8681134720887,
      "trades": 0,
      "volume": 0.0,
      "reserve": 3916597.9963
@@ -2180,7 +2190,7 @@
      "name": "MEW / TRUMP",
      "dex": "raydium-clmm",
      "price": 0.006447000403,
-     "gap": 2299.651913073627,
+     "gap": 2295.6838986267658,
      "trades": 0,
      "volume": 0.0,
      "reserve": 93053.2543
@@ -2190,7 +2200,7 @@
      "name": "MEW / compassSOL",
      "dex": "meteora",
      "price": 0.00564133108399499,
-     "gap": 1999.771999655992,
+     "gap": 1996.2998603909778,
      "trades": 0,
      "volume": 0.0,
      "reserve": 69783.0517
@@ -2200,7 +2210,7 @@
      "name": "MEW / JLP",
      "dex": "meteora",
      "price": 0.00480037140601455,
-     "gap": 1686.7565856745537,
+     "gap": 1683.8020421816605,
      "trades": 0,
      "volume": 0.0,
      "reserve": 189603.9284
@@ -2210,7 +2220,7 @@
      "name": "OSAK / MEW",
      "dex": "meteora",
      "price": 0.00465421429043411,
-     "gap": 1632.3551307205998,
+     "gap": 1629.4905443410744,
      "trades": 0,
      "volume": 0.0,
      "reserve": 24453.2619
@@ -2220,7 +2230,7 @@
      "name": "$michi / MEW",
      "dex": "meteora",
      "price": 0.00421941412111046,
-     "gap": 1470.5172227166356,
+     "gap": 1467.9202481326006,
      "trades": 0,
      "volume": 0.0,
      "reserve": 177192.8719
@@ -2230,7 +2240,7 @@
      "name": "$michi / MEW",
      "dex": "meteora",
      "price": 0.00412899195241548,
-     "gap": 1436.8609924498892,
+     "gap": 1434.3196711075589,
      "trades": 0,
      "volume": 0.0,
      "reserve": 172720.4074
@@ -2240,7 +2250,7 @@
      "name": "MEW / SOL",
      "dex": "orca",
      "price": 0.003682757309,
-     "gap": 1270.7670342032911,
+     "gap": 1268.5003623725286,
      "trades": 0,
      "volume": 0.0,
      "reserve": 581451.1412
@@ -2250,7 +2260,7 @@
      "name": "MEW / SOL",
      "dex": "raydium-clmm",
      "price": 0.003483111547,
-     "gap": 1196.456454899246,
+     "gap": 1194.312661495403,
      "trades": 0,
      "volume": 0.0,
      "reserve": 39278.1548
@@ -2260,7 +2270,7 @@
      "name": "MEW / SOL",
      "dex": "orca",
      "price": 0.003259258835,
-     "gap": 1113.1357545705227,
+     "gap": 1111.1297385421508,
      "trades": 0,
      "volume": 0.0,
      "reserve": 1552058.7099
@@ -2270,7 +2280,7 @@
      "name": "MEW / SOL",
      "dex": "raydium-clmm",
      "price": 0.002918895534,
-     "gap": 986.4483968336376,
+     "gap": 984.6518683826079,
      "trades": 0,
      "volume": 0.0,
      "reserve": 668709.3453
@@ -2280,23 +2290,23 @@
      "name": "MEW / USDC",
      "dex": "raydium-clmm",
      "price": 0.0004157019105,
-     "gap": 54.72930393109618,
+     "gap": 54.4734467753119,
      "trades": 0,
      "volume": 0.0,
      "reserve": 252978.8345
     }
    ],
-   "aggregate": 0.00026802,
-   "aggregateGap": -0.2396982257496738,
+   "aggregate": 0.00026834,
+   "aggregateGap": -0.2857488486640025,
    "cohort": "established",
    "http": 200,
-   "raw": "ed4c01ef1f6f994e6458e794196979bc70ccf8831434350c53b20065428aadb5.json",
-   "priceRaw": "6e3a2ec08d5f28028cf55680e63bcf5abb014837ba4c0cbd89e92ad2a5dffa54.json"
+   "raw": "9d4aaec5d64a8f80520b568cfe672a12e26f82a653e0eda42ddae0744acd6a24.json",
+   "priceRaw": "fe25c8eebb75ff062881b500209a833ce2cf23e896a492628abe08cf30fed49b.json"
   },
   {
    "mint": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
    "symbol": "FCR",
-   "observed": "2026-12-27T01:27:18Z",
+   "observed": "2026-12-27T05:08:43Z",
    "status": "ok",
    "pools": 16,
    "eligible": 2,
@@ -2304,10 +2314,10 @@
     "address": "DFC8SFNA1saU7bKjPJoNgXXxUoh8N2eVNZbbCYYj5huX",
     "name": "FCR / SOL",
     "dex": "pumpswap",
-    "price": 0.2475404474,
-    "reserve": 1024461.5976,
-    "volume": 918183.411034885,
-    "trades": 46927
+    "price": 0.2787580458,
+    "reserve": 1087780.5775,
+    "volume": 391886.864172442,
+    "trades": 46940
    },
    "ghosts": [
     {
@@ -2315,7 +2325,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 4.9561945398,
-     "gap": 1902.1756411352435,
+     "gap": 1677.9556911357859,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.0004492103974
@@ -2325,7 +2335,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 2.019818025,
-     "gap": 715.954744452805,
+     "gap": 624.5774805184117,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.0001268836586
@@ -2335,37 +2345,47 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 1.9597480734,
-     "gap": 691.6880226984674,
+     "gap": 603.0283440880686,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.000128298680558027
+    },
+    {
+     "address": "Go4xffmuQ1hm3mG1oAXrN1otd7uXCnjPu7aw9PwNYqT4",
+     "name": "FCR / SOL",
+     "dex": "pumpswap",
+     "price": 1.8777754188,
+     "gap": 573.6219625198706,
+     "trades": 0,
+     "volume": 0.0,
+     "reserve": 0.000568312373756732
     },
     {
      "address": "EV3Uhpu7M3cY7pHsLKBP85Lyu1U8aT3LesrrXBWxVFYQ",
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 1.5543348339,
-     "gap": 527.9114586023003,
+     "gap": 457.59281474343004,
      "trades": 0,
      "volume": 0.0,
-     "reserve": 0.054
+     "reserve": 0.0539
     },
     {
      "address": "G656F5xvrNnBX4w547rfazEmm8Ppz28W27Bj1a7HKY6A",
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 1.2740100362,
-     "gap": 414.6674208523709,
+     "gap": 357.0307675043975,
      "trades": 0,
      "volume": 0.0,
-     "reserve": 0.048
+     "reserve": 0.0479
     },
     {
      "address": "5JhfpkLhBRWg7oWsAHJbWh6SykxjgiHGn3Zp5UU1xzSM",
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 1.1348611409,
-     "gap": 358.4548314507086,
+     "gap": 307.11332210810036,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.000123066867194817
@@ -2375,7 +2395,7 @@
      "name": "FCR / SOL",
      "dex": "pumpswap",
      "price": 1.1294028177,
-     "gap": 356.24980869288026,
+     "gap": 305.15523577400535,
      "trades": 0,
      "volume": 0.0,
      "reserve": 5.689546317e-05
@@ -2385,7 +2405,7 @@
      "name": "FCR / SOL",
      "dex": "pump-fun",
      "price": 6.604463271e-06,
-     "gap": -99.99733196601187,
+     "gap": -99.99763075420763,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.0
@@ -2395,13 +2415,13 @@
    "aggregateGap": null,
    "cohort": "volume leader",
    "http": 200,
-   "raw": "c666adb4081ee82f9e239844477df704a86d8a09ec2cbb07f3a9079d948c722f.json",
+   "raw": "8fa1b1a537624ad2833c4fbf6c7c06765ce72f54ca16b0ea28889987413b715a.json",
    "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
   },
   {
    "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
    "symbol": "DRIFT",
-   "observed": "2026-12-27T01:35:49Z",
+   "observed": "2026-12-27T05:17:03Z",
    "status": "ok",
    "pools": 20,
    "eligible": 2,
@@ -2409,10 +2429,10 @@
     "address": "A5nTDyqLRqsWAQiMefmoU7RWy6UzmcpCLDhC8MGmYxvJ",
     "name": "DRIFT / SOL",
     "dex": "meteora",
-    "price": 0.006196748698,
-    "reserve": 10025.0626,
-    "volume": 1165.2308726957,
-    "trades": 58
+    "price": 0.006260853627,
+    "reserve": 10026.734,
+    "volume": 1127.6415280422,
+    "trades": 48
    },
    "ghosts": [
     {
@@ -2420,7 +2440,7 @@
      "name": "DRIFT / SOL",
      "dex": "meteora",
      "price": 1.1083645552,
-     "gap": 17786.22726556145,
+     "gap": 17603.09004542393,
      "trades": 0,
      "volume": 0.0,
      "reserve": 26057.7194
@@ -2430,7 +2450,7 @@
      "name": "DRIFT / W",
      "dex": "meteora",
      "price": 0.7236379698,
-     "gap": 11577.70398747256,
+     "gap": 11458.135885485379,
      "trades": 0,
      "volume": 0.0,
      "reserve": 17018.5895
@@ -2440,7 +2460,7 @@
      "name": "KMNO / DRIFT",
      "dex": "orca",
      "price": 0.4780890778,
-     "gap": 7615.160015352942,
+     "gap": 7536.164431927232,
      "trades": 0,
      "volume": 0.0,
      "reserve": 82929.8792
@@ -2450,7 +2470,7 @@
      "name": "DRIFT / USDC",
      "dex": "orca",
      "price": 0.3018367824,
-     "gap": 4770.88951174376,
+     "gap": 4721.016436134612,
      "trades": 0,
      "volume": 0.0,
      "reserve": 19746.8115
@@ -2460,7 +2480,7 @@
      "name": "DRIFT / USDC",
      "dex": "raydium-clmm",
      "price": 0.04763940684,
-     "gap": 668.7806809944643,
+     "gap": 660.9091296201933,
      "trades": 0,
      "volume": 0.0,
      "reserve": 5939.6215
@@ -2470,7 +2490,7 @@
      "name": "DRIFT / USDC",
      "dex": "meteora",
      "price": 0.03860804702,
-     "gap": 523.0371587032527,
+     "gap": 516.6578763876922,
      "trades": 0,
      "volume": 0.0,
      "reserve": 10186.0508
@@ -2480,34 +2500,34 @@
      "name": "DRIFT / USDC",
      "dex": "meteora",
      "price": 0.007901735019,
-     "gap": 27.514207919231648,
+     "gap": 26.20858895221061,
      "trades": 0,
      "volume": 0.0,
      "reserve": 4658.3789
     }
    ],
-   "aggregate": 0.00620215,
-   "aggregateGap": 0.08716348303334787,
+   "aggregate": 0.00621949,
+   "aggregateGap": -0.660670724222312,
    "cohort": "established",
    "http": 200,
-   "raw": "60558afeb1680768d630815737bbab988034693e3655d6f5f3db312ac564a90c.json",
-   "priceRaw": "5ad67baf39dc803819e5eeddd405402da22c3cadcac4762cd8e82c2a5d6717f2.json"
+   "raw": "13af897ac2916461561145f869a15ef38316b439870cd6257b16ad13661d63f9.json",
+   "priceRaw": "a062019e9eb211b921f512bfb2b8ac947445d02623d3d0efe844ef64e27fc372.json"
   },
   {
    "mint": "Hn459m2vcCEgofdS5HfsCNSpMuJmwj7RkZdZSQ3Kpump",
    "symbol": "GTFS",
-   "observed": "2026-12-27T01:31:07Z",
+   "observed": "2026-12-27T05:12:21Z",
    "status": "ok",
-   "pools": 15,
-   "eligible": 2,
+   "pools": 16,
+   "eligible": 1,
    "reference": {
     "address": "GxypakpnWJWjXE98gsw7jV91jPgwVKJCzGDGjCSzyJge",
     "name": "GTFS / SOL",
     "dex": "pumpswap",
-    "price": 0.2394317872,
-    "reserve": 1007459.5079,
-    "volume": 189678.377444949,
-    "trades": 100569
+    "price": 0.2621483129,
+    "reserve": 1052413.1683,
+    "volume": 198117.305741221,
+    "trades": 100336
    },
    "ghosts": [
     {
@@ -2515,7 +2535,7 @@
      "name": "GTFS / SOL",
      "dex": "pump-fun",
      "price": 6.624532354e-06,
-     "gap": -99.99723322770487,
+     "gap": -99.99747298302984,
      "trades": 0,
      "volume": 0.0,
      "reserve": 0.0
@@ -2525,7 +2545,7 @@
      "name": "GTFS / SOL",
      "dex": "pumpswap",
      "price": 0.1390483321,
-     "gap": -41.92570095805558,
+     "gap": -46.958143441097846,
      "trades": 0,
      "volume": 0.0,
      "reserve": 5.84542537084389e-05
@@ -2535,71 +2555,23 @@
      "name": "GTFS / SOL",
      "dex": "pumpswap",
      "price": 0.1533070333,
-     "gap": -35.97047614570034,
+     "gap": -41.51897008069587,
      "trades": 0,
      "volume": 0.0,
-     "reserve": 3.7576
+     "reserve": 3.7606
     }
    ],
    "aggregate": null,
    "aggregateGap": null,
    "cohort": "volume leader",
    "http": 200,
-   "raw": "1ae3067092f990dd8154e4800d6ea2ab6069facc2c3b88a174a0d92c046f8ac2.json",
-   "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
-  },
-  {
-   "mint": "FYXEJgKPg1FByQ6nkbsbfL9ePgZWqzkfeRjguFzBHQbZ",
-   "symbol": "HELP",
-   "observed": "2026-12-27T01:25:33Z",
-   "status": "ok",
-   "pools": 1,
-   "eligible": 1,
-   "reference": {
-    "address": "2qo53CVRAGz2ZQkgY78FHNitURpBg1rwMcQYkPhuxfNy",
-    "name": "HELP / SOL",
-    "dex": "pumpswap",
-    "price": 0.006005200162,
-    "reserve": 130598.8493,
-    "volume": 44459363.6292417,
-    "trades": 146933
-   },
-   "ghosts": [],
-   "aggregate": null,
-   "aggregateGap": null,
-   "cohort": "volume leader",
-   "http": 200,
-   "raw": "a90637f373b777c1d15d98a2bfdbf44b149be48c080b36194279d0b3185f8100.json",
-   "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
-  },
-  {
-   "mint": "L9B9aPcfJkFSa49iA2YmY4nNXvrTjQHgYXAwRJRpump",
-   "symbol": "UGR",
-   "observed": "2026-12-27T01:27:11Z",
-   "status": "ok",
-   "pools": 12,
-   "eligible": 2,
-   "reference": {
-    "address": "Ai7872WYd1pKi636EWKpHUibM6cfWK9vvBN9WVA7ireP",
-    "name": "UGR / SOL",
-    "dex": "pumpswap",
-    "price": 0.515544612,
-    "reserve": 1479650.301,
-    "volume": 916052.267557386,
-    "trades": 15844
-   },
-   "ghosts": [],
-   "aggregate": null,
-   "aggregateGap": null,
-   "cohort": "volume leader",
-   "http": 200,
-   "raw": "efff73aaa2c68ba209c5440147c630f58ca0d35748fddfc1cd1629c4379ef809.json",
+   "raw": "6d015f9a9154512565468b036877703766f42bac64b855f3bffff9d998495b64.json",
    "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
   },
   {
    "mint": "42Y2EQdo6trYmB9apTiApACEBb4oTn5WDn6KWTWqpump",
    "symbol": "UGR",
-   "observed": "2026-12-27T01:28:43Z",
+   "observed": "2026-12-27T05:08:36Z",
    "status": "ok",
    "pools": 11,
    "eligible": 1,
@@ -2607,23 +2579,58 @@
     "address": "6D3P6nManrBwvsNDEooFSdGj3oLerHpmdqHt2ubjeWAv",
     "name": "UGR / SOL",
     "dex": "pumpswap",
-    "price": 1.5351533703,
-    "reserve": 2543869.8277,
-    "volume": 1359655.118036,
-    "trades": 46777
+    "price": 1.5514561996,
+    "reserve": 2559042.4445,
+    "volume": 180031.235268194,
+    "trades": 61047
+   },
+   "ghosts": [
+    {
+     "address": "6EDfL8YJU33tssFYvkdyKvS2uZEeJ9QRAhTdyBCAPtNy",
+     "name": "UGR / SOL",
+     "dex": "pump-fun",
+     "price": 6.421070137e-06,
+     "gap": -99.99958612623814,
+     "trades": 0,
+     "volume": 0.0,
+     "reserve": 0.0
+    }
+   ],
+   "aggregate": null,
+   "aggregateGap": null,
+   "cohort": "volume leader",
+   "http": 200,
+   "raw": "1e12e07cfe169fc96094ece2246702261eb6a0aec3ce9aaa4e741b8c7bfc17cf.json",
+   "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
+  },
+  {
+   "mint": "L9B9aPcfJkFSa49iA2YmY4nNXvrTjQHgYXAwRJRpump",
+   "symbol": "UGR",
+   "observed": "2026-12-27T05:06:58Z",
+   "status": "ok",
+   "pools": 14,
+   "eligible": 2,
+   "reference": {
+    "address": "Ai7872WYd1pKi636EWKpHUibM6cfWK9vvBN9WVA7ireP",
+    "name": "UGR / SOL",
+    "dex": "pumpswap",
+    "price": 0.5667111525,
+    "reserve": 1548183.4253,
+    "volume": 952884.537651265,
+    "trades": 23192
    },
    "ghosts": [],
    "aggregate": null,
    "aggregateGap": null,
    "cohort": "volume leader",
    "http": 200,
-   "raw": "eaecd5d0dc06b3ed813f85c00f6c4d8da3664f41bea3e7b280294f12f28be097.json",
+   "raw": "7d5bb708d6208156306bd1f8a2c9207cd21945df2e776c23280386a01a73bcb1.json",
    "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
   },
   {
    "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
    "symbol": "USDG",
-   "observed": "2026-12-27T01:28:50Z",
+   "observed": "2026-12-27T05:09:54Z",
    "status": "ok",
    "pools": 20,
    "eligible": 10,
@@ -2631,47 +2638,71 @@
     "address": "9RqDTfwCx2SgxsvKpspQHc38HUo3B6hRd3oR9JR966Ps",
     "name": "USDG / USDC",
     "dex": "orca",
-    "price": 0.9977200032,
-    "reserve": 17069216.1206,
-    "volume": 58567.5253728655,
-    "trades": 103
+    "price": 1.0017582092,
+    "reserve": 17105640.7123,
+    "volume": 49125.7769870463,
+    "trades": 84
    },
    "ghosts": [],
    "aggregate": 1.0,
-   "aggregateGap": 0.22852070647951805,
+   "aggregateGap": -0.1755123326021013,
    "cohort": "volume leader",
    "http": 200,
-   "raw": "d5f03ddf6f094bad4ca94806d2183bed8e9629f3f6117cd3a6c1827bcf5b6a16.json",
-   "priceRaw": "98b9de2dcb9718a01b186e106957ecb9992d16511a9d684e67f2c2fa4a07252c.json"
+   "raw": "81739f8a1c9635c562523d3b2da15f108caf588f0e71889bc33213619ef24521.json",
+   "priceRaw": "6b8e8023d04d0e7c0071eb7b687f2e7207dd71a122afd8ae010f5bd50eb06e16.json"
   },
   {
    "mint": "7XgKeax3riJM36uhdyZgmGd6HL1PjVpz6Eoj2DKspump",
    "symbol": "UGR",
-   "observed": "2026-12-27T01:29:03Z",
+   "observed": "2026-12-27T05:10:23Z",
    "status": "ok",
-   "pools": 13,
-   "eligible": 1,
+   "pools": 20,
+   "eligible": 4,
    "reference": {
     "address": "AnRW4mrwipeJPsW7ewxXvP9DyNM9yASud26hALuhkgV1",
     "name": "UGR / SOL",
     "dex": "pumpswap",
-    "price": 0.2875453852,
-    "reserve": 1101402.346,
-    "volume": 689057.710131974,
-    "trades": 28796
+    "price": 0.3135814003,
+    "reserve": 1150211.8923,
+    "volume": 742418.976726324,
+    "trades": 37981
    },
    "ghosts": [],
    "aggregate": null,
    "aggregateGap": null,
    "cohort": "volume leader",
    "http": 200,
-   "raw": "6a6933c8988f0ed36a6c296ff648b8f603fea5dee2f1e07558f9981d93011e82.json",
+   "raw": "a2a2794a499c204444391d756d602333cf879267eec629c7f86caa4b3797459e.json",
+   "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
+  },
+  {
+   "mint": "6mDtJN2bDC8CSh4PqWGbgciBQY7bqGP44NJ4uKcDDuRY",
+   "symbol": "RFN",
+   "observed": "2026-12-27T05:12:14Z",
+   "status": "ok",
+   "pools": 1,
+   "eligible": 1,
+   "reference": {
+    "address": "9X8tqvAAtWYFVUMvujF57FLyFCetJFRxkSafcGXEwneH",
+    "name": "RFN / SOL",
+    "dex": "pumpswap",
+    "price": 0.0001257314522,
+    "reserve": 165244.7858,
+    "volume": 11743583.4694826,
+    "trades": 30673
+   },
+   "ghosts": [],
+   "aggregate": null,
+   "aggregateGap": null,
+   "cohort": "volume leader",
+   "http": 200,
+   "raw": "b3c98058a93b83e104e24803cab684154a80aa88ddbf5d9483eb100db08a6857.json",
    "priceRaw": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json"
   },
   {
    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
    "symbol": "JUP",
-   "observed": "2026-12-27T01:32:25Z",
+   "observed": "2026-12-27T05:13:39Z",
    "status": "ok",
    "pools": 20,
    "eligible": 20,
@@ -2679,23 +2710,23 @@
     "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
     "name": "JUP / SOL",
     "dex": "meteora",
-    "price": 0.1955930033,
-    "reserve": 1372189.2092,
-    "volume": 207574.774433776,
-    "trades": 359
+    "price": 0.1957905193,
+    "reserve": 1374882.0708,
+    "volume": 129191.078648316,
+    "trades": 284
    },
    "ghosts": [],
-   "aggregate": 0.19582,
-   "aggregateGap": 0.11605563397982799,
+   "aggregate": 0.195725,
+   "aggregateGap": -0.03346397988739369,
    "cohort": "established",
    "http": 200,
-   "raw": "91b9b54341493ef652e6cbe04d0d142589ad5dca7544bc7dc171b62f3e5635b3.json",
-   "priceRaw": "867b8d759993852d25edc2d18fc8770a2d744211867ad1e42b891f05f6f41b35.json"
+   "raw": "234e24bb9e855f07cbd374749e9d5bea709a6df0390419db76d9c4d6c4c2665e.json",
+   "priceRaw": "0ed12a65dbe5e2fa9203a9387f57a43559f1cbed636eb8d1ae46eb2345e475c0.json"
   },
   {
    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
    "symbol": "Bonk",
-   "observed": "2026-12-27T01:32:32Z",
+   "observed": "2026-12-27T05:13:46Z",
    "status": "ok",
    "pools": 20,
    "eligible": 20,
@@ -2703,23 +2734,23 @@
     "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
     "name": "Bonk / SOL",
     "dex": "orca",
-    "price": 1.929918108e-06,
-    "reserve": 214869.1755,
-    "volume": 675698.701532932,
-    "trades": 20304
+    "price": 1.930461704e-06,
+    "reserve": 210310.1828,
+    "volume": 729263.052998384,
+    "trades": 21710
    },
    "ghosts": [],
    "aggregate": 1.93e-06,
-   "aggregateGap": 0.004243288855665384,
+   "aggregateGap": -0.023916765561482478,
    "cohort": "established",
    "http": 200,
-   "raw": "67ba2f53c3e1e0500dde48da33cbcc4402b5118225dfc666a9b624de77307133.json",
-   "priceRaw": "a05be43d52516855a807a6402893939ab74c87a38b777d6b2434fbc665a1f089.json"
+   "raw": "549fab4abdf73a95938868143314d4921b60bd358db8e24848a5745b4736f612.json",
+   "priceRaw": "04aee63dbb006b3e5db43547cd35f6e45205dc19591cb08d892ea61978f3d7f4.json"
   },
   {
    "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
    "symbol": "$WIF",
-   "observed": "2026-12-27T01:32:39Z",
+   "observed": "2026-12-27T05:13:52Z",
    "status": "ok",
    "pools": 20,
    "eligible": 5,
@@ -2727,23 +2758,23 @@
     "address": "EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
     "name": "$WIF / SOL",
     "dex": "raydium",
-    "price": 0.1118174739,
-    "reserve": 3277226.547,
-    "volume": 95770.7074738326,
-    "trades": 728
+    "price": 0.1109907451,
+    "reserve": 3277428.3113,
+    "volume": 81889.6016755784,
+    "trades": 602
    },
    "ghosts": [],
-   "aggregate": 0.111786,
-   "aggregateGap": -0.028147568445480164,
+   "aggregate": 0.111223,
+   "aggregateGap": 0.20925609589408367,
    "cohort": "established",
    "http": 200,
-   "raw": "f7cdc2457af2c3114bc1ce79dad157b1966f6cbcb0b919b4cb688420cbe529c3.json",
-   "priceRaw": "c75eec1ca58338827b837ae9e4e9c409d75d14377de506cb1fa39f5113118e65.json"
+   "raw": "a424a8654a96cc8af3db3d2eab043e174cc58685e9a5af8bd1afaeaa8356c573.json",
+   "priceRaw": "b5c952801446fef7822205338e744e1a5a1e123c0f6ce470543cb9081b375c4b.json"
   },
   {
    "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
    "symbol": "RAY",
-   "observed": "2026-12-27T01:32:45Z",
+   "observed": "2026-12-27T05:13:59Z",
    "status": "ok",
    "pools": 20,
    "eligible": 20,
@@ -2751,23 +2782,23 @@
     "address": "6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg",
     "name": "RAY / USDC",
     "dex": "raydium",
-    "price": 1.3257257,
-    "reserve": 5634570.5567,
-    "volume": 411681.534720242,
-    "trades": 2023
+    "price": 1.3368290997,
+    "reserve": 5637325.2697,
+    "volume": 256735.4084431,
+    "trades": 1627
    },
    "ghosts": [],
-   "aggregate": 1.33,
-   "aggregateGap": 0.32241209474932475,
+   "aggregate": 1.32,
+   "aggregateGap": -1.2588819097202997,
    "cohort": "established",
    "http": 200,
-   "raw": "a28af919b4e6fb0b8c65b15486ff62d6aebff03159a40eb558df42d47d6082f0.json",
-   "priceRaw": "13cc9f53c80da0650d64c8e8647bdeb10254d3f162beef484811364fd56532f8.json"
+   "raw": "e6dc8aa6c54ad2cc18f0108e80c39de71bb7570185135cd2333bea1f9faa74b4.json",
+   "priceRaw": "66e6f8d6c07a943bacec6a73c01699857d032277acb40c4848032ca090cf058f.json"
   },
   {
    "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
    "symbol": "JTO",
-   "observed": "2026-12-27T01:33:57Z",
+   "observed": "2026-12-27T05:14:06Z",
    "status": "ok",
    "pools": 20,
    "eligible": 9,
@@ -2775,47 +2806,47 @@
     "address": "G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA",
     "name": "JTO / JitoSOL",
     "dex": "orca",
-    "price": 0.166202378,
-    "reserve": 499471.9185,
-    "volume": 115504.932841091,
-    "trades": 729
+    "price": 0.1648495908,
+    "reserve": 497764.174,
+    "volume": 115408.029489135,
+    "trades": 689
    },
    "ghosts": [],
-   "aggregate": 0.166162,
-   "aggregateGap": -0.024294477904529543,
+   "aggregate": 0.164573,
+   "aggregateGap": -0.16778373465031748,
    "cohort": "established",
    "http": 200,
-   "raw": "0ecb48a54343201b4d59ee50cf578db959c7eb8fd03b137291dc63f8898df8b7.json",
-   "priceRaw": "f00de9323e2fa811eb690612f93d81fe2a22bca0cb0e31219d0747504f8b9134.json"
+   "raw": "399ab105d9b2d7c659a1ccc07b844f07a92c4b057df8fd81ca40480dca940cfa.json",
+   "priceRaw": "6477d0da8be597bd457a490df7e29dd7c6d444d8db66f35ff3862cf30eebc917.json"
   },
   {
    "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
    "symbol": "PYTH",
-   "observed": "2026-12-27T01:34:03Z",
+   "observed": "2026-12-27T05:15:17Z",
    "status": "ok",
    "pools": 20,
-   "eligible": 11,
+   "eligible": 10,
    "reference": {
     "address": "9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC",
     "name": "PYTH / SOL 0.25%",
     "dex": "raydium-clmm",
-    "price": 0.03996544232,
-    "reserve": 248420.3852,
-    "volume": 31689.7698954942,
-    "trades": 442
+    "price": 0.03981732673,
+    "reserve": 247638.8655,
+    "volume": 29296.9153908393,
+    "trades": 435
    },
    "ghosts": [],
-   "aggregate": 0.04008876,
-   "aggregateGap": 0.3085607786161848,
+   "aggregate": 0.03979169,
+   "aggregateGap": -0.06438586440984384,
    "cohort": "established",
    "http": 200,
-   "raw": "2c1286237b34b5f4a3f543b07c10aa036896574fb6728b633846ce0ec63d73ff.json",
-   "priceRaw": "c2dedf63636b16413cd93fe20047dcb90630a0ad6266892dc4ab022340bd22de.json"
+   "raw": "1b77eb44e84faacde68aea5058f7afc56c13bf35552e3d9040afa94bf01533f9.json",
+   "priceRaw": "47ed367cc68bb62196452c2f1d7b51ebc3048ef737721654aeee4b5d7ee683bf.json"
   },
   {
    "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
    "symbol": "ORCA",
-   "observed": "2026-12-27T01:34:10Z",
+   "observed": "2026-12-27T05:15:24Z",
    "status": "ok",
    "pools": 20,
    "eligible": 18,
@@ -2823,23 +2854,23 @@
     "address": "2p7nYbtPBgtmY69NsE8DAW6szpRJn7tQvDnqvoEWQvjY",
     "name": "ORCA / USDC",
     "dex": "orca",
-    "price": 1.0444919731,
-    "reserve": 584109.7717,
-    "volume": 248598.515323489,
-    "trades": 2904
+    "price": 1.0207835715,
+    "reserve": 576962.5053,
+    "volume": 193465.010990517,
+    "trades": 2285
    },
    "ghosts": [],
-   "aggregate": 1.043,
-   "aggregateGap": -0.1428419881075671,
+   "aggregate": 1.021,
+   "aggregateGap": 0.021202192711800016,
    "cohort": "established",
    "http": 200,
-   "raw": "0fccb9fc61d47638b01370e223a5ee703975cd61ebf4c2f20b994d2c89e0fee9.json",
-   "priceRaw": "33a4d1d065aba3e2aa218886d025be89939749a2e4cf831b5503a336434e5208.json"
+   "raw": "ff33d5d476f125e5cafd0ac8843c49a0ab9b9a36251f0a94f44581aa3c74b131.json",
+   "priceRaw": "2f0940a23a069ba737067da9dd432ba495b4d4cbc044465bf14ea9339f70486e.json"
   },
   {
    "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
    "symbol": "POPCAT",
-   "observed": "2026-12-27T01:34:17Z",
+   "observed": "2026-12-27T05:15:31Z",
    "status": "ok",
    "pools": 20,
    "eligible": 2,
@@ -2847,23 +2878,23 @@
     "address": "FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo",
     "name": "POPCAT / SOL",
     "dex": "raydium",
-    "price": 0.02280548928,
-    "reserve": 1928760.2635,
-    "volume": 36201.7889791596,
-    "trades": 395
+    "price": 0.02299588325,
+    "reserve": 1930379.485,
+    "volume": 37179.1470649229,
+    "trades": 406
    },
    "ghosts": [],
-   "aggregate": 0.02290213,
-   "aggregateGap": 0.42376078326349376,
+   "aggregate": 0.02291608,
+   "aggregateGap": -0.3470327672671747,
    "cohort": "established",
    "http": 200,
-   "raw": "914bea12e8ee37e6fc384e4c855c0b5f37766877fd4174f99a07ffb222327c6d.json",
-   "priceRaw": "8e2b68508d6ccaeaf81f629c0fae61902a098106d2538d24cb7414b1a0fd0f8a.json"
+   "raw": "c7c4e64e19451d49b9d78c051bf98cb971c50a4124496b0bb40bb7078b274d84.json",
+   "priceRaw": "bf28fabeffeaf402c19e90bb0c3eed6d26e9f92b8d314554e50221b00587d267.json"
   },
   {
    "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
    "symbol": "W",
-   "observed": "2026-12-27T01:34:30Z",
+   "observed": "2026-12-27T05:15:44Z",
    "status": "ok",
    "pools": 20,
    "eligible": 4,
@@ -2871,23 +2902,23 @@
     "address": "4gBdoceUxqqcyzgAqkN3wC5FivB34FwFJvTvgdUf6vLz",
     "name": "W / USDC",
     "dex": "pumpswap",
-    "price": 0.006274915755,
-    "reserve": 87287.0471,
-    "volume": 6028.4291769188,
-    "trades": 484
+    "price": 0.006264349869,
+    "reserve": 87398.0559,
+    "volume": 4406.3995518381,
+    "trades": 328
    },
    "ghosts": [],
-   "aggregate": 0.0062674,
-   "aggregateGap": -0.11977459608140117,
+   "aggregate": 0.00627782,
+   "aggregateGap": 0.2150283953113563,
    "cohort": "established",
    "http": 200,
-   "raw": "2a95e960a1ec9d1f4c44d6ebaf3b2ab9aea3e39fb0f0cd0ebcfde08ca8a73fad.json",
-   "priceRaw": "53dceb3e6ba1f48cea3199736704e8d072796b574eecbbb147d59d12c6b57e05.json"
+   "raw": "11fbc91caf838efcf0bd41fd02e46f3a8d346a2a065659124b053abd404b5c26.json",
+   "priceRaw": "2720a821e69f8f8908f43d78b0b5bd84089e400e9502acf8acaad9961243fc55.json"
   },
   {
    "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
    "symbol": "RENDER",
-   "observed": "2026-12-27T01:35:55Z",
+   "observed": "2026-12-27T05:17:10Z",
    "status": "ok",
    "pools": 20,
    "eligible": 7,
@@ -2895,23 +2926,23 @@
     "address": "FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL",
     "name": "RENDER / SOL 0.25%",
     "dex": "raydium-clmm",
-    "price": 1.0120953759,
-    "reserve": 240903.0441,
-    "volume": 47011.2103455459,
-    "trades": 479
+    "price": 1.0135161702,
+    "reserve": 241945.7804,
+    "volume": 39931.9658573688,
+    "trades": 401
    },
    "ghosts": [],
    "aggregate": 1.01,
-   "aggregateGap": -0.20703344268683255,
+   "aggregateGap": -0.34692788367708394,
    "cohort": "established",
    "http": 200,
-   "raw": "b4b522a9cb88465a4911d1268440e5a2afc8c691c2703feea333c39be6446516.json",
-   "priceRaw": "77210ac735af396304f66a2066fc1c221dff36bab4cc94d7b26c09dc4b61dd32.json"
+   "raw": "c702ff3e5db1a172da3253919090e1e8a44095865ccd34019ca93927ae885bf4.json",
+   "priceRaw": "28474739b5fe12dbb74d0dc2682804ead669756080f395c7e34c98f4fa1f0caa.json"
   },
   {
    "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
    "symbol": "HNT",
-   "observed": "2026-12-27T01:36:02Z",
+   "observed": "2026-12-27T05:17:16Z",
    "status": "ok",
    "pools": 20,
    "eligible": 6,
@@ -2919,23 +2950,23 @@
     "address": "91axdGmMoqQQg2MPUXKxT3bdqX4p2RMLXqZSQgXn2JpM",
     "name": "HNT / SOL",
     "dex": "raydium",
-    "price": 0.1713113234,
-    "reserve": 183112.7981,
-    "volume": 21371.6375941801,
-    "trades": 760
+    "price": 0.1715992388,
+    "reserve": 183347.8797,
+    "volume": 21863.5209054629,
+    "trades": 671
    },
    "ghosts": [],
-   "aggregate": 0.172197,
-   "aggregateGap": 0.5169982826715991,
+   "aggregate": 0.17103,
+   "aggregateGap": -0.33172571392549033,
    "cohort": "established",
    "http": 200,
-   "raw": "423ba8379e7a5501f8f1bce8524aba96038d486dc2bf869800278a275ba6dd47.json",
-   "priceRaw": "9dfbe89c0116a9b26553713179ebfde4b03cc7044e74e13bf3c95704d10bc3ff.json"
+   "raw": "22d8a34d878928d599a743870275b7faa2e632418b817c30ca14e504491cedc8.json",
+   "priceRaw": "8da3b08b0f65ae03598ca0a563beef896e3d40058ba6c22784f680266cd4f4d5.json"
   },
   {
    "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
    "symbol": "PENGU",
-   "observed": "2026-12-27T01:36:09Z",
+   "observed": "2026-12-27T05:17:23Z",
    "status": "ok",
    "pools": 20,
    "eligible": 11,
@@ -2943,71 +2974,71 @@
     "address": "FAqh648xeeaTqL7du49sztp9nfj5PjRQrfvaMccyd9cz",
     "name": "PENGU / SOL",
     "dex": "orca",
-    "price": 0.003253320165,
-    "reserve": 1808223.8917,
-    "volume": 26417.0734583164,
-    "trades": 307
+    "price": 0.003254288636,
+    "reserve": 1805326.7783,
+    "volume": 20515.4213615978,
+    "trades": 293
    },
    "ghosts": [],
-   "aggregate": 0.00326789,
-   "aggregateGap": 0.44784510165172264,
+   "aggregate": 0.00325238,
+   "aggregateGap": -0.058649868327176335,
    "cohort": "established",
    "http": 200,
-   "raw": "750bc6bda506f1f8e4b4ab36cc7f11afbceb3bfe243c8b6737921d4e392871ea.json",
-   "priceRaw": "d7913aa70ba684649b7a6752c835636489666778f9aa01f78297a6664704fb16.json"
+   "raw": "7c59e84dbefc0e64941bc29595d6b262eb8ccc1fc93f5dfe08f0d61193937980.json",
+   "priceRaw": "aebc1879151eb165ecca03764111390e07d250113448ae962923557c1374f232.json"
   },
   {
    "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
    "symbol": "TRUMP",
-   "observed": "2026-12-27T01:36:15Z",
+   "observed": "2026-12-27T05:17:30Z",
    "status": "ok",
    "pools": 20,
-   "eligible": 9,
+   "eligible": 8,
    "reference": {
     "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
     "name": "TRUMP / USDC",
     "dex": "meteora",
-    "price": 0.7479394273,
-    "reserve": 3171496.8317,
-    "volume": 464494.760816447,
-    "trades": 2246
+    "price": 0.7480917314,
+    "reserve": 3163012.941,
+    "volume": 475028.140492589,
+    "trades": 2135
    },
    "ghosts": [],
-   "aggregate": 0.747154,
-   "aggregateGap": -0.105012153569084,
+   "aggregate": 0.748039,
+   "aggregateGap": -0.007048787974339721,
    "cohort": "established",
    "http": 200,
-   "raw": "fd9183d5e250042df251aebf19732e51342cf2c2e2f3ffec66cdd4d432f23f04.json",
-   "priceRaw": "322e917b0c34e2eb6e6f0b53e6f2d22fc1c169af9a2ac89ca404a14ac63eadab.json"
+   "raw": "0568b202e5e73fb0f4f54858edcaeeb67a513137f3cec58e9ab740bd2a3b6f49.json",
+   "priceRaw": "32baa12bf54fd62972200545ace19d6f3ddfa7f037a4c0333a8985ba092dea18.json"
   },
   {
    "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
    "symbol": "Fartcoin",
-   "observed": "2026-12-27T01:36:22Z",
+   "observed": "2026-12-27T05:18:41Z",
    "status": "ok",
    "pools": 20,
-   "eligible": 10,
+   "eligible": 8,
    "reference": {
     "address": "Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
     "name": "Fartcoin / SOL",
     "dex": "raydium",
-    "price": 0.06542262761,
-    "reserve": 3889558.2171,
-    "volume": 91383.0276501994,
-    "trades": 543
+    "price": 0.06528402786,
+    "reserve": 3882725.8034,
+    "volume": 74184.5311271691,
+    "trades": 442
    },
    "ghosts": [],
-   "aggregate": 0.065532,
-   "aggregateGap": 0.16717822868870247,
+   "aggregate": 0.065277,
+   "aggregateGap": -0.010765052694150512,
    "cohort": "established",
    "http": 200,
-   "raw": "be1f586f81a7706eacc46d3d48d2ee9355786eee4fb494cdec1ccf94879f00bf.json",
-   "priceRaw": "d824d7130757df0738fc860f0587d7c75886bae0029d195fea9448f0f917bb64.json"
+   "raw": "17d43f93619db2b3fec81ab09c2aad55a5df95ea25033b199d1ebcfb730a50a2.json",
+   "priceRaw": "15fac9d507a32fc8cb77d88bab2b32a524e8446efcd35933c026f20f77affbeb.json"
   },
   {
    "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
    "symbol": "WEN",
-   "observed": "2026-12-27T01:37:34Z",
+   "observed": "2026-12-27T05:18:48Z",
    "status": "ok",
    "pools": 20,
    "eligible": 6,
@@ -3016,17 +3047,17 @@
     "name": "WEN / SOL",
     "dex": "meteora",
     "price": 3.987252479e-06,
-    "reserve": 39397.9409,
-    "volume": 996.1074234903,
-    "trades": 38
+    "reserve": 39412.2529,
+    "volume": 954.2135639889,
+    "trades": 36
    },
    "ghosts": [],
-   "aggregate": 3.86e-06,
-   "aggregateGap": -3.1914828486586,
+   "aggregate": 3.87e-06,
+   "aggregateGap": -2.9406835814271393,
    "cohort": "established",
    "http": 200,
-   "raw": "aa6da9d6dd5efc7607951f31988b2c72c617d36b0ca45d580c27d3088708be3a.json",
-   "priceRaw": "f83e8b45b63e7d990aca205a7d1d1733aeb798b97d3e3b0bc28753eacc447243.json"
+   "raw": "212a3aca4dbebeadd07250297f230820e1b3e1ad8e83afdd2d410034ce137bca.json",
+   "priceRaw": "9f6ee7dde74a8d6c14d585a9d9b271b7a30dfc1ff0b8104ec3708e76e0dade5f.json"
   }
  ],
  "top": [
@@ -3046,7 +3077,7 @@
     "exists": true,
     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
     "solVault": 6.238e-06,
-    "vaultSlot": 486416141,
+    "vaultSlot": 486477598,
     "txRate": {
      "count": 100,
      "seconds": 1666,
@@ -3061,16 +3092,16 @@
    "dex": "pumpswap",
    "base": "BxRqtgpyjaXa5r1eRoYUviVZwRes8g8uC2yi41gBDvHe",
    "reserve": 1.5286,
-   "volume": 85241548.1216554,
-   "trades": 74123,
-   "turnover": 55764456.44488774,
+   "volume": 73990994.9948252,
+   "trades": 62437,
+   "turnover": 48404419.07289363,
    "implausible": false,
    "orderBook": false,
    "account": {
     "exists": true,
     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
     "solVault": 0.000222182,
-    "vaultSlot": 486416194,
+    "vaultSlot": 486477639,
     "txRate": {
      "count": 100,
      "seconds": 43574,
@@ -3084,186 +3115,141 @@
    "name": "HELP / SOL",
    "dex": "pumpswap",
    "base": "FYXEJgKPg1FByQ6nkbsbfL9ePgZWqzkfeRjguFzBHQbZ",
-   "reserve": 130598.8493,
-   "volume": 44459363.6292417,
-   "trades": 146933,
-   "turnover": 340.42691698694546,
+   "reserve": 0.002345281747,
+   "volume": 39787232.0776652,
+   "trades": 133422,
+   "turnover": 16964798420.72689,
    "implausible": false,
-   "orderBook": false
+   "orderBook": false,
+   "account": {
+    "exists": true,
+    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+    "solVault": 1.66e-06,
+    "vaultSlot": 486477679,
+    "txRate": {
+     "count": 100,
+     "seconds": 7729,
+     "newest": 1798345222
+    }
+   }
   },
   {
    "rank": 4,
-   "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
-   "name": "SOL / USDC",
-   "dex": "orca",
-   "base": "So11111111111111111111111111111111111111112",
-   "reserve": 15468991.4604,
-   "volume": 30996537.7412352,
-   "trades": 55728,
-   "turnover": 2.003785303042225,
+   "address": "4Rd9cPwEgXomdAzcb3BW3fHuDV2m9CEMY8saucYLmwf4",
+   "name": "FCR / SOL",
+   "dex": "pumpswap",
+   "base": "yXTfwHhD1eUQtzp6yNnEKFtzBZPdUh5ACbd6fW5pump",
+   "reserve": 336768.0358,
+   "volume": 37217602.8242861,
+   "trades": 325941,
+   "turnover": 110.51405973216804,
    "implausible": false,
    "orderBook": false
   },
   {
    "rank": 5,
-   "address": "4Rd9cPwEgXomdAzcb3BW3fHuDV2m9CEMY8saucYLmwf4",
-   "name": "FCR / SOL",
+   "address": "5ERZQ9b3PVG4ePtubJ2u7S3uxbybiuoFDZaK9mWen9SX",
+   "name": "UGR / SOL",
    "dex": "pumpswap",
-   "base": "yXTfwHhD1eUQtzp6yNnEKFtzBZPdUh5ACbd6fW5pump",
-   "reserve": 317077.4891,
-   "volume": 30660373.6864505,
-   "trades": 266025,
-   "turnover": 96.69678466761424,
-   "implausible": false,
-   "orderBook": false
-  },
-  {
-   "rank": 6,
-   "address": "H8vV6oeawneckW9efMMRUDyHXwnBcpn3ua72TxLW2c54",
-   "name": "KM / SOL",
-   "dex": "pumpswap",
-   "base": "6QtDyF5GYjibY5dbmscSArdZTJghaiwtbp7WJfssWgLn",
-   "reserve": 0.0006170879801,
-   "volume": 28475117.5314661,
-   "trades": 95024,
-   "turnover": 46144339947.849365,
+   "base": "L9B9aPcfJkFSa49iA2YmY4nNXvrTjQHgYXAwRJRpump",
+   "reserve": 4.320491583e-05,
+   "volume": 30161772.9669914,
+   "trades": 115327,
+   "turnover": 698109749494.0172,
    "implausible": false,
    "orderBook": false,
    "account": {
     "exists": true,
     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-    "solVault": 2.82e-07,
-    "vaultSlot": 486416262,
-    "txRate": {
-     "count": 100,
-     "seconds": 4843,
-     "newest": 1798275028
-    }
+    "solVault": 3.49e-07,
+    "vaultSlot": 486477710
    }
   },
   {
-   "rank": 7,
+   "rank": 6,
    "address": "BCeMfp73rBnShDrhV8C1zGvZsYCqMA1CP8pCxkKrGLaK",
    "name": "Freenet / SOL",
    "dex": "pumpswap",
    "base": "Gd7BCo8qs6U8XZ61W7TbQ3ydF4DNmRzD3HG1ndtFCdXu",
-   "reserve": 0.0899,
-   "volume": 27462107.9110654,
-   "trades": 62408,
-   "turnover": 305473947.8427742,
+   "reserve": 0.001585050034,
+   "volume": 27462107.913599,
+   "trades": 62410,
+   "turnover": 17325704125.753166,
    "implausible": false,
    "orderBook": false,
    "account": {
     "exists": true,
     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-    "solVault": 2.3871e-05,
-    "vaultSlot": 486416310
+    "solVault": 2.393e-05,
+    "vaultSlot": 486477722
    }
+  },
+  {
+   "rank": 7,
+   "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+   "name": "SOL / USDC",
+   "dex": "orca",
+   "base": "So11111111111111111111111111111111111111112",
+   "reserve": 15522568.0551,
+   "volume": 25341327.6902698,
+   "trades": 52497,
+   "turnover": 1.6325473723366162,
+   "implausible": false,
+   "orderBook": false
   },
   {
    "rank": 8,
-   "address": "DHmqpgWknxBjy28Mpck32XL7WMsXfdon5xo8YFpEqEYK",
-   "name": "FCR / SOL",
-   "dex": "pumpswap",
-   "base": "FzkHdGJ6UViV11pheGWjptuy7tTJvwrJAWnKV2LwVLPH",
-   "reserve": 0.018,
-   "volume": 26932063.5083501,
-   "trades": 22624,
-   "turnover": 1496225750.4638946,
-   "implausible": false,
-   "orderBook": false,
-   "account": {
-    "exists": true,
-    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-    "solVault": 5.0001e-05,
-    "vaultSlot": 486416325
-   }
-  },
-  {
-   "rank": 9,
    "address": "4dXm2BoBMMcQcwytgidMsUnBXjeCP3LZLHPLWXnDv324",
    "name": "UGR / SOL",
    "dex": "pumpswap",
    "base": "L9B9aPcfJkFSa49iA2YmY4nNXvrTjQHgYXAwRJRpump",
-   "reserve": 0.0839,
+   "reserve": 0.084,
    "volume": 23799358.5259107,
    "trades": 9423,
-   "turnover": 283663391.2504255,
+   "turnover": 283325696.7370321,
    "implausible": false,
    "orderBook": false,
    "account": {
     "exists": true,
     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
     "solVault": 3.02e-07,
-    "vaultSlot": 486416340
+    "vaultSlot": 486477736
    }
   },
   {
-   "rank": 10,
-   "address": "3Tg56w1z2a3moEeUNT7xYqZuKsaoqGSN8WWqzSdyftqa",
-   "name": "FCR / SOL",
-   "dex": "pumpswap",
-   "base": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
-   "reserve": 3.13277279644052e-05,
-   "volume": 21831498.6301575,
-   "trades": 46578,
-   "turnover": 696874623495.2823,
-   "implausible": false,
-   "orderBook": false,
-   "account": {
-    "exists": true,
-    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-    "solVault": 2.66e-07,
-    "vaultSlot": 486416356
-   }
-  },
-  {
-   "rank": 11,
-   "address": "5ERZQ9b3PVG4ePtubJ2u7S3uxbybiuoFDZaK9mWen9SX",
-   "name": "UGR / SOL",
-   "dex": "pumpswap",
-   "base": "L9B9aPcfJkFSa49iA2YmY4nNXvrTjQHgYXAwRJRpump",
-   "reserve": 590050.4281,
-   "volume": 19558425.6938835,
-   "trades": 75714,
-   "turnover": 33.14704093489581,
-   "implausible": false,
-   "orderBook": false
-  },
-  {
-   "rank": 12,
-   "address": "Go4xffmuQ1hm3mG1oAXrN1otd7uXCnjPu7aw9PwNYqT4",
-   "name": "FCR / SOL",
-   "dex": "pumpswap",
-   "base": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
-   "reserve": 0.000568312373756732,
-   "volume": 19473209.7581783,
-   "trades": 40043,
-   "turnover": 34264975843.22152,
-   "implausible": false,
-   "orderBook": false,
-   "account": {
-    "exists": true,
-    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-    "solVault": 1.442e-06,
-    "vaultSlot": 486416371
-   }
-  },
-  {
-   "rank": 13,
+   "rank": 9,
    "address": "F71cFokK19KPLfV975VJMB7GW7a1AhKGnKRAik7X3QJH",
    "name": "USFF / SOL",
    "dex": "pumpswap",
    "base": "SdHHyepunt1cwoK2XcdLBEYJXLPz46k3RRXtorbpump",
-   "reserve": 296117.5297,
+   "reserve": 296173.2336,
    "volume": 18520504.669951,
    "trades": 163106,
-   "turnover": 62.54443865148521,
+   "turnover": 62.53267536986165,
    "implausible": false,
    "orderBook": false
   },
   {
-   "rank": 14,
+   "rank": 10,
+   "address": "H8vV6oeawneckW9efMMRUDyHXwnBcpn3ua72TxLW2c54",
+   "name": "KM / SOL",
+   "dex": "pumpswap",
+   "base": "6QtDyF5GYjibY5dbmscSArdZTJghaiwtbp7WJfssWgLn",
+   "reserve": 0.0006170879801,
+   "volume": 18194054.1386872,
+   "trades": 59963,
+   "turnover": 29483727969.776417,
+   "implausible": false,
+   "orderBook": false,
+   "account": {
+    "exists": true,
+    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+    "solVault": 2.82e-07,
+    "vaultSlot": 486477750
+   }
+  },
+  {
+   "rank": 11,
    "address": "8ePDcwEkzmbLF9q3pPmsE6PaPyQEnM7UeNb2CCGP9eAF",
    "name": "DUET / SOL",
    "dex": "pumpswap",
@@ -3278,66 +3264,123 @@
     "exists": true,
     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
     "solVault": 2.27e-07,
-    "vaultSlot": 486416386
+    "vaultSlot": 486477764
    }
   },
   {
-   "rank": 15,
+   "rank": 12,
+   "address": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+   "name": "SOL / USDC",
+   "dex": "humidifi",
+   "base": "So11111111111111111111111111111111111111112",
+   "reserve": 94266.1577,
+   "volume": 16743634.0115506,
+   "trades": 53069,
+   "turnover": 177.62083891057543,
+   "implausible": false,
+   "orderBook": false
+  },
+  {
+   "rank": 13,
    "address": "2Q3s4pjrn5nqguuuUAZfDqNJeewo1iLQvTRGBfZcau1C",
    "name": "UGR / SOL",
    "dex": "pumpswap",
    "base": "42Y2EQdo6trYmB9apTiApACEBb4oTn5WDn6KWTWqpump",
-   "reserve": 0.6233,
+   "reserve": 0.6238,
    "volume": 16401357.5268021,
    "trades": 12380,
-   "turnover": 26313745.4304542,
+   "turnover": 26292653.938445173,
    "implausible": false,
    "orderBook": false,
    "account": {
     "exists": true,
     "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
     "solVault": 1.331e-06,
-    "vaultSlot": 486416400
+    "vaultSlot": 486477779
    }
   },
   {
-   "rank": 16,
-   "address": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
-   "name": "SOL / USDC",
-   "dex": "humidifi",
-   "base": "So11111111111111111111111111111111111111112",
-   "reserve": 94102.0988,
-   "volume": 16012856.6549069,
-   "trades": 49431,
-   "turnover": 170.16471321154953,
-   "implausible": false,
-   "orderBook": false
-  },
-  {
-   "rank": 17,
+   "rank": 14,
    "address": "E1RgUUc8jzEqK1QnYAJw1oHxL8eS4ua7zuvpPhiMRR11",
    "name": "FCR / SOL",
    "dex": "pumpswap",
    "base": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
-   "reserve": 237623.1503,
+   "reserve": 237633.9348,
    "volume": 15943254.298935,
    "trades": 33798,
-   "turnover": 67.09470133194762,
+   "turnover": 67.09165638465454,
    "implausible": false,
    "orderBook": false
   },
   {
-   "rank": 18,
+   "rank": 15,
    "address": "EXMcKF76kmBUH8xZ5fi1jv3ezh3eVQCeL4rQbpjCRxvF",
    "name": "USDG / USDC",
    "dex": "manifest",
    "base": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
    "reserve": null,
-   "volume": 15737137.8351594,
-   "trades": 14491,
+   "volume": 15263981.0465575,
+   "trades": 14308,
    "turnover": null,
    "implausible": false,
    "orderBook": true
+  },
+  {
+   "rank": 16,
+   "address": "3Tg56w1z2a3moEeUNT7xYqZuKsaoqGSN8WWqzSdyftqa",
+   "name": "FCR / SOL",
+   "dex": "pumpswap",
+   "base": "RZDqcYLUczpgmwdespxtXr4RcpS3zddMFHh1dQkpump",
+   "reserve": 3.13277279644052e-05,
+   "volume": 15247518.2631363,
+   "trades": 32527,
+   "turnover": 486709993155.6047,
+   "implausible": false,
+   "orderBook": false,
+   "account": {
+    "exists": true,
+    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+    "solVault": 2.66e-07,
+    "vaultSlot": 486477794
+   }
+  },
+  {
+   "rank": 17,
+   "address": "3vLDu4H2EPKyLxBZF7o3afFNxZ2cp1tNeLqtuGYEkDoA",
+   "name": "HNY2027 / SOL",
+   "dex": "pumpswap",
+   "base": "C7yC2J5ebp2Lpq2ysUbe6krMn6kHo6Pn7B1Fng3rBzi9",
+   "reserve": 6.806305844e-07,
+   "volume": 15113289.0830529,
+   "trades": 33709,
+   "turnover": 22204833913503.61,
+   "implausible": false,
+   "orderBook": false,
+   "account": {
+    "exists": true,
+    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+    "solVault": 3.0001e-05,
+    "vaultSlot": 486477810
+   }
+  },
+  {
+   "rank": 18,
+   "address": "HjdU456fKyS8LPg2epBnpKqdHbBJCb5ZaSNpFvw1Ep3C",
+   "name": "CUBA / SOL",
+   "dex": "pumpswap",
+   "base": "2A4q9GzgRHo8MQr79nHxEe9cd2Ecc9aSnF5Y76HSpTYW",
+   "reserve": 0.00179471819454503,
+   "volume": 14914979.4002227,
+   "trades": 29621,
+   "turnover": 8310485426.378441,
+   "implausible": false,
+   "orderBook": false,
+   "account": {
+    "exists": true,
+    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+    "solVault": 3.0001e-05,
+    "vaultSlot": 486477825
+   }
   },
   {
    "rank": 19,
@@ -3351,12 +3394,7 @@
    "turnover": 2482436704.089583,
    "implausible": false,
    "orderBook": false,
-   "account": {
-    "exists": true,
-    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-    "solVault": 3.0001e-05,
-    "vaultSlot": 486416416
-   }
+   "account": null
   },
   {
    "rank": 20,
@@ -3370,12 +3408,7 @@
    "turnover": 203341167501.2882,
    "implausible": false,
    "orderBook": false,
-   "account": {
-    "exists": true,
-    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-    "solVault": 5.33e-07,
-    "vaultSlot": 486416430
-   }
+   "account": null
   },
   {
    "rank": 21,
@@ -3383,10 +3416,10 @@
    "name": "UGR / SOL",
    "dex": "pumpswap",
    "base": "42Y2EQdo6trYmB9apTiApACEBb4oTn5WDn6KWTWqpump",
-   "reserve": 0.3056,
+   "reserve": 0.3059,
    "volume": 14588425.6790077,
    "trades": 11256,
-   "turnover": 47736995.02293096,
+   "turnover": 47690178.74798202,
    "implausible": false,
    "orderBook": false,
    "account": null
@@ -3407,34 +3440,20 @@
   },
   {
    "rank": 23,
-   "address": "EoUGpNYiWEt3meUzsWQqLNjiBndn2KzhbWH4oUyK1nnG",
-   "name": "OLANO / SOL",
+   "address": "CesM5USgMAyNJ618YGEF9cBfNubCbwnvxqRo48FvDpRi",
+   "name": "JELLYFUND / SOL",
    "dex": "pumpswap",
-   "base": "Gf4TK3TqmhoLMg5njhXmLQ6sVC1kvNFmdpX9yzrfrknC",
-   "reserve": 0.006,
-   "volume": 14083599.539675,
-   "trades": 32762,
-   "turnover": 2347266589.945833,
+   "base": "FZPmtN49WkbmxThq8Y5snYEAYZDFrgUAmM7weM5dCNHm",
+   "reserve": 17.4006,
+   "volume": 13941760.8302085,
+   "trades": 29690,
+   "turnover": 801222.9940466709,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
    "rank": 24,
-   "address": "CesM5USgMAyNJ618YGEF9cBfNubCbwnvxqRo48FvDpRi",
-   "name": "JELLYFUND / SOL",
-   "dex": "pumpswap",
-   "base": "FZPmtN49WkbmxThq8Y5snYEAYZDFrgUAmM7weM5dCNHm",
-   "reserve": 0.00299239941867004,
-   "volume": 13941760.8272319,
-   "trades": 29688,
-   "turnover": 4659057457.452743,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 25,
    "address": "HZnz74LyMG9LbtTrUCpkBV3nnqJo8azp5uCnvwXsvZLJ",
    "name": "IFRG / SOL",
    "dex": "pumpswap",
@@ -3448,49 +3467,7 @@
    "account": null
   },
   {
-   "rank": 26,
-   "address": "D73AAFU57MJprzJ5TkcFfJAnau7xwNmuB2Xeopuf5rvz",
-   "name": "GOAT / SOL",
-   "dex": "pumpswap",
-   "base": "BXJ5YtFSobtmwtmcCRwMHL2d242FqqUBxcAZdbG9hG4P",
-   "reserve": 0.006,
-   "volume": 13659665.8716354,
-   "trades": 29673,
-   "turnover": 2276610978.6059,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 27,
-   "address": "2wPmLYN8Hcn1uGskWGWaTny4heK3wUM96514nyGxU54W",
-   "name": "USFF / SOL",
-   "dex": "pumpswap",
-   "base": "SdHHyepunt1cwoK2XcdLBEYJXLPz46k3RRXtorbpump",
-   "reserve": 8.06186150739522e-05,
-   "volume": 12777764.093598,
-   "trades": 100475,
-   "turnover": 158496447524.89038,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 28,
-   "address": "BTEM2Bz9AVS9HLzxU7mYeoLfDZSNacaXaFgux1hPYHtQ",
-   "name": "FCR / SOL",
-   "dex": "pumpswap",
-   "base": "yXTfwHhD1eUQtzp6yNnEKFtzBZPdUh5ACbd6fW5pump",
-   "reserve": 0.00124975105,
-   "volume": 12761398.3728381,
-   "trades": 100287,
-   "turnover": 10211152351.37278,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 29,
+   "rank": 25,
    "address": "4Tq9TXBVCbwbtnM24bDz1GUoFibjdrsTpzQpCwu6dayK",
    "name": "UGR / SOL",
    "dex": "pumpswap",
@@ -3504,7 +3481,7 @@
    "account": null
   },
   {
-   "rank": 30,
+   "rank": 26,
    "address": "DXiBXnbiba2QqM4xaaLZviM7QMWSPVnFWXfsEuoLk1c8",
    "name": "CATCASH / SOL",
    "dex": "pumpswap",
@@ -3518,7 +3495,7 @@
    "account": null
   },
   {
-   "rank": 31,
+   "rank": 27,
    "address": "8sn1d8cGMe59BNXHVLUa2NQdR2LYNidUAu7mMBi3zw7i",
    "name": "YANG / SOL",
    "dex": "pumpswap",
@@ -3532,7 +3509,7 @@
    "account": null
   },
   {
-   "rank": 32,
+   "rank": 28,
    "address": "2DH5xj7gogA6A6B4SUJhY5q5xBbfAgCusti1AQVu8VJv",
    "name": "FMM / SOL",
    "dex": "pumpswap",
@@ -3546,7 +3523,20 @@
    "account": null
   },
   {
-   "rank": 33,
+   "rank": 29,
+   "address": "9X8tqvAAtWYFVUMvujF57FLyFCetJFRxkSafcGXEwneH",
+   "name": "RFN / SOL",
+   "dex": "pumpswap",
+   "base": "6mDtJN2bDC8CSh4PqWGbgciBQY7bqGP44NJ4uKcDDuRY",
+   "reserve": 161214.4246,
+   "volume": 10997750.9435929,
+   "trades": 28961,
+   "turnover": 68.21815709655115,
+   "implausible": false,
+   "orderBook": false
+  },
+  {
+   "rank": 30,
    "address": "AdwaHnQNcDyDScGGJ7Tah9bMwRFoCSAFHkTJ7JyynEga",
    "name": "GTFS / SOL",
    "dex": "pumpswap",
@@ -3560,7 +3550,7 @@
    "account": null
   },
   {
-   "rank": 34,
+   "rank": 31,
    "address": "XGdQ6nYc5pKQy1WDMC5z5ozHGSAdC7AVnTg3rGAB4h5",
    "name": "2027 / SOL",
    "dex": "pumpswap",
@@ -3574,7 +3564,7 @@
    "account": null
   },
   {
-   "rank": 35,
+   "rank": 32,
    "address": "C8uEdY7AgGpFDbiVApYNWhF3CiZME9jDdfw6tVA7cYa5",
    "name": "DUET / SOL",
    "dex": "pumpswap",
@@ -3588,117 +3578,62 @@
    "account": null
   },
   {
-   "rank": 36,
+   "rank": 33,
    "address": "FEr73xAVVwQSsF1pzwsEfv9dESj7iNHQcm8EVhZp5R7j",
    "name": "$1 / SOL",
    "dex": "pumpswap",
    "base": "GbCpvCwvQuzjFMZm8UenaGrYCSKr2MJnb2gKjsFbDuXk",
-   "reserve": 0.006,
-   "volume": 10203763.0063179,
-   "trades": 15561,
-   "turnover": 1700627167.71965,
+   "reserve": 0.024,
+   "volume": 10203763.0123369,
+   "trades": 15563,
+   "turnover": 425156792.1807042,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 37,
+   "rank": 34,
    "address": "6aa6B56kZwEza6t1QGaXxatadRrbmG3YCiTWZenW21Bg",
    "name": "USFF / SOL",
    "dex": "pumpswap",
    "base": "SdHHyepunt1cwoK2XcdLBEYJXLPz46k3RRXtorbpump",
-   "reserve": 0.0119,
+   "reserve": 0.012,
    "volume": 10101944.2908378,
    "trades": 78579,
-   "turnover": 848902881.5830084,
+   "turnover": 841828690.90315,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 38,
-   "address": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
-   "name": "USDT / USDC",
-   "dex": "byreal",
-   "base": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
-   "reserve": 1087302.0576,
-   "volume": 10018972.7858231,
-   "trades": 52675,
-   "turnover": 9.214525729803144,
-   "implausible": false,
-   "orderBook": false
-  },
-  {
-   "rank": 39,
-   "address": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
-   "name": "cbBTC / USDC",
-   "dex": "orca",
-   "base": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
-   "reserve": 3282913.333,
-   "volume": 9719615.64307581,
-   "trades": 13361,
-   "turnover": 2.9606677536606814,
-   "implausible": false,
-   "orderBook": false
-  },
-  {
-   "rank": 40,
-   "address": "AHWfhbgdeTJYhm5bTDW95nth8ubJxLMun433YHUGQtyN",
-   "name": "CATCASH / SOL",
-   "dex": "pumpswap",
-   "base": "EVXhpVM74ac242TeLEFgmpYGS7MJ8M76JRq2pejQyj7Y",
-   "reserve": 0.001809344494,
-   "volume": 9684605.86603374,
-   "trades": 25762,
-   "turnover": 5352549444.370067,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 41,
+   "rank": 35,
    "address": "EWph3RaYXnfrcwXfFdEz5EVJQsgToyAThEYg9do8Cg9g",
    "name": "UGR / SOL",
    "dex": "pumpswap",
    "base": "7XgKeax3riJM36uhdyZgmGd6HL1PjVpz6Eoj2DKspump",
-   "reserve": 418.4533,
+   "reserve": 418.8031,
    "volume": 9649865.79329882,
    "trades": 9374,
-   "turnover": 23060.795059565356,
+   "turnover": 23041.533821738238,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 42,
-   "address": "5qTvpmuXVZ6V3LNK7rbh2MbgpY7XJyAANMCfzoyf3mUU",
-   "name": "GOAT / SOL",
+   "rank": 36,
+   "address": "9FVWGrVfd4yjwBPdmTo4P4BgGTbE7F9S8CL7vTNC374p",
+   "name": "DOF / SOL",
    "dex": "pumpswap",
-   "base": "HyttbY8nmLHR6hDfGyjT6E5pw7N9JG75QqVP1mP2XMe4",
-   "reserve": 0.001802910975,
-   "volume": 9495215.14193162,
-   "trades": 20595,
-   "turnover": 5266602330.118723,
+   "base": "9CAtey2HXsRTLmy7FNh3NM1HFaF429W4DuFTGgDZ2nwB",
+   "reserve": 137796.5095,
+   "volume": 9342590.98749972,
+   "trades": 31919,
+   "turnover": 67.79991032718954,
    "implausible": false,
-   "orderBook": false,
-   "account": null
+   "orderBook": false
   },
   {
-   "rank": 43,
-   "address": "6dAEevVMwCg2hZ9iWQCM4XCMG8FeFPgvEET51mk8F24n",
-   "name": "Starship / SOL",
-   "dex": "pumpswap",
-   "base": "7ePVrguTN2hMZtmjZviqzRL6zeot5VMsT3Hqbf2R8SNT",
-   "reserve": 0.8095,
-   "volume": 9423079.06246384,
-   "trades": 19056,
-   "turnover": 11640616.50705848,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 44,
+   "rank": 37,
    "address": "FVY4opyfmTie2FFvkJMd5k3BwbRCs11ApdHgZ7DJaafD",
    "name": "FLY / SOL",
    "dex": "pumpswap",
@@ -3712,21 +3647,21 @@
    "account": null
   },
   {
-   "rank": 45,
-   "address": "BecwS7QqfXX34nPanpbSPnGP5BvTzZTbbfFToeRVkCp1",
-   "name": "kek / SOL",
+   "rank": 38,
+   "address": "AHWfhbgdeTJYhm5bTDW95nth8ubJxLMun433YHUGQtyN",
+   "name": "CATCASH / SOL",
    "dex": "pumpswap",
-   "base": "5tYzEEEwHWw2NawaJfp7yuP97CzERuChiZP5MZPJqtdi",
-   "reserve": 0.006,
-   "volume": 9151857.63118154,
-   "trades": 29924,
-   "turnover": 1525309605.1969233,
+   "base": "EVXhpVM74ac242TeLEFgmpYGS7MJ8M76JRq2pejQyj7Y",
+   "reserve": 0.001809344494,
+   "volume": 9026761.39387004,
+   "trades": 23459,
+   "turnover": 4988967785.738894,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 46,
+   "rank": 39,
    "address": "Hh2iZ9LbFNDFfMYZMEUe8v8agcNGiyKyPmrdhg9rABdV",
    "name": "UGR / SOL",
    "dex": "pumpswap",
@@ -3740,7 +3675,7 @@
    "account": null
   },
   {
-   "rank": 47,
+   "rank": 40,
    "address": "BwoMT9oPKFpj1jkHrjM5t4evbYqkaLqYDytVHE4aXMQU",
    "name": "FCR / SOL",
    "dex": "pumpswap",
@@ -3754,7 +3689,7 @@
    "account": null
   },
   {
-   "rank": 48,
+   "rank": 41,
    "address": "5HkMkxtmVXxMPZnCn4Np6evYEbxFS8BdU4h4aSHQtYhA",
    "name": "Freenet / SOL",
    "dex": "pumpswap",
@@ -3768,20 +3703,7 @@
    "account": null
   },
   {
-   "rank": 49,
-   "address": "GVJfHJsvrsWZmVj2JVQ3KyY1n7azyi8Z2FdBPxucUe58",
-   "name": "PYUSD / USDC",
-   "dex": "manifest",
-   "base": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
-   "reserve": null,
-   "volume": 8737196.85902939,
-   "trades": 8559,
-   "turnover": null,
-   "implausible": false,
-   "orderBook": true
-  },
-  {
-   "rank": 50,
+   "rank": 42,
    "address": "4UUiPD2psYCxXBUKjbCMppVKot1QYHH849uLgrVbh8mv",
    "name": "UGR / SOL",
    "dex": "pumpswap",
@@ -3795,77 +3717,104 @@
    "account": null
   },
   {
-   "rank": 51,
+   "rank": 43,
    "address": "86MY7CS9ZTuGxexGJToh52ZhW4dWXtqH6MNhXT58JPeV",
    "name": "CTO / SOL",
    "dex": "pumpswap",
    "base": "AMFVPeyf6Y8qqTXDWJq5bPtWz26it8VUaqwS4NF4r27P",
-   "reserve": 186.8335,
+   "reserve": 186.8795,
    "volume": 8507456.78708356,
    "trades": 17791,
-   "turnover": 45534.96448486787,
+   "turnover": 45523.75614812518,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 52,
+   "rank": 44,
+   "address": "GVJfHJsvrsWZmVj2JVQ3KyY1n7azyi8Z2FdBPxucUe58",
+   "name": "PYUSD / USDC",
+   "dex": "manifest",
+   "base": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+   "reserve": null,
+   "volume": 8491126.95744745,
+   "trades": 8764,
+   "turnover": null,
+   "implausible": false,
+   "orderBook": true
+  },
+  {
+   "rank": 45,
+   "address": "4toH8S1zfeLumn96fZXpPgG4Zwdtff4VATGXBH1QSprK",
+   "name": "$250 / SOL",
+   "dex": "pumpswap",
+   "base": "EsVxNwDcHHodjqwDXn1PFL1F3cBvqfZzbMJhUdfb55SC",
+   "reserve": 0.006,
+   "volume": 8159479.19928405,
+   "trades": 23331,
+   "turnover": 1359913199.8806748,
+   "implausible": false,
+   "orderBook": false,
+   "account": null
+  },
+  {
+   "rank": 46,
    "address": "EpdpXfvgpVjqZSPGFFJ4KKzNVitnguSCc9GsefVRxZYU",
    "name": "USA / SOL",
    "dex": "pumpswap",
    "base": "HA8M6i4zD8h1f7KgdoiGGAunuUWmQ4sENx9YqhPJXT8j",
-   "reserve": 0.2277,
+   "reserve": 0.2279,
    "volume": 7903069.35927492,
    "trades": 16685,
-   "turnover": 34708253.663921475,
+   "turnover": 34677794.46807776,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 53,
+   "rank": 47,
    "address": "Ak42cgXoCaNfSq2tsAwZNcPF6t8Vh8ksju4uMidqv238",
    "name": "UGR / SOL",
    "dex": "pumpswap",
    "base": "42Y2EQdo6trYmB9apTiApACEBb4oTn5WDn6KWTWqpump",
-   "reserve": 0.1618,
+   "reserve": 0.1619,
    "volume": 7743121.99218497,
    "trades": 20056,
-   "turnover": 47856130.977657415,
+   "turnover": 47826571.90972804,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 54,
-   "address": "AV3Y6s95xQUHAMHuxax1z8hPQ7zZ7tK23XYnr3FPrFJF",
-   "name": "KM / SOL",
+   "rank": 48,
+   "address": "78Lwd8TohMigAGFF4fVGh2bT44AjAkrPE2wdpMxqqk7H",
+   "name": "OFFLINE / SOL",
    "dex": "pumpswap",
-   "base": "2LuFs5oeMEnexvG9ro3GqtzcQJNwqvSqCV9tMhFCymVZ",
+   "base": "G1y3mbmdECfcZhd8xgy89zTqtaXJr59EZeFbN9jDf8bs",
    "reserve": 0.006,
-   "volume": 7719734.61758887,
-   "trades": 23937,
-   "turnover": 1286622436.2648118,
+   "volume": 7723900.69923262,
+   "trades": 16439,
+   "turnover": 1287316783.2054367,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 55,
+   "rank": 49,
    "address": "9tAUce7Jb2wgPrtDUZSwkJaAv8FM4W4YNXjqQUiLijX7",
    "name": "DEXDATA / SOL",
    "dex": "pumpswap",
    "base": "B2JymLTFzi9nR3ZbKme3uEn3WqTLJro8vKi7WYzjS57",
-   "reserve": 0.00182,
-   "volume": 7598333.61420173,
-   "trades": 20629,
-   "turnover": 4174908579.23172,
+   "reserve": 0.001801433701,
+   "volume": 7598333.61598501,
+   "trades": 20630,
+   "turnover": 4217936864.2693167,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 56,
+   "rank": 50,
    "address": "632abuZRv5oEsRRM7dUfDrGYU8RuPpuCsnLUBYzLhnCV",
    "name": "UGR / SOL",
    "dex": "pumpswap",
@@ -3879,7 +3828,7 @@
    "account": null
   },
   {
-   "rank": 57,
+   "rank": 51,
    "address": "3rVEJot5Lf8YGUKAU2eZ7Sm8i7LuC1VjSDWLJbpWu4wz",
    "name": "FlyTrader / SOL",
    "dex": "pumpswap",
@@ -3893,21 +3842,35 @@
    "account": null
   },
   {
-   "rank": 58,
+   "rank": 52,
    "address": "BBv9CJVz5nyFNXuMjd6XgXWfko3gxA34tnwRXNyBDPyr",
    "name": "SAIRI / SOL",
    "dex": "pumpswap",
    "base": "13N2GFp4J8rQivTvcJr3LYgtKF61LUh2b9PA2fwAJ3De",
-   "reserve": 14.662,
+   "reserve": 14.6712,
    "volume": 7481024.94635892,
    "trades": 20285,
-   "turnover": 510232.2293247115,
+   "turnover": 509912.2734581302,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 59,
+   "rank": 53,
+   "address": "2jtRd2BchVMiJF3XZvkbwF5JmhTTTBT1YP7LRzi4e8X1",
+   "name": "YANG / SOL",
+   "dex": "pumpswap",
+   "base": "KZjuktmMK3raPrt6e6BUU2HcxTAAmJgkLHpnkENoGjT",
+   "reserve": 5.431161561e-07,
+   "volume": 7349043.1309139,
+   "trades": 20526,
+   "turnover": 13531254867624.994,
+   "implausible": false,
+   "orderBook": false,
+   "account": null
+  },
+  {
+   "rank": 54,
    "address": "3unNYaxi8dykgtMVzdohihip5edX3XD3ceZ1Fwyxxxgs",
    "name": "FMM / SOL",
    "dex": "pumpswap",
@@ -3921,35 +3884,21 @@
    "account": null
   },
   {
-   "rank": 60,
-   "address": "6uhMiZngHNsqPpjc8hfrciDqpiwvHtJK1UPoQ9GP87Y7",
-   "name": "USFF / SOL",
-   "dex": "pumpswap",
-   "base": "47MpD2CfEZEmJESzkrAmtGi74ieuWC96o1hRRbTDpump",
-   "reserve": 2.872516095e-05,
-   "volume": 7276792.59444237,
-   "trades": 40317,
-   "turnover": 253324693536.39496,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 61,
+   "rank": 55,
    "address": "9Xgf8jbhCo34bbuFyZXTLhKw3yeicKpVMTzbxtreq9v5",
    "name": "UGR / SOL",
    "dex": "pumpswap",
    "base": "QDa62P4dcdEVgBdTH6sbGuwUoecfTs4wywGVb2bTpGv",
-   "reserve": 14.7034,
+   "reserve": 14.7072,
    "volume": 7212001.36960919,
    "trades": 20004,
-   "turnover": 490498.8893459465,
+   "turnover": 490372.1557882663,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 62,
+   "rank": 56,
    "address": "Gf8gtvWw8z5Ee9sMXDERagjbEJDtMLuF1citWmmCUn5e",
    "name": "unpaid / SOL",
    "dex": "pumpswap",
@@ -3963,7 +3912,7 @@
    "account": null
   },
   {
-   "rank": 63,
+   "rank": 57,
    "address": "ZFHKHYHFunCHv3wfskRN3hTXv8Lm6N1LzBquwDWDbHq",
    "name": "Freenet / SOL",
    "dex": "pumpswap",
@@ -3977,33 +3926,61 @@
    "account": null
   },
   {
-   "rank": 64,
+   "rank": 58,
+   "address": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+   "name": "SOL / USDC",
+   "dex": "meteora",
+   "base": "So11111111111111111111111111111111111111112",
+   "reserve": 132520.67,
+   "volume": 7127907.31854761,
+   "trades": 83236,
+   "turnover": 53.787136139197074,
+   "implausible": false,
+   "orderBook": false
+  },
+  {
+   "rank": 59,
    "address": "CWDXfpjhNcgkdskWEdzfopZDN2iFvFE7asa2aFXHEmuL",
    "name": "UGR / SOL",
    "dex": "pumpswap",
    "base": "J16fMKfKKVkRGcedeowpexJ8Tnjf1XfVDb8zNRhS56Wi",
-   "reserve": 5464.3515,
+   "reserve": 5465.6973,
    "volume": 7078095.01229924,
    "trades": 14877,
-   "turnover": 1295.3220546480657,
+   "turnover": 1295.0031119175296,
    "implausible": false,
    "orderBook": false
   },
   {
-   "rank": 65,
-   "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
-   "name": "PYUSD / USDC",
-   "dex": "orca",
-   "base": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
-   "reserve": 16986862.5971,
-   "volume": 7078023.01092661,
-   "trades": 1126,
-   "turnover": 0.41667629737200385,
+   "rank": 60,
+   "address": "Fvg1RJo3dckixRJbNeKYNmW2cxp24ziStUnv6WH3g2xD",
+   "name": "RFN / SOL",
+   "dex": "pumpswap",
+   "base": "CUnV2nCNvgmUxSUmrDcboUH3LfEKLjrB7x4UDiBrP74",
+   "reserve": 0.00179689997,
+   "volume": 7005254.68942607,
+   "trades": 20214,
+   "turnover": 3898522347.5884805,
    "implausible": false,
-   "orderBook": false
+   "orderBook": false,
+   "account": null
   },
   {
-   "rank": 66,
+   "rank": 61,
+   "address": "AUEwcd5AkrfDdMF1M94h4cgf5LVNopJfebPY5QfYmuGQ",
+   "name": "$1 / SOL",
+   "dex": "pumpswap",
+   "base": "HXhCawiJ11aASyQDSuiSpbWSU4CSMrksWYto2749DYr",
+   "reserve": 0.001179626485,
+   "volume": 6951858.31383836,
+   "trades": 19436,
+   "turnover": 5893270795.660679,
+   "implausible": false,
+   "orderBook": false,
+   "account": null
+  },
+  {
+   "rank": 62,
    "address": "6jtKp4ahGPqqxV1vTY4nvNb6a2pgmPFSNavaxhWeWzY5",
    "name": "\u91cf\u5b50\u732b / SOL",
    "dex": "pumpswap",
@@ -4017,35 +3994,21 @@
    "account": null
   },
   {
-   "rank": 67,
+   "rank": 63,
    "address": "6q1iwmmixKMhFsKkwq19phtgDEMgUpf6SZ9obPcuidv9",
    "name": "FCR / SOL",
    "dex": "pumpswap",
    "base": "MWu87CXmj8CZwhhYS6kTfmBAfHGzWXqupNeddGtGLpf",
-   "reserve": 0.001180895309,
-   "volume": 6870287.97119379,
-   "trades": 18989,
-   "turnover": 5817863716.481061,
+   "reserve": 0.002984135875,
+   "volume": 6870287.97597934,
+   "trades": 18991,
+   "turnover": 2302270494.294882,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 68,
-   "address": "qZef3Juq4aKALBUe3okHN6NM2HUhud67meQ9tDLJpvd",
-   "name": "Pyon / SOL",
-   "dex": "pumpswap",
-   "base": "4yQUECkfRATwCviuoyta7SAEWsdMRhoQTk49T4vecUa",
-   "reserve": 0.001810559336,
-   "volume": 6797638.49895188,
-   "trades": 19759,
-   "turnover": 3754441162.9003253,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 69,
+   "rank": 64,
    "address": "32qS5nDcauSNtS28TdxYSmLLh3eN5yNwjKANkmkmfRhU",
    "name": "FMM / SOL",
    "dex": "pumpswap",
@@ -4059,7 +4022,7 @@
    "account": null
   },
   {
-   "rank": 70,
+   "rank": 65,
    "address": "CKXBgUA9BR7hhHbunw8sFz538W1CsjFtDTsZELGJHn2h",
    "name": "IQ276 / SOL",
    "dex": "pumpswap",
@@ -4073,33 +4036,20 @@
    "account": null
   },
   {
-   "rank": 71,
-   "address": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
-   "name": "SOL / USDC",
-   "dex": "meteora",
-   "base": "So11111111111111111111111111111111111111112",
-   "reserve": 134261.7712,
-   "volume": 6738447.74323147,
-   "trades": 81825,
-   "turnover": 50.18887865849538,
+   "rank": 66,
+   "address": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+   "name": "USDT / USDC",
+   "dex": "byreal",
+   "base": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+   "reserve": 1084956.4717,
+   "volume": 6766941.51627175,
+   "trades": 44540,
+   "turnover": 6.237062677425891,
    "implausible": false,
    "orderBook": false
   },
   {
-   "rank": 72,
-   "address": "3vLDu4H2EPKyLxBZF7o3afFNxZ2cp1tNeLqtuGYEkDoA",
-   "name": "HNY2027 / SOL",
-   "dex": "pumpswap",
-   "base": "C7yC2J5ebp2Lpq2ysUbe6krMn6kHo6Pn7B1Fng3rBzi9",
-   "reserve": 117867.2867,
-   "volume": 6737031.8403928,
-   "trades": 14313,
-   "turnover": 57.15777489253768,
-   "implausible": false,
-   "orderBook": false
-  },
-  {
-   "rank": 73,
+   "rank": 67,
    "address": "Cm1Tg364HmWtAz2dnUpaCSk6MYFhm8WYn8BgNXkRHWcn",
    "name": "YANG / SOL",
    "dex": "pumpswap",
@@ -4113,7 +4063,7 @@
    "account": null
   },
   {
-   "rank": 74,
+   "rank": 68,
    "address": "B7CHTxH1CZREaU5mBjrEti1Gm6AQk6VjPK4VHkzAkPUF",
    "name": "UGR / SOL",
    "dex": "pumpswap",
@@ -4127,7 +4077,7 @@
    "account": null
   },
   {
-   "rank": 75,
+   "rank": 69,
    "address": "GueCDct97HJTPjPHVi9GzCPPak91tCXoDuQsJTtKxx9i",
    "name": "RFN / SOL",
    "dex": "pumpswap",
@@ -4141,34 +4091,21 @@
    "account": null
   },
   {
-   "rank": 76,
+   "rank": 70,
    "address": "DreiEx6jQCQavoGbYv5QApLH2g3AHv73j5BP9RDYvjKb",
    "name": "GMC / SOL",
    "dex": "pumpswap",
    "base": "NhA9G5hBHpe1hVzLUHVHqsZ5wpgNLx1rkrp5tkywVSw",
-   "reserve": 0.001810784503,
-   "volume": 6603479.51322366,
-   "trades": 18395,
-   "turnover": 3646750622.3315964,
+   "reserve": 22.445,
+   "volume": 6603479.51799972,
+   "trades": 18397,
+   "turnover": 294207.15161504655,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 77,
-   "address": "AUEwcd5AkrfDdMF1M94h4cgf5LVNopJfebPY5QfYmuGQ",
-   "name": "$1 / SOL",
-   "dex": "pumpswap",
-   "base": "HXhCawiJ11aASyQDSuiSpbWSU4CSMrksWYto2749DYr",
-   "reserve": 114825.1767,
-   "volume": 6565175.45082843,
-   "trades": 18430,
-   "turnover": 57.175400373918436,
-   "implausible": false,
-   "orderBook": false
-  },
-  {
-   "rank": 78,
+   "rank": 71,
    "address": "7cv13jhwgiJXymaVAtJHaUgmmLXWica24wSxuxpqjRkL",
    "name": "USCU / SOL",
    "dex": "pumpswap",
@@ -4182,7 +4119,7 @@
    "account": null
   },
   {
-   "rank": 79,
+   "rank": 72,
    "address": "5ccJxFtg299vvsBF6MTBmGPPnwntDLEbCdHeQW42AcNd",
    "name": "UGR / SOL",
    "dex": "pumpswap",
@@ -4196,47 +4133,20 @@
    "account": null
   },
   {
-   "rank": 80,
-   "address": "3SDUQJEXYZqs9Jn1v4mtGwfcEkuCXpDREm8xdVb4a2Sk",
-   "name": "HELP / SOL",
+   "rank": 73,
+   "address": "Apid29XWhYxkxTt31ssSxHumFgYfqb8VPgFitzaUHarn",
+   "name": "TRUMPCUBA / SOL",
    "dex": "pumpswap",
-   "base": "J8hmuJRBXCCxspEoudYh94tyrPVi7UE9RjzRNgnYCXw",
-   "reserve": 0.001805277377,
-   "volume": 6229857.27216938,
-   "trades": 18374,
-   "turnover": 3450914165.0698147,
-   "implausible": false,
-   "orderBook": false,
-   "account": null
-  },
-  {
-   "rank": 81,
-   "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
-   "name": "SOL / USDC",
-   "dex": "raydium-clmm",
-   "base": "So11111111111111111111111111111111111111112",
-   "reserve": 5722751.0719,
-   "volume": 6166618.31006065,
-   "trades": 25408,
-   "turnover": 1.0775618636183808,
+   "base": "64c2aAXHuR5XnqivtTKRmTcWhvQzgZ388cixpyvZ9s6f",
+   "reserve": 116055.5319,
+   "volume": 6148477.46741128,
+   "trades": 13051,
+   "turnover": 52.97875393573789,
    "implausible": false,
    "orderBook": false
   },
   {
-   "rank": 82,
-   "address": "BU3ygBuvt42uy63mfx6joeBVewkRTBxaobACbdbjcB9U",
-   "name": "TRC20 / USDC",
-   "dex": "raydium-clmm",
-   "base": "8GCUKfE5Nm9NQmyjiA9KWhTbkFksjNqYYnA3Mbtt1USD",
-   "reserve": 1504969177.1999,
-   "volume": 6158174.86159836,
-   "trades": 446,
-   "turnover": 0.004091894342351964,
-   "implausible": false,
-   "orderBook": false
-  },
-  {
-   "rank": 83,
+   "rank": 74,
    "address": "CGaCJydpteQQHY7QjLmoFKjsshRZG5ZtBGFuqVpGFw1g",
    "name": "Freenet / SOL",
    "dex": "pumpswap",
@@ -4250,21 +4160,21 @@
    "account": null
   },
   {
-   "rank": 84,
+   "rank": 75,
    "address": "6VCTS3KH8ELkqyn5htYTuuoVeDQJPK85mXcY81CDzihX",
    "name": "FCR / SOL",
    "dex": "pumpswap",
    "base": "4MvoyHyZbUnsj1yy67n85SuC5QtqZDQUq7D3DQ8ppump",
-   "reserve": 8.8707,
+   "reserve": 8.8652,
    "volume": 6096025.25797527,
    "trades": 35554,
-   "turnover": 687209.043026511,
+   "turnover": 687635.3898361312,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 85,
+   "rank": 76,
    "address": "7JC7hevMafXxAwpszNEvuB7mkdaXzLg9jR8mbzkVwjG6",
    "name": "CTO / SOL",
    "dex": "pumpswap",
@@ -4278,7 +4188,7 @@
    "account": null
   },
   {
-   "rank": 86,
+   "rank": 77,
    "address": "CJswZMtJuusqx5AMbF7hCst8TrKDiE6dyQiNMYazmbd1",
    "name": "CC / SOL",
    "dex": "pumpswap",
@@ -4292,35 +4202,35 @@
    "account": null
   },
   {
-   "rank": 87,
+   "rank": 78,
    "address": "HuoRtEk4eTyZRAivAeTUYdfffsN4jhsMkV7h8YWJRa6j",
    "name": "PONS / SOL",
    "dex": "pumpswap",
    "base": "NQWiXrVjy1UecJsZ3K1JnhrKJsMJJ77F5DaP2bnLZR8",
-   "reserve": 22.3849,
-   "volume": 5991659.44165018,
-   "trades": 17410,
-   "turnover": 267665.2315467204,
+   "reserve": 0.001803836537,
+   "volume": 5991659.44343584,
+   "trades": 17411,
+   "turnover": 3321619958.6469736,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 88,
+   "rank": 79,
    "address": "35CL5Zc1dM85BxCsZ42FeGVk1YyXTxFipVyCc1zFHGJr",
    "name": "GTFS / SOL",
    "dex": "pumpswap",
    "base": "Hn459m2vcCEgofdS5HfsCNSpMuJmwj7RkZdZSQ3Kpump",
-   "reserve": 49.3814,
+   "reserve": 49.3907,
    "volume": 5987532.73552557,
    "trades": 17760,
-   "turnover": 121250.7692273927,
+   "turnover": 121227.93836745723,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 89,
+   "rank": 80,
    "address": "FcywyTGXXQFRUV7iuwq2LG4jBVkcJ4RfsjWTpCs4FTeu",
    "name": "GTFS / SOL",
    "dex": "pumpswap",
@@ -4334,35 +4244,35 @@
    "account": null
   },
   {
-   "rank": 90,
-   "address": "7cAjQMibjEFnS7GzVDubTeFyNQYRVvorWNocnHJAWceH",
-   "name": "UGR / SOL",
+   "rank": 81,
+   "address": "BdMNmGJHDTTjmSFbGib81uENfgXDsj5Vvmzvz49fzHES",
+   "name": "Pilly / SOL",
    "dex": "pumpswap",
-   "base": "3vet1mWpsgeibLdowiQHafNM9aNwu1LSNbgMUJoohTFv",
-   "reserve": 0.1019,
-   "volume": 5936631.42124825,
-   "trades": 7124,
-   "turnover": 58259385.88074828,
+   "base": "NFhqogfUmBTAYq8KDjbSXsjksZKpVsbhsH6SHTycnfx",
+   "reserve": 4.624977624e-07,
+   "volume": 5848252.27120085,
+   "trades": 15330,
+   "turnover": 12644930952428.863,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 91,
-   "address": "5sNtyN1V5dtaFGkfBnAnh6aQKNEMDirBN66rri37PCg",
-   "name": "HELP / SOL",
+   "rank": 82,
+   "address": "BheSUd2U7apvsyoyzn17AGs94dCAfjPrjfupyr2d25YD",
+   "name": "FCR / SOL",
    "dex": "pumpswap",
-   "base": "zvmXR6ni8KanMYkUDSbJ3SWVZ4Zk7rRHLB4G3LHAnXF",
-   "reserve": 0.006,
-   "volume": 5740303.14116156,
-   "trades": 19195,
-   "turnover": 956717190.1935934,
+   "base": "4MvoyHyZbUnsj1yy67n85SuC5QtqZDQUq7D3DQ8ppump",
+   "reserve": 469.7277,
+   "volume": 5780997.12686264,
+   "trades": 3937,
+   "turnover": 12307.124163345357,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 92,
+   "rank": 83,
    "address": "AjC7YpxXLnNyomCfxauvK71vW2Yv6dTAd2Mwiio1HQvQ",
    "name": "Freenet / SOL",
    "dex": "pumpswap",
@@ -4376,48 +4286,49 @@
    "account": null
   },
   {
-   "rank": 93,
+   "rank": 84,
    "address": "5HwooWcWwjGbqgiURU3vfc6B1c7hXSdoa2MezYMgZsrX",
    "name": "FCR / SOL",
    "dex": "pumpswap",
    "base": "4MvoyHyZbUnsj1yy67n85SuC5QtqZDQUq7D3DQ8ppump",
-   "reserve": 706.6879,
+   "reserve": 706.8835,
    "volume": 5678174.31729445,
    "trades": 10630,
-   "turnover": 8034.910909461517,
+   "turnover": 8032.687588965437,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 94,
-   "address": "7FBWY5DovtZaFXEFkUFXhisJFhUUg6D2LVCGMQ2zsb3W",
-   "name": "JELLYT / SOL",
+   "rank": 85,
+   "address": "2wPmLYN8Hcn1uGskWGWaTny4heK3wUM96514nyGxU54W",
+   "name": "USFF / SOL",
    "dex": "pumpswap",
-   "base": "8rByLE24QCa6KzmrAh51vkSHa4byqVvVbFCFHMekjy6",
-   "reserve": 0.00181295972,
-   "volume": 5638352.8026663,
-   "trades": 15367,
-   "turnover": 3110026516.5661263,
+   "base": "SdHHyepunt1cwoK2XcdLBEYJXLPz46k3RRXtorbpump",
+   "reserve": 8.06186150739522e-05,
+   "volume": 5623918.98649497,
+   "trades": 39618,
+   "turnover": 69759558401.44484,
    "implausible": false,
    "orderBook": false,
    "account": null
   },
   {
-   "rank": 95,
-   "address": "8sjV1AqBFvFuADBCQHhotaRq5DFFYSjjg1jMyVWMqXvZ",
-   "name": "USDT / USDC",
-   "dex": "manifest",
-   "base": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
-   "reserve": null,
-   "volume": 5599763.23783019,
-   "trades": 23329,
-   "turnover": null,
+   "rank": 86,
+   "address": "BTEM2Bz9AVS9HLzxU7mYeoLfDZSNacaXaFgux1hPYHtQ",
+   "name": "FCR / SOL",
+   "dex": "pumpswap",
+   "base": "yXTfwHhD1eUQtzp6yNnEKFtzBZPdUh5ACbd6fW5pump",
+   "reserve": 0.00124975105,
+   "volume": 5613077.6387403,
+   "trades": 39536,
+   "turnover": 4491356609.574603,
    "implausible": false,
-   "orderBook": true
+   "orderBook": false,
+   "account": null
   },
   {
-   "rank": 96,
+   "rank": 87,
    "address": "BV5yaqmtHYoD3cb2KsgWWECdUvBXB1fRy9eU21XiuQyM",
    "name": "Eve / SOL",
    "dex": "pumpswap",
@@ -4431,7 +4342,7 @@
    "account": null
   },
   {
-   "rank": 97,
+   "rank": 88,
    "address": "5G8poDuK1RcExTcK4tgr19wQDZunrzbPWR6ruLsmKszp",
    "name": "UGR / SOL",
    "dex": "pumpswap",
@@ -4445,7 +4356,60 @@
    "account": null
   },
   {
-   "rank": 98,
+   "rank": 89,
+   "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+   "name": "SOL / USDC",
+   "dex": "raydium-clmm",
+   "base": "So11111111111111111111111111111111111111112",
+   "reserve": 5722955.8538,
+   "volume": 5488034.39400128,
+   "trades": 23664,
+   "turnover": 0.95895102709158,
+   "implausible": false,
+   "orderBook": false
+  },
+  {
+   "rank": 90,
+   "address": "Wet19e7YkLve9tPiNsWtYdBTiNw9SwKfSJZMjGSA6M3",
+   "name": "Stellar / USDC",
+   "dex": "raydium-clmm",
+   "base": "AnqUC1HTEBwZEhseYJzP4Fq4Miixy1h1NLS15aKb5XLM",
+   "reserve": 1734148427.4304,
+   "volume": 5315391.92037497,
+   "trades": 1742,
+   "turnover": 0.0030651308943901246,
+   "implausible": false,
+   "orderBook": false
+  },
+  {
+   "rank": 91,
+   "address": "AbcdeVEMtG72VKcW3WqB5gAL4Wyr8mDxeMX3bX6ZWe2F",
+   "name": "IRAN / SOL",
+   "dex": "pumpswap",
+   "base": "HT29fXDGwYyXxix9UG97s8sePtML7r4ig3axH1aKSZg2",
+   "reserve": 0.001800279216,
+   "volume": 5311766.97955934,
+   "trades": 11866,
+   "turnover": 2950523970.032513,
+   "implausible": false,
+   "orderBook": false,
+   "account": null
+  },
+  {
+   "rank": 92,
+   "address": "3XChgEt96fvmTr6eJ6WUFrA94WgRaeyL3jTf14oZE8YS",
+   "name": "GMC / SOL",
+   "dex": "pumpswap",
+   "base": "LKtb8KBRkxttye7y2svQahLprPim2feMA9Eijw2whhe",
+   "reserve": 104582.5502,
+   "volume": 5308938.04665409,
+   "trades": 15589,
+   "turnover": 50.76313435177727,
+   "implausible": false,
+   "orderBook": false
+  },
+  {
+   "rank": 93,
    "address": "A6VqtZAtTTqSegbvZKVFXJZBrtu16j9BmDwiu2TFyvbW",
    "name": "FMM / SOL",
    "dex": "pumpswap",
@@ -4459,38 +4423,108 @@
    "account": null
   },
   {
-   "rank": 99,
-   "address": "Wet19e7YkLve9tPiNsWtYdBTiNw9SwKfSJZMjGSA6M3",
-   "name": "Stellar / USDC",
-   "dex": "raydium-clmm",
-   "base": "AnqUC1HTEBwZEhseYJzP4Fq4Miixy1h1NLS15aKb5XLM",
-   "reserve": 1735828879.8978,
-   "volume": 5188092.8171946,
-   "trades": 1716,
-   "turnover": 0.0029888273419555376,
+   "rank": 94,
+   "address": "3dPsZ9PSWU4SiyV9vb6UJYmVdtsZcsmBnJ6yNAxxJTXW",
+   "name": "TAPP / SOL",
+   "dex": "pumpswap",
+   "base": "1415Nn34ZMigLdeAV3XLL1XJ6Zo2SZBHVt3WqYyN499q",
+   "reserve": 4.63374499422002e-07,
+   "volume": 5173280.09821381,
+   "trades": 13762,
+   "turnover": 11164360802475.725,
    "implausible": false,
-   "orderBook": false
+   "orderBook": false,
+   "account": null
   },
   {
-   "rank": 100,
+   "rank": 95,
    "address": "AtQWN2RFjSS9S8FMF1jZeGvK43MrY2M5D2Pqb6JoHuEn",
    "name": "X / SOL",
    "dex": "pumpswap",
    "base": "139R82pGyJpWDtRYqhTZBWMQ7DejNS5DvwpUSRRG6M6J",
-   "reserve": 0.001183047528,
-   "volume": 5155476.66386349,
-   "trades": 14000,
-   "turnover": 4357793361.50516,
+   "reserve": 14.4704,
+   "volume": 5155476.66863308,
+   "trades": 14002,
+   "turnover": 356277.41241659387,
+   "implausible": false,
+   "orderBook": false,
+   "account": null
+  },
+  {
+   "rank": 96,
+   "address": "BU3ygBuvt42uy63mfx6joeBVewkRTBxaobACbdbjcB9U",
+   "name": "TRC20 / USDC",
+   "dex": "raydium-clmm",
+   "base": "8GCUKfE5Nm9NQmyjiA9KWhTbkFksjNqYYnA3Mbtt1USD",
+   "reserve": 1500021259.867,
+   "volume": 5111461.62228983,
+   "trades": 431,
+   "turnover": 0.0034075927848802885,
+   "implausible": false,
+   "orderBook": false
+  },
+  {
+   "rank": 97,
+   "address": "AbjshcemJiU1B1YJy3Qd6w2tQSBgcfSbkn8mEpogKmP5",
+   "name": "GMC / SOL",
+   "dex": "pumpswap",
+   "base": "F3tFGkMrS1GjgRZw5PdtS6oNf3t9j7TvwGzj1YmYV4gE",
+   "reserve": 1.121343821e-06,
+   "volume": 5091876.01163703,
+   "trades": 16317,
+   "turnover": 4540869549801.56,
+   "implausible": false,
+   "orderBook": false,
+   "account": null
+  },
+  {
+   "rank": 98,
+   "address": "6D3pHTi2KN7MTVEHgv7CgssFWvpJvJMkKmjELqfr792N",
+   "name": "UGR / SOL",
+   "dex": "pumpswap",
+   "base": "L9B9aPcfJkFSa49iA2YmY4nNXvrTjQHgYXAwRJRpump",
+   "reserve": 0.018,
+   "volume": 5024769.59594655,
+   "trades": 4049,
+   "turnover": 279153866.44147503,
+   "implausible": false,
+   "orderBook": false,
+   "account": null
+  },
+  {
+   "rank": 99,
+   "address": "3ERoowj69ZfpMXSpzf2NDrQcy6Q8EUJAQoKQeqyqCyVi",
+   "name": "UGR / SOL",
+   "dex": "pumpswap",
+   "base": "7XgKeax3riJM36uhdyZgmGd6HL1PjVpz6Eoj2DKspump",
+   "reserve": 8.446257381e-05,
+   "volume": 5024199.37159492,
+   "trades": 4759,
+   "turnover": 59484327139.93469,
+   "implausible": false,
+   "orderBook": false,
+   "account": null
+  },
+  {
+   "rank": 100,
+   "address": "6uhMiZngHNsqPpjc8hfrciDqpiwvHtJK1UPoQ9GP87Y7",
+   "name": "USFF / SOL",
+   "dex": "pumpswap",
+   "base": "47MpD2CfEZEmJESzkrAmtGi74ieuWC96o1hRRbTDpump",
+   "reserve": 2.872516095e-05,
+   "volume": 4832633.09710108,
+   "trades": 26893,
+   "turnover": 168236937140.68048,
    "implausible": false,
    "orderBook": false,
    "account": null
   }
  ],
  "headline": [
-  "80 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $979.0M of volume between them. Either that volume was priced off near-zero depth or the pools were drained during the day; either way it is not a figure to quote.",
-  "On chain, UGR / SOL (reported $112.0M of 24h volume) held 0.000006238 SOL in its own vault at finalized slot 486,416,141.",
+  "83 of the top 100 Solana pools by reported 24h volume hold under $1,000 of reserve, yet report $967.6M of volume between them. Either that volume was priced off near-zero depth or the pools were drained during the day; either way it is not a figure to quote.",
+  "On chain, UGR / SOL (reported $112.0M of 24h volume) held 0.000006238 SOL in its own vault at finalized slot 486,477,598.",
   "16 of the 25 tokens leading that ranking have no pool that passes a basic activity and depth check (1 trade, $100 volume, $1,000 reserve, average trade under $1M). CoinGecko lists an aggregate price for 0 of those 16.",
-  "Ghost prices: 6 of 26 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (58 pools). Worst: a DRIFT pool on Meteora at 179\u00d7 the liquid price.",
-  "CoinGecko's aggregate price ignored them: for all 2 listed tokens with ghost pools it stayed within 0.2% of the liquid pool."
+  "Ghost prices: 7 of 26 quotable tokens have a pool quoting 5%+ away from their liquid pool with zero trades in 24h (60 pools). Worst: a DRIFT pool on Meteora at 177\u00d7 the liquid price.",
+  "CoinGecko's aggregate price ignored them: for all 2 listed tokens with ghost pools it stayed within 0.7% of the liquid pool."
  ]
 }
