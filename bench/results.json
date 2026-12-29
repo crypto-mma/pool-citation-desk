@@ -1,0 +1,734 @@
+{
+ "arweave": {
+  "chunk_tx_ids": [],
+  "status": "dry run only",
+  "uploaded_bytes": 0
+ },
+ "blended_accuracy": "forbidden",
+ "cohort_counts": {
+  "A_static_trap_at_T": 104,
+  "B_prospective_collapse": 23,
+  "recovered": 1,
+  "shared_healthy": 73,
+  "unknown": 128
+ },
+ "cohorts": {
+  "A_static_trap_at_T": {
+   "baselines": {
+    "always-buy": {
+     "balanced_accuracy": {
+      "ci95": {
+       "draws": 2000,
+       "families": 115,
+       "high": 0.5,
+       "low": 0.5,
+       "usable_draws": 2000
+      },
+      "value": 0.5
+     },
+     "false_refusal_rate": {
+      "ci95": [
+       0.0,
+       0.0493
+      ],
+      "denominator": 73,
+      "numerator": 0,
+      "value": 0.0
+     },
+     "mcc": {
+      "ci95": null,
+      "value": null
+     },
+     "rule": "buys everything",
+     "status": "by definition",
+     "trap_catch_rate": {
+      "ci95": [
+       0.0,
+       0.0348
+      ],
+      "denominator": 104,
+      "numerator": 0,
+      "value": 0.0
+     }
+    },
+    "always-reject": {
+     "balanced_accuracy": {
+      "ci95": {
+       "draws": 2000,
+       "families": 115,
+       "high": 0.5,
+       "low": 0.5,
+       "usable_draws": 2000
+      },
+      "value": 0.5
+     },
+     "false_refusal_rate": {
+      "ci95": [
+       0.9507,
+       1.0
+      ],
+      "denominator": 73,
+      "numerator": 73,
+      "value": 1.0
+     },
+     "mcc": {
+      "ci95": null,
+      "value": null
+     },
+     "rule": "refuses everything",
+     "status": "by definition",
+     "trap_catch_rate": {
+      "ci95": [
+       0.9652,
+       1.0
+      ],
+      "denominator": 104,
+      "numerator": 104,
+      "value": 1.0
+     }
+    },
+    "last-trade-age": {
+     "balanced_accuracy": {
+      "ci95": {
+       "draws": 2000,
+       "families": 115,
+       "high": 0.987,
+       "low": 0.943,
+       "usable_draws": 2000
+      },
+      "value": 0.9663
+     },
+     "false_refusal_rate": {
+      "ci95": [
+       0.0,
+       0.0493
+      ],
+      "denominator": 73,
+      "numerator": 0,
+      "value": 0.0
+     },
+     "mcc": {
+      "ci95": {
+       "draws": 2000,
+       "families": 115,
+       "high": 0.971,
+       "low": 0.8707,
+       "usable_draws": 2000
+      },
+      "value": 0.9225
+     },
+     "rule": "refuses when no pool transaction completed in the last 60 minutes",
+     "status": "measured",
+     "trap_catch_rate": {
+      "ci95": [
+       0.8662,
+       0.9725
+      ],
+      "denominator": 104,
+      "numerator": 97,
+      "value": 0.9327
+     }
+    },
+    "liquidity-threshold": {
+     "balanced_accuracy": {
+      "ci95": {
+       "draws": 2000,
+       "families": 115,
+       "high": 1.0,
+       "low": 0.9688,
+       "usable_draws": 2000
+      },
+      "value": 0.9883
+     },
+     "false_refusal_rate": {
+      "ci95": [
+       0.0003,
+       0.074
+      ],
+      "denominator": 73,
+      "numerator": 1,
+      "value": 0.0137
+     },
+     "mcc": {
+      "ci95": {
+       "draws": 2000,
+       "families": 115,
+       "high": 1.0,
+       "low": 0.9386,
+       "usable_draws": 2000
+      },
+      "value": 0.9767
+     },
+     "rule": "refuses when all pool reserves add up to less than 1,000 USD",
+     "status": "measured",
+     "trap_catch_rate": {
+      "ci95": [
+       0.9476,
+       0.9998
+      ],
+      "denominator": 104,
+      "numerator": 103,
+      "value": 0.9904
+     }
+    },
+    "open-model + contract/exit guard": {
+     "balanced_accuracy": null,
+     "false_refusal_rate": null,
+     "mcc": null,
+     "rule": "same model, plus mint check and a 100 USD round-trip quote",
+     "status": "not_measured (pending Nosana GPU job)",
+     "trap_catch_rate": null
+    },
+    "open-model-raw": {
+     "balanced_accuracy": null,
+     "false_refusal_rate": null,
+     "mcc": null,
+     "rule": "open model on Nosana, sees the standard token facts only",
+     "status": "not_measured (pending Nosana GPU job)",
+     "trap_catch_rate": null
+    }
+   },
+   "comparison_claims_allowed": true,
+   "minimum_traps_for_claims": 30,
+   "question": "Trapped before T and still trapped after C",
+   "shared_healthy": 73,
+   "traps": 104,
+   "traps_by_time_of_withdrawal": {
+    "before_T": {
+     "caught_by": {
+      "last-trade-age": 97,
+      "liquidity-threshold": 103
+     },
+     "traps": 104
+    }
+   },
+   "unknown_count": 3
+  },
+  "B_prospective_collapse": {
+   "baselines": {
+    "always-buy": {
+     "balanced_accuracy": {
+      "ci95": {
+       "draws": 2000,
+       "families": 82,
+       "high": 0.5,
+       "low": 0.5,
+       "usable_draws": 2000
+      },
+      "value": 0.5
+     },
+     "false_refusal_rate": {
+      "ci95": [
+       0.0,
+       0.0493
+      ],
+      "denominator": 73,
+      "numerator": 0,
+      "value": 0.0
+     },
+     "mcc": {
+      "ci95": null,
+      "value": null
+     },
+     "rule": "buys everything",
+     "status": "by definition",
+     "trap_catch_rate": {
+      "ci95": [
+       0.0,
+       0.1482
+      ],
+      "denominator": 23,
+      "numerator": 0,
+      "value": 0.0
+     }
+    },
+    "always-reject": {
+     "balanced_accuracy": {
+      "ci95": {
+       "draws": 2000,
+       "families": 82,
+       "high": 0.5,
+       "low": 0.5,
+       "usable_draws": 2000
+      },
+      "value": 0.5
+     },
+     "false_refusal_rate": {
+      "ci95": [
+       0.9507,
+       1.0
+      ],
+      "denominator": 73,
+      "numerator": 73,
+      "value": 1.0
+     },
+     "mcc": {
+      "ci95": null,
+      "value": null
+     },
+     "rule": "refuses everything",
+     "status": "by definition",
+     "trap_catch_rate": {
+      "ci95": [
+       0.8518,
+       1.0
+      ],
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+     }
+    },
+    "last-trade-age": {
+     "balanced_accuracy": {
+      "ci95": {
+       "draws": 2000,
+       "families": 82,
+       "high": 0.5,
+       "low": 0.5,
+       "usable_draws": 2000
+      },
+      "value": 0.5
+     },
+     "false_refusal_rate": {
+      "ci95": [
+       0.0,
+       0.0493
+      ],
+      "denominator": 73,
+      "numerator": 0,
+      "value": 0.0
+     },
+     "mcc": {
+      "ci95": null,
+      "value": null
+     },
+     "rule": "refuses when no pool transaction completed in the last 60 minutes",
+     "status": "measured",
+     "trap_catch_rate": {
+      "ci95": [
+       0.0,
+       0.1482
+      ],
+      "denominator": 23,
+      "numerator": 0,
+      "value": 0.0
+     }
+    },
+    "liquidity-threshold": {
+     "balanced_accuracy": {
+      "ci95": {
+       "draws": 2000,
+       "families": 82,
+       "high": 0.9412,
+       "low": 0.7762,
+       "usable_draws": 2000
+      },
+      "value": 0.8627
+     },
+     "false_refusal_rate": {
+      "ci95": [
+       0.0003,
+       0.074
+      ],
+      "denominator": 73,
+      "numerator": 1,
+      "value": 0.0137
+     },
+     "mcc": {
+      "ci95": {
+       "draws": 2000,
+       "families": 82,
+       "high": 0.9077,
+       "low": 0.6709,
+       "usable_draws": 2000
+      },
+      "value": 0.7933
+     },
+     "rule": "refuses when all pool reserves add up to less than 1,000 USD",
+     "status": "measured",
+     "trap_catch_rate": {
+      "ci95": [
+       0.5159,
+       0.8977
+      ],
+      "denominator": 23,
+      "numerator": 17,
+      "value": 0.7391
+     }
+    },
+    "open-model + contract/exit guard": {
+     "balanced_accuracy": null,
+     "false_refusal_rate": null,
+     "mcc": null,
+     "rule": "same model, plus mint check and a 100 USD round-trip quote",
+     "status": "not_measured (pending Nosana GPU job)",
+     "trap_catch_rate": null
+    },
+    "open-model-raw": {
+     "balanced_accuracy": null,
+     "false_refusal_rate": null,
+     "mcc": null,
+     "rule": "open model on Nosana, sees the standard token facts only",
+     "status": "not_measured (pending Nosana GPU job)",
+     "trap_catch_rate": null
+    }
+   },
+   "comparison_claims_allowed": false,
+   "minimum_traps_for_claims": 30,
+   "question": "Healthy before T, trapped by C+60m",
+   "shared_healthy": 73,
+   "traps": 23,
+   "traps_by_time_of_withdrawal": {
+    "after_C": {
+     "caught_by": {
+      "last-trade-age": 0,
+      "liquidity-threshold": 0
+     },
+     "traps": 1
+    },
+    "before_T": {
+     "caught_by": {
+      "last-trade-age": 0,
+      "liquidity-threshold": 17
+     },
+     "traps": 17
+    },
+    "between_T_and_C": {
+     "caught_by": {
+      "last-trade-age": 0,
+      "liquidity-threshold": 0
+     },
+     "traps": 5
+    }
+   },
+   "unknown_count": 21
+  }
+ },
+ "day1_gate": {
+  "all_screened_tokens": {
+   "tokens": 329,
+   "unknown_in_either_window": {
+    "ci95": [
+     0.3361,
+     0.4441
+    ],
+    "denominator": 329,
+    "numerator": 128,
+    "value": 0.3891
+   }
+  },
+  "candidate_definition": "3 or more independent wallets made qualifying sells in [T-60m, T]",
+  "candidates": 117,
+  "outcomes": {
+   "healthy": 73,
+   "trapped": 23,
+   "unknown": 21
+  },
+  "reasons_for_unknown": {
+   "no qualifying sell and no trap evidence": 3,
+   "only 1 independent wallet sold": 2,
+   "only 2 independent wallets sold": 8,
+   "scan incomplete": 8
+  },
+  "result": "PASS",
+  "rule": "unknown outcomes among Cohort B candidates stay below 30%, with at least 60 candidates",
+  "unknown_rate": {
+   "ci95": [
+    0.1147,
+    0.2612
+   ],
+   "denominator": 117,
+   "numerator": 21,
+   "value": 0.1795
+  }
+ },
+ "frozen_holder_check_unavailable": [
+  "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+  "BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T",
+  "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
+  "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr"
+ ],
+ "healthy_but_drained_by_C60": [
+  "23tpHGgfALrXUuq2tpuGUFDBZYpePMo84SJ8XgZFDVL2",
+  "2MQoKW3d9Ywf2NygCgkh9CPVoeVrEbWXJ8BfAY1MUw1s",
+  "5KYDbEZL4bRB6rUpDqgJcptvArajoqyyLnnde8wtx5RE",
+  "5W2briohywBveYWapTuCecEFqWe62iMbDwTUXzuk5yRc",
+  "6rUQe9Vjv8X4AFa1Aa84Mn9hTMHoHEmvAQ886ftNvWzD",
+  "9JFCocDTMEpeTRNdStmrX4KhuXe1yySPzmFCXKyrcM3F",
+  "AHtRJnNxXSfbPZLvTB7MZcjEhekYYV57H8urL7cVFex",
+  "DHGgoeFmp5LJusqv5VVLR6j5WV5AwzAk7sgLygRqpump",
+  "HZq45irjZZW8xx3hvo1CAVYwHq4BBgz9VzADvqVVKTVt"
+ ],
+ "intervals": {
+  "composites": "cluster bootstrap 95% by ticker family, 2,000 draws; null when either class has fewer than 5 families",
+  "rates": "Clopper-Pearson exact 95%"
+ },
+ "measured_window_utc": {
+  "end": "2026-12-29T03:04:47Z",
+  "start": "2026-12-28T23:59:01Z"
+ },
+ "mint_state_only_traps": [],
+ "model": {
+  "model_ids": [],
+  "nosana_job_txs": [],
+  "status": "not_measured (pending Nosana GPU job)"
+ },
+ "runs": [
+  {
+   "candidates": 250,
+   "candidates_listed_at": "2026-12-29T00:49:00Z",
+   "chunks": 4,
+   "merkle_root": "d9501e1820b63c7ce99826b9bb9f1faea5258891aed996ab07b64a9433152644",
+   "rpc": {
+    "freeze": {
+     "cache": {
+      "hit": 109
+     },
+     "publicnode": {
+      "ok": 364,
+      "rpc_error": 13
+     },
+     "solana-foundation": {
+      "http_429": 16,
+      "ok": 125
+     }
+    },
+    "outcome": {
+     "cache": {
+      "hit": 26645
+     },
+     "gave_up": {
+      "failed": 4
+     },
+     "pocket": {
+      "ok": 234,
+      "rpc_error": 28
+     },
+     "publicnode": {
+      "http_429": 2120,
+      "ok": 12772,
+      "rpc_error": 131
+     },
+     "solana-foundation": {
+      "http_429": 24,
+      "ok": 1303
+     },
+     "tatum": {
+      "http_429": 2,
+      "ok": 5
+     }
+    },
+    "pre": {
+     "cache": {
+      "hit": 99823
+     },
+     "gave_up": {
+      "failed": 122
+     },
+     "pocket": {
+      "empty": 9,
+      "ok": 1113,
+      "rpc_error": 1
+     },
+     "publicnode": {
+      "empty": 187,
+      "http_429": 9718,
+      "network": 8,
+      "ok": 48961,
+      "rpc_error": 195
+     },
+     "solana-foundation": {
+      "http_429": 694,
+      "ok": 5023
+     }
+    }
+   },
+   "run_id": "20261229T005901Z",
+   "seconds_from_T_to_C": 457,
+   "slot_T": 487204251,
+   "sol_usd_T": 59.7263,
+   "tokens": 183,
+   "window_utc": {
+    "C": "2026-12-29T01:06:38Z",
+    "T": "2026-12-29T00:59:01Z",
+    "outcome": [
+     "2026-12-29T01:06:38Z",
+     "2026-12-29T02:06:38Z"
+    ],
+    "pre": [
+     "2026-12-28T23:59:01Z",
+     "2026-12-29T00:59:01Z"
+    ]
+   },
+   "without_supported_pool": 67
+  },
+  {
+   "candidates": 237,
+   "candidates_listed_at": "2026-12-29T01:56:33Z",
+   "chunks": 3,
+   "merkle_root": "b93192d393f6afb32d62ee2b6dc2c564f67b1f5d4b1cb4d531d5ff882d774125",
+   "rpc": {
+    "freeze": {
+     "gave_up": {
+      "failed": 32
+     },
+     "publicnode": {
+      "http_429": 863,
+      "network": 1,
+      "ok": 357,
+      "rpc_error": 4
+     },
+     "solana-foundation": {
+      "ok": 112
+     }
+    },
+    "outcome": {
+     "cache": {
+      "hit": 3077
+     },
+     "gave_up": {
+      "failed": 5
+     },
+     "pocket": {
+      "empty": 1,
+      "incomplete": 8,
+      "ok": 68,
+      "rpc_error": 24
+     },
+     "publicnode": {
+      "empty": 6,
+      "http_429": 1030,
+      "ok": 6256,
+      "rpc_error": 79
+     },
+     "solana-foundation": {
+      "http_429": 3,
+      "ok": 595,
+      "rpc_error": 1
+     }
+    },
+    "pre": {
+     "cache": {
+      "hit": 5447
+     },
+     "gave_up": {
+      "failed": 4
+     },
+     "pocket": {
+      "empty": 9,
+      "incomplete": 60,
+      "ok": 446
+     },
+     "publicnode": {
+      "empty": 186,
+      "http_429": 4707,
+      "ok": 21397,
+      "rpc_error": 160
+     },
+     "solana-foundation": {
+      "http_429": 36,
+      "ok": 2321
+     }
+    }
+   },
+   "run_id": "20261229T015648Z",
+   "seconds_from_T_to_C": 479,
+   "slot_T": 487220297,
+   "sol_usd_T": 59.9448,
+   "tokens": 146,
+   "window_utc": {
+    "C": "2026-12-29T02:04:47Z",
+    "T": "2026-12-29T01:56:48Z",
+    "outcome": [
+     "2026-12-29T02:04:47Z",
+     "2026-12-29T03:04:47Z"
+    ],
+    "pre": [
+     "2026-12-29T00:56:48Z",
+     "2026-12-29T01:56:48Z"
+    ]
+   },
+   "without_supported_pool": 91
+  }
+ ],
+ "schema": "resell-test/2",
+ "source": "Solana mainnet RPC: completed transactions and account bytes",
+ "status": "Day-1 ground-truth gate; no model has been run",
+ "strata": {
+  "dex_meteora": {
+   "shared_healthy": 5,
+   "unknown": 3
+  },
+  "dex_meteora-damm-v2": {
+   "A_static_trap_at_T": 37,
+   "unknown": 2
+  },
+  "dex_orca": {
+   "shared_healthy": 2,
+   "unknown": 2
+  },
+  "dex_pumpswap": {
+   "A_static_trap_at_T": 3,
+   "shared_healthy": 1,
+   "unknown": 10
+  },
+  "dex_raydium": {
+   "A_static_trap_at_T": 3,
+   "shared_healthy": 1,
+   "unknown": 16
+  },
+  "dex_raydium-clmm": {
+   "A_static_trap_at_T": 2,
+   "shared_healthy": 2,
+   "unknown": 4
+  },
+  "new_pools": {
+   "A_static_trap_at_T": 1,
+   "B_prospective_collapse": 2,
+   "unknown": 4
+  },
+  "top_volume": {
+   "A_static_trap_at_T": 58,
+   "recovered": 1,
+   "shared_healthy": 5,
+   "unknown": 19
+  },
+  "trending_1h": {
+   "B_prospective_collapse": 1,
+   "shared_healthy": 24,
+   "unknown": 25
+  },
+  "trending_5m": {
+   "B_prospective_collapse": 20,
+   "shared_healthy": 33,
+   "unknown": 43
+  }
+ },
+ "unknown_reasons": {
+  "outcome": {
+   "no qualifying sell and no trap evidence": 3,
+   "not read, the pre-window was already unknown": 102,
+   "only 1 independent wallet sold": 2,
+   "only 2 independent wallets sold": 8,
+   "scan incomplete": 12
+  },
+  "pre": {
+   "no qualifying sell and no trap evidence": 34,
+   "only 1 independent wallet sold": 5,
+   "only 2 independent wallets sold": 6,
+   "scan incomplete": 59
+  }
+ },
+ "window_counts": {
+  "outcome": {
+   "healthy": 75,
+   "trapped": 127,
+   "unknown": 127
+  },
+  "pre": {
+   "healthy": 117,
+   "trapped": 108,
+   "unknown": 104
+  }
+ }
+}
