@@ -77,6 +77,12 @@ COINGECKO_API_KEY=... COINGECKO_API_PLAN=pro python3 census/capture.py   # with 
 
 Limits: these are snapshots of the first page of pools only. Reserves are not executable sale proceeds. High volume on a near-empty pool shows the figure cannot be quoted as money at depth; a pool drained during the day looks the same, and the tool does not identify who traded. Runs 1 through 4 ran on the key-free public hosts, and run 5 (`20261210T091308Z`, commit `5a1a0b0`, GitHub Actions run [48512244486](https://github.com/crypto-mma/pool-citation-desk/actions/runs/48512244486)) measured authenticated CoinGecko Analyst key access (`CoinGecko API (pro key)`, 107/107 HTTP 200, 91 requests to `pro-api.coingecko.com`). The Desk's separate free Demo key path (`COINGECKO_DEMO_API_KEY`) has not yet been measured with a live Demo key. Zero external users participated.
 
+## Resell Test
+
+A separate module that asks a different question: can a bought token be sold again within the hour? It freezes what a trading agent would see about a token, hashes it, and scores answers against real sells by other wallets on Solana. No model has been run yet, and nothing has been uploaded to Arweave.
+
+Open `resell.html` on the local server to recompute the hashes in your browser and change one byte. Rules, timing and limits are in [docs/RESELL_TEST.md](docs/RESELL_TEST.md). `make bench` rebuilds every number offline from [bench/evidence](bench/evidence).
+
 ## The Desk
 
 A tool for Solana community moderators deciding whether a reported pool price belongs in an announcement. Paste a pool address, compare the same mint across pools, inspect the latest trades, and copy a short verdict with one permanent evidence link. The interface is in English by default; add `?lang=ko` or use the EN/KO switch in the header for Korean (the choice is remembered in a cookie). The copied notice follows the chosen language. Numbers, UTC times and the evidence link are identical in both.
@@ -163,3 +169,7 @@ On 9 and 10 December KST the Ghost Price Census was added. It includes `census/`
 | ![Ghost prices table](screenshots/08-census-ghosts.png) | ![Timestamped evidence receipt for the SAMO observation](screenshots/05-evidence.png) |
 
 On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). Market reference powered by [CoinGecko API](https://www.coingecko.com/en/api).
+
+## License
+
+[MIT](LICENSE)

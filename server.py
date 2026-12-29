@@ -470,6 +470,10 @@ def route(path, query, cookie=""):
         file = ROOT / "static" / path[1:]
     elif re.fullmatch(r"/market-reference/(?:reader\.js|manifest\.json|[0-9a-f]{64}\.json)", path):
         file = ROOT / "static" / path[1:]
+    elif path in ("/resell.html", "/resell.js", "/resell.css") or re.fullmatch(
+            r"/resell/(?:index\.json|results\.json|failures\.jsonl|runs/[0-9TZ]+/(?:t0-manifest\.json|tokens\.json|"
+            r"ground-truth-[0-9]+\.json|chunks/[0-9a-f]{64}\.jsonl))", path):
+        file = ROOT / "static" / path[1:]
     elif re.fullmatch(r"/evidence/(SAMO|BONK|MOTHER)/[a-z0-9-]+\.(json|capture)", path):
         file = ROOT / path[1:]
     elif re.fullmatch(r"/reports/[0-9a-f]{64}", path):
