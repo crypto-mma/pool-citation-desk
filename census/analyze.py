@@ -184,7 +184,7 @@ def summarize(top_rows, tokens, accounts, meta, history=()):
     all_ghosts.sort(key=lambda g: -abs(g["gap"]))
     for g in all_ghosts:
         g["account"] = accounts.get(g["address"])
-    buckets = [("5–20%", 5, 20), ("20–100%", 20, 100), ("2–10×", 100, 900), ("over 10×", 900, float("inf"))]
+    buckets = [("5\u201320%", 5, 20), ("20\u2013100%", 20, 100), ("2\u201310×", 100, 900), ("over 10×", 900, float("inf"))]
     histogram = [dict(label=label, count=sum(lo <= abs(g["gap"]) < hi for g in all_ghosts))
                  for label, lo, hi in buckets]
     listed = [t for t in studied if t["aggregateGap"] is not None]
