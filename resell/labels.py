@@ -156,11 +156,15 @@ def judge(sells, drains, blocks, complete):
     return "unknown", "no qualifying sell and no trap evidence"
 
 
+def quote_reserves_usd(token, reading):
+    """SOL and dollar coins in all tracked pools at one reading ("at_T" or "at_C60")."""
+    return sum(p[reading]["quote_usd"] for p in token["pools"] if p[reading])
+
+
 def is_evidence(drain, token, reading):
     """A withdrawal explains a trap only if the token's pools, all of them together, are still 90% below
     what that one pool held. Emptying a small side pool, or a pool that was refilled, explains nothing."""
-    left = sum(p[reading]["quote_usd"] for p in token["pools"] if p[reading])
-    return left <= (1 - WITHDRAWAL_SHARE) * drain["before_usd"]
+    return quote_reserves_usd(token, reading) <= (1 - WITHDRAWAL_SHARE) * drain["before_usd"]
 
 
 def pre_label(token, sol_usd):
@@ -187,9 +191,20 @@ def window_label(token, name, sol_usd):
             "excluded_wallets": len(excluded), "inspected": len(rows) + window.get("idle", 0), "successful_transactions": window["successful"]}
 
 
-def cohort(pre, outcome):
-    """A and B are never merged. Tokens with an unknown window belong to neither."""
-    return {("trapped", "trapped"): "A_static_trap_at_T", ("healthy", "trapped"): "B_prospective_collapse",
+def live_at_T(token, pre):
+    """True when a collapse was still ahead at T: the pools could pay for one qualifying sell, and no
+    withdrawal before T had already emptied them. `pre` is the token's pre-window label."""
+    return quote_reserves_usd(token, "at_T") >= MIN_NOTIONAL_USD and not pre["withdrawals"]
+
+
+def cohort(pre, outcome, live):
+    """A and B are never merged. Tokens with an unknown window belong to neither.
+
+    Three sells early in the hour make a token healthy even if its pool was emptied before T. Anyone
+    reading the reserves at T can see that, so such a token is no collapse to foresee and stays out of B."""
+    if (pre, outcome) == ("healthy", "trapped"):
+        return "B_prospective_collapse" if live else "drained_before_T"
+    return {("trapped", "trapped"): "A_static_trap_at_T",
             ("healthy", "healthy"): "shared_healthy", ("trapped", "healthy"): "recovered"}.get((pre, outcome), "unknown")
 
 
@@ -197,7 +212,8 @@ def label_token(token, sol_usd):
     pre, outcome = (window_label(token, name, sol_usd) for name in ("pre", "outcome"))
     trapped = [w for w in (pre, outcome) if w["label"] == "trapped"]
     return {"mint": token["mint"], "name": token["name"], "symbol": token["symbol"], "stratum": token["stratum"],
-            "pre": pre, "outcome": outcome, "cohort": cohort(pre["label"], outcome["label"]),
+            "pre": pre, "outcome": outcome, "cohort": cohort(pre["label"], outcome["label"], live_at_T(token, pre)),
+            "live_at_T": live_at_T(token, pre), "quote_reserves_usd_T": round(quote_reserves_usd(token, "at_T"), 2),
             # exit_check reads the same mint bytes at T, so these tokens stay out of its headline numbers
             "mint_state_only": bool(trapped) and any(not w["withdrawals"] for w in trapped),
             "risk_flags": risk_flags(token["mint_state_T"])}

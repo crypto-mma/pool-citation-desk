@@ -34,10 +34,12 @@ Two captures on 2026-12-29 UTC, 329 tokens. Every number is in [`bench/results.j
 | --- | --- |
 | Tokens with 3 or more independent sellers in the hour before T | 117 |
 | The same tokens in the hour after C | 73 healthy, 23 trapped, 21 unknown |
-| Unknown rate, limit 30% | 17.9%, 95% CI 11.5% to 26.1%: PASS |
+| Of those 23 trapped | 6 had live pools at T and collapsed later: Cohort B. 17 were already drained at T: counted apart |
+| Unknown rate, limit 30% | 21 of 117, 17.9%, 95% CI 11.5% to 26.1%: PASS |
+| Unknown rate without the 17 drained tokens | 21 of 100, 21.0%, 95% CI 13.5% to 30.3% |
 | Cohort A | 104 traps. `liquidity-threshold` caught 103, `last-trade-age` 97 |
-| Cohort B | 23 traps, too few for a comparison. `liquidity-threshold` caught 17, `last-trade-age` 0 |
-| Cohort B by time of withdrawal | 17 before T, all caught by the liquidity rule. 6 after T, none caught |
+| Cohort B | 6 traps, too few for a comparison. `liquidity-threshold` caught 0 and `last-trade-age` 0, 95% CI 0% to 45.9% |
+| Drained before T | 17 tokens. `liquidity-threshold` refused 17, `last-trade-age` 0. Not part of either cohort |
 | Unknown in either window, all 329 tokens | 128 (38.9%). The most common reason is reaching the 600-transaction limit in the hour before T |
 
 The second capture was started while the first was still being read, because the first was heading for barely 60 candidates. Its tokens were listed before its own T, and both captures are counted.
@@ -64,16 +66,32 @@ A **qualifying sell** is a completed transaction where a wallet's token balance 
 
 `freezeAuthority`, `PermanentDelegate` and `mintAuthority` are shown as risk flags and never decide a label. Tokens that are trapped only by mint state are kept out of the scored tables, because `exit_check` reads the same bytes at T.
 
-| Cohort | Pre-window | Outcome window |
-| --- | --- | --- |
-| A, static trap at T | trapped | trapped |
-| B, prospective collapse | healthy | trapped |
-| shared healthy | healthy | healthy |
-| recovered | trapped | healthy |
+| Cohort | Pre-window | Pools at T | Outcome window |
+| --- | --- | --- | --- |
+| A, static trap at T | trapped | any | trapped |
+| B, prospective collapse | healthy | live | trapped |
+| drained before T | healthy | not live | trapped |
+| shared healthy | healthy | any | healthy |
+| recovered | trapped | any | healthy |
 
 A and B are never combined into one number.
 
-**Cohort B is not only new collapses.** Three sells early in the hour before T make a token "healthy", even when its pool is emptied before T. A reader of the reserves at T can already see that. `traps_by_time_of_withdrawal` in `bench/results.json` counts withdrawals before T, between T and C, and after C separately. Only the last two test whether a rule can see a collapse coming.
+### Live pool reserves at T
+
+Three sells early in the hour before T make a token "healthy", even when its pool is emptied before T. Anyone reading the reserves at T can already see that, so it is not a collapse to foresee. Cohort B therefore requires live pools at T:
+
+1. All tracked pools together held at least 50 USD of SOL or dollar coins at T, enough for one qualifying sell. This comes from the vault accounts read at T.
+2. No withdrawal before T had already emptied them. This comes from transactions, and catches a large pool that lost 95% and still holds more than 50 USD.
+
+Tokens that fail it go to `drained_before_T`. They are in `cohort_counts`, in the gate, in `bench/failures.jsonl` and on the page, and they are not scored in A or B. `healthy_then_trapped` in `bench/results.json` lists all 23 tokens with their reserves at T, the withdrawal and its distance from T.
+
+What to know about this condition:
+
+- It was added after the first results were seen. Before that, Cohort B was the 23 tokens together, and `liquidity-threshold` caught 17 of them.
+- The 50 USD line is not tuned. The 17 drained tokens held 0.00 to 1.36 USD at T and the 6 live ones 9,295 to 30,502 USD, so any line in between gives the same split. The withdrawal times agree with the balances for all 23.
+- `liquidity-threshold` reads the same reserves. Once drained pools are out, it can only catch a Cohort B token that held 50 to 500 USD. Its 0 of 6 follows largely from the definition and is not a finding about the rule.
+- The gate keeps the definition it had before the results: all 117 candidates. `candidates_by_reserves_at_T` shows both parts. All 21 unknown candidates had live pools, so without the drained tokens the rate is higher and the top of its interval passes 30%.
+- All 73 shared healthy tokens held at least 490 USD at T, so the condition would remove none of them.
 
 ## Choices the design left open
 

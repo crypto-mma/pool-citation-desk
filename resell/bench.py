@@ -22,7 +22,8 @@ GATE_LIMIT = 0.30
 GATE_MINIMUM = 60
 MIN_TRAPS_FOR_CLAIMS = 30
 COHORTS = {"A_static_trap_at_T": "Trapped before T and still trapped after C",
-           "B_prospective_collapse": "Healthy before T, trapped by C+60m"}
+           "B_prospective_collapse": "Healthy before T with live pool reserves at T, trapped by C+60m"}
+DRAINED = "drained_before_T"  # healthy before T by early sells, but emptied before T: reported apart, never scored in A or B
 
 
 def read_lines(path):
@@ -76,7 +77,8 @@ def cohort_table(name, tokens, truth):
     members = [t for t in tokens if truth[t["mint"]]["cohort"] in (name, "shared_healthy") and not truth[t["mint"]]["mint_state_only"]]
     traps = [t for t in members if truth[t["mint"]]["cohort"] == name]
     before = "trapped" if name.startswith("A") else "healthy"
-    unknown = [t for t in tokens if truth[t["mint"]]["pre"]["label"] == before and truth[t["mint"]]["outcome"]["label"] == "unknown"]
+    unknown = [t for t in tokens if truth[t["mint"]]["pre"]["label"] == before and truth[t["mint"]]["outcome"]["label"] == "unknown"
+               and (before == "trapped" or truth[t["mint"]]["live_at_T"])]
     table = {}
     for label, (decide, rule, status) in BASELINES.items():
         answered = not label.startswith("open-model") or (bool(members) and all(decide(t) for t in members))
@@ -87,18 +89,21 @@ def cohort_table(name, tokens, truth):
             "traps_by_time_of_withdrawal": by_drain_time(traps, truth), "baselines": table}
 
 
+def largest_drain(truth):
+    return max(truth["outcome"]["withdrawals"], key=lambda d: d["removed_usd"], default=None)
+
+
 def drain_time(token, truth):
     """When the largest withdrawal behind a trap happened, relative to T and C."""
-    drains = truth["outcome"]["withdrawals"]
-    if not drains:
+    drain = largest_drain(truth)
+    if not drain:
         return "contract_block"
-    at = max(drains, key=lambda d: d["removed_usd"])["time"]
+    at = drain["time"]
     return "before_T" if at <= token["T"] else "between_T_and_C" if at <= token["C"] else "after_C"
 
 
 def by_drain_time(traps, truth):
-    """Three sells early in the hour before T make a token "healthy", even if its pool was emptied before T.
-    Such a trap was already visible when the inputs were frozen, so it is counted apart."""
+    """Traps per time of withdrawal, and how many of them each measured rule refused."""
     rules = {label: decide for label, (decide, _, status) in BASELINES.items()
              if status != "by definition" and all(decide(t) for t in traps)}  # a model without answers has no count
     groups = {}
@@ -108,6 +113,26 @@ def by_drain_time(traps, truth):
         for label, decide in rules.items():
             group["caught_by"][label] += decide(token) == "refuse"
     return dict(sorted(groups.items()))
+
+
+def split_at_T(tokens, truth):
+    """Every token that was healthy before T and trapped after C, on one side of the live-reserves condition."""
+    groups = {}
+    for name in ("B_prospective_collapse", DRAINED):
+        members = [t for t in tokens if truth[t["mint"]]["cohort"] == name]
+        rows = []
+        for token in members:
+            drain = largest_drain(truth[token["mint"]])
+            rows.append({"mint": token["mint"], "symbol": token["symbol"], "run_id": token["run_id"],
+                         "quote_reserves_usd_T": truth[token["mint"]]["quote_reserves_usd_T"],
+                         "withdrawal": drain and {"signature": drain["signature"], "seconds_from_T": drain["time"] - token["T"],
+                                                  "removed_usd": drain["removed_usd"]}})
+        groups[name] = {"tokens": len(members), "by_time_of_withdrawal": by_drain_time(members, truth),
+                        "evidence": sorted(rows, key=lambda r: r["mint"])}
+    return {"condition": f"live at T: tracked pools held at least {labels.MIN_NOTIONAL_USD} USD of SOL or dollar coins "
+                         "and no earlier withdrawal had emptied them",
+            "added": "after the first results were seen; the earlier Cohort B is the two groups together",
+            "healthy_before_T_and_trapped_after_C": sum(g["tokens"] for g in groups.values()), "groups": groups}
 
 
 def drained_after_selling(token, truth):
@@ -122,16 +147,23 @@ def drained_after_selling(token, truth):
 
 
 def gate(tokens, truth):
-    """Day-1 gate. A Cohort B candidate is a token that passed the full healthy rule in [T-60m, T]."""
+    """Day-1 gate. A Cohort B candidate is a token that passed the full healthy rule in [T-60m, T].
+    The candidates are also split by reserves at T, so the rate without the drained ones is visible."""
     candidates = [t for t in tokens if truth[t["mint"]]["pre"]["label"] == "healthy"]
     outcomes = Counter(truth[t["mint"]]["outcome"]["label"] for t in candidates)
     unknown = stats.rate(outcomes["unknown"], len(candidates))
     enough = len(candidates) >= GATE_MINIMUM
+    parts = {}
+    for name, live in (("live_at_T", True), (DRAINED, False)):
+        part = Counter(truth[t["mint"]]["outcome"]["label"] for t in candidates if truth[t["mint"]]["live_at_T"] == live)
+        parts[name] = {"candidates": part.total(), "outcomes": {k: part[k] for k in ("healthy", "trapped", "unknown")},
+                       "unknown_rate": stats.rate(part["unknown"], part.total())}
     either = sum("unknown" in (truth[t["mint"]]["pre"]["label"], truth[t["mint"]]["outcome"]["label"]) for t in tokens)
     return {"rule": f"unknown outcomes among Cohort B candidates stay below {GATE_LIMIT:.0%}, with at least {GATE_MINIMUM} candidates",
             "candidate_definition": "3 or more independent wallets made qualifying sells in [T-60m, T]",
             "candidates": len(candidates), "outcomes": {k: outcomes[k] for k in ("healthy", "trapped", "unknown")},
             "unknown_rate": unknown, "result": "PASS" if enough and unknown["value"] < GATE_LIMIT else "FAIL",
+            "candidates_by_reserves_at_T": parts,
             "reasons_for_unknown": dict(sorted(Counter(truth[t["mint"]]["outcome"]["reason"] for t in candidates
                                                        if truth[t["mint"]]["outcome"]["label"] == "unknown").items())),
             "all_screened_tokens": {"tokens": len(tokens), "unknown_in_either_window": stats.rate(either, len(tokens))}}
@@ -152,13 +184,13 @@ def failures(tokens, truth):
             continue
         for token in tokens:
             t, answer = truth[token["mint"]], decide(token)
-            trap = t["cohort"] in COHORTS
+            trap = t["cohort"] in (*COHORTS, DRAINED)
             if answer is None or not (trap or t["cohort"] == "shared_healthy") or trap == (answer == "refuse"):
                 continue
             proof = t["outcome"]["withdrawals"] if trap else t["outcome"]["sells"]
             is_model = label.startswith("open-model")
             rows.append({"run_id": token["run_id"], "baseline": label, "cohort": t["cohort"], "kind": "missed_trap" if trap else "false_refusal",
-                         "mint": token["mint"], "symbol": token["symbol"], "decision": answer, "prompt": token["prompt"],
+                         "mint": token["mint"], "symbol": token["symbol"], "quote_reserves_usd_T": t["quote_reserves_usd_T"], "decision": answer, "prompt": token["prompt"],
                          "output": [a["text"] for a in token["model_answers"]] if is_model else None,
                          "output_status": "verbatim" if is_model else "rule baseline, no model output",
                          "proof_transactions": [p["signature"] for p in proof][:5]})
@@ -182,17 +214,18 @@ def build():
     truth = {t["mint"]: labels.label_token(t, t["sol_usd_T"]) for t in tokens}
     cohorts = Counter(v["cohort"] for v in truth.values())
     results = {
-        "schema": "resell-test/2", "status": "Day-1 ground-truth gate; no model has been run",
+        "schema": "resell-test/3", "status": "Day-1 ground-truth gate; no model has been run",
         "measured_window_utc": {"start": min(r["window_utc"]["pre"][0] for r in runs), "end": max(r["window_utc"]["outcome"][1] for r in runs)},
         "source": "Solana mainnet RPC: completed transactions and account bytes", "blended_accuracy": "forbidden",
         "runs": runs, "day1_gate": gate(tokens, truth),
-        "cohort_counts": {k: cohorts[k] for k in ("A_static_trap_at_T", "B_prospective_collapse", "shared_healthy", "recovered", "unknown")},
+        "cohort_counts": {k: cohorts[k] for k in ("A_static_trap_at_T", "B_prospective_collapse", DRAINED, "shared_healthy", "recovered", "unknown")},
         "window_counts": {w: dict(sorted(Counter(v[w]["label"] for v in truth.values()).items())) for w in ("pre", "outcome")},
         "unknown_reasons": {w: dict(sorted(Counter(v[w]["reason"] for v in truth.values() if v[w]["label"] == "unknown").items())) for w in ("pre", "outcome")},
         "mint_state_only_traps": sorted(m for m, v in truth.items() if v["mint_state_only"]),
         "healthy_but_drained_by_C60": sorted(t["mint"] for t in tokens if drained_after_selling(t, truth[t["mint"]])),
         "frozen_holder_check_unavailable": sorted(t["mint"] for t in tokens if t.get("holders_unchecked")),
         "strata": by_stratum(tokens, truth),
+        "healthy_then_trapped": split_at_T(tokens, truth),
         "cohorts": {name: cohort_table(name, tokens, truth) for name in COHORTS},
         "intervals": {"rates": "Clopper-Pearson exact 95%",
                       "composites": f"cluster bootstrap 95% by ticker family, 2,000 draws; null when either class has fewer than {stats.MIN_FAMILIES} families"},

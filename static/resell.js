@@ -6,7 +6,8 @@ const GATEWAYS = ["https://arweave.net", "https://ar-io.dev", "https://turbo-gat
 const SITE = "./resell/";
 const COHORT_NAMES = {
   A_static_trap_at_T: "Cohort A · trapped before T",
-  B_prospective_collapse: "Cohort B · sellable before T, trapped after C",
+  B_prospective_collapse: "Cohort B · live pool at T, then collapsed",
+  drained_before_T: "Drained before T · not in Cohort B",
   shared_healthy: "Healthy in both windows",
   recovered: "Trapped before T, sold after C",
   unknown: "Unknown",
@@ -335,12 +336,30 @@ function cohortTable(key, cohort) {
     compositeCell("Balanced accuracy", row.balanced_accuracy), compositeCell("MCC", row.mcc)));
   }
   table.append(body);
-  const times = Object.keys(DRAIN_TIMES).filter((when) => cohort.traps_by_time_of_withdrawal[when]).map((when) => [when, cohort.traps_by_time_of_withdrawal[when]]);
-  const split = key.startsWith("A") || !times.length ? "" : ` By time of the withdrawal: ${times.map(([when, group]) => `${group.traps} ${DRAIN_TIMES[when]} (liquidity rule caught ${group.caught_by["liquidity-threshold"]})`).join(", ")}.`;
+  const times = Object.keys(DRAIN_TIMES).filter((when) => cohort.traps_by_time_of_withdrawal[when]);
+  const split = key.startsWith("A") || !times.length ? "" : ` Pool emptied ${times.map((when) => `${DRAIN_TIMES[when]}: ${cohort.traps_by_time_of_withdrawal[when].traps}`).join(", ")}.`;
   const claim = cohort.comparison_claims_allowed ? "" : ` Fewer than ${cohort.minimum_traps_for_claims} traps, so these rows are counts, not a ranking.`;
   return el("section", { class: "r-cohort", id: key }, el("h3", { text: COHORT_NAMES[key] }),
     el("p", { text: `${cohort.traps} trapped, ${cohort.shared_healthy} healthy, ${cohort.unknown_count} unknown and not scored.${split}${claim}` }),
     el("div", { class: "tablewrap" }, table));
+}
+
+/* Tokens that sold early in the hour before T, trapped after C: which side of the live-reserves condition they fall on. */
+function splitTable(split) {
+  const row = ([name, group]) => {
+    const held = group.evidence.map((token) => token.quote_reserves_usd_T);
+    const caught = Object.values(group.by_time_of_withdrawal).reduce((sum, part) => sum + part.caught_by["liquidity-threshold"], 0);
+    return el("tr", {}, el("td", { class: "k-main k-wrap" }, el("span", { class: "strong", text: COHORT_NAMES[name] })),
+      el("td", { class: "k-full", "data-k": "Tokens", text: String(group.tokens) }),
+      el("td", { class: "k-full", "data-k": "SOL or dollars in pools at T", text: held.length ? `${usd(Math.min(...held))} to ${usd(Math.max(...held))}` : "none" }),
+      el("td", { class: "k-full", "data-k": "Refused by the liquidity rule", text: `${caught} of ${group.tokens}` }));
+  };
+  const head = ["Group", "Tokens", "SOL or dollars in pools at T", "Refused by the liquidity rule"];
+  return el("section", { class: "r-cohort", id: "split" }, el("h3", { text: "Already empty at T, or emptied later" }),
+    el("p", { text: `${split.healthy_before_T_and_trapped_after_C} tokens sold in the hour before T and were trapped after C. Only those whose pools still held money at T count as Cohort B. ` +
+      "We added this condition after seeing the first results. The liquidity rule reads the same reserves, so it has little left to catch in Cohort B." }),
+    el("div", { class: "tablewrap" }, el("table", { class: "c-table" }, el("thead", {}, el("tr", {}, ...head.map((text) => el("th", { text })))),
+      el("tbody", {}, ...Object.entries(split.groups).map(row)))));
 }
 
 function showResults(results) {
@@ -349,14 +368,14 @@ function showResults(results) {
   $("runline").textContent = `Measured ${results.measured_window_utc.start.replace("T", " ").slice(0, 16)} to ${results.measured_window_utc.end.slice(11, 16)} UTC. ` +
     `${results.runs.reduce((sum, r) => sum + r.tokens, 0)} tokens, inputs hashed within ${Math.ceil(wait / 60)} minutes of T. No model has been run yet.`;
   const counts = results.cohort_counts;
-  const times = results.cohorts.B_prospective_collapse.traps_by_time_of_withdrawal;
-  const emptied = times.before_T?.traps || 0;
-  const facts = [[counts.A_static_trap_at_T, "trapped in the hour before we looked, and still trapped after"], [counts.B_prospective_collapse, `sold in the hour before we looked, trapped in the hour after. ${emptied} of their pools were already empty when we looked`],
+  const facts = [[counts.A_static_trap_at_T, "trapped in the hour before we looked, and still trapped after"], [counts.B_prospective_collapse, "had money in the pool when we looked, and collapsed after"],
+    [counts.drained_before_T, "sold earlier in that hour, but the pool was already empty when we looked"],
     [counts.shared_healthy, "sold by 3 or more independent wallets in both hours"], [counts.unknown, "unknown, counted but not scored"]];
   $("facts").replaceChildren(...facts.map(([count, text]) => el("li", {}, el("b", { text: String(count) }), el("span", { text }))));
+  const live = gate.candidates_by_reserves_at_T.live_at_T.unknown_rate;
   $("gate").textContent = !gate.unknown_rate.denominator ? "Label check: no token was healthy before T." : `Label check: ${gate.result}. ${gate.unknown_rate.numerator} of ${gate.unknown_rate.denominator} tokens that were healthy before T ended the hour as unknown ` +
-    `(${percent(gate.unknown_rate.value)}, 95% CI ${percent(gate.unknown_rate.ci95[0])} to ${percent(gate.unknown_rate.ci95[1])}). The limit is 30%.`;
-  $("tables").replaceChildren(...Object.entries(results.cohorts).map(([key, cohort]) => cohortTable(key, cohort)));
+    `(${percent(gate.unknown_rate.value)}, 95% CI ${percent(gate.unknown_rate.ci95[0])} to ${percent(gate.unknown_rate.ci95[1])}). The limit is 30%. Without the pools already empty at T it is ${live.numerator} of ${live.denominator}.`;
+  $("tables").replaceChildren(...Object.entries(results.cohorts).map(([key, cohort]) => cohortTable(key, cohort)), splitTable(results.healthy_then_trapped));
   $("resultsNote").textContent = `Healthy tokens are the same ${results.cohort_counts.shared_healthy} in both tables, so the refusal rates are one result shown twice. ` +
     `Trapped before T and healthy later: ${results.cohort_counts.recovered}. Counted as healthy because people sold early in the hour, although the deepest pool was drained by C+60m: ${results.healthy_but_drained_by_C60.length}.`;
 }

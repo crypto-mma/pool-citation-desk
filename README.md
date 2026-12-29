@@ -4,6 +4,8 @@
 
 [Open the Ghost Price Census](https://crypto-mma.github.io/pool-citation-desk/census.html) · [Watch the 2:53 demo video](https://youtu.be/kcrBqsSJNww) · [Open the Desk](https://crypto-mma.github.io/pool-citation-desk/) · [Submission draft](docs/SUBMISSION.md) · [Demo script](docs/DEMO_SCRIPT.md)
 
+Also in this repository: the [Resell Test](docs/RESELL_TEST.md), which checks whether a bought Solana token can be sold again, with a [browser verifier](https://crypto-mma.github.io/pool-citation-desk/resell.html).
+
 Quick local verification (Python 3.11+ standard library only, no API key required):
 
 ```sh
@@ -81,7 +83,7 @@ Limits: these are snapshots of the first page of pools only. Reserves are not ex
 
 A separate module that asks a different question: can a bought token be sold again within the hour? It freezes what a trading agent would see about a token, hashes it, and scores answers against real sells by other wallets on Solana. No model has been run yet, and nothing has been uploaded to Arweave.
 
-Open `resell.html` on the local server to recompute the hashes in your browser and change one byte. Rules, timing and limits are in [docs/RESELL_TEST.md](docs/RESELL_TEST.md). `make bench` rebuilds every number offline from [bench/evidence](bench/evidence).
+Open the [browser verifier](https://crypto-mma.github.io/pool-citation-desk/resell.html) to recompute the hashes in your browser and change one byte. Tokens that were already trapped, tokens that collapsed later, and tokens whose pool was drained before we looked are counted separately. Rules, timing and limits are in [docs/RESELL_TEST.md](docs/RESELL_TEST.md). `make bench` rebuilds every number offline from [bench/evidence](bench/evidence).
 
 ## The Desk
 

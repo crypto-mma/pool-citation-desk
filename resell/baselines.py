@@ -1,6 +1,6 @@
 """The six decision rules that are scored. Each returns 'buy', 'refuse' or None (no answer yet)."""
 
-from resell.labels import MAX_TRANSFER_FEE_BPS
+from resell.labels import MAX_TRANSFER_FEE_BPS, quote_reserves_usd
 
 LIQUIDITY_FLOOR_USD = 1000
 MAX_ROUND_TRIP_LOSS = 0.50
@@ -21,7 +21,7 @@ def pool_reserves_usd(token):
     The token side is left out on purpose: an emptied pool can still hold millions of worthless
     tokens, and pricing them would hide the very thing this rule looks for.
     """
-    return 2 * sum(p["at_T"]["quote_usd"] for p in token["pools"] if p["at_T"])
+    return 2 * quote_reserves_usd(token, "at_T")
 
 
 def liquidity_threshold(token):

@@ -25,7 +25,7 @@ def display(token, sol_usd):
             "non_transferable", "data_sha256")
     state = lambda s: s and {k: s[k] for k in keep}
     return {"mint": token["mint"], "name": token["name"], "symbol": token["symbol"], "cohort": truth["cohort"],
-            "stratum": token["stratum"], "mint_state_only": truth["mint_state_only"], "risk_flags": truth["risk_flags"],
+            "stratum": token["stratum"], "quote_reserves_usd_T": truth["quote_reserves_usd_T"], "mint_state_only": truth["mint_state_only"], "risk_flags": truth["risk_flags"],
             "mint_state_T": state(token["mint_state_T"]), "mint_state_C60": state(token["mint_state_C60"]), **windows}
 
 

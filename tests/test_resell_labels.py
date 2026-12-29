@@ -148,11 +148,38 @@ class LabelTests(unittest.TestCase):
 
 
 class CohortTests(unittest.TestCase):
+    LIVE = [{**POOL, "at_T": {"quote_usd": 9_900.0}}]
+
+    def before_and_after(self, drain, pools=None):
+        """Three sells early in the hour before T (T is 3600), nothing sold after C, one withdrawal."""
+        extra = {"pools": copy.deepcopy(pools)} if pools else {}
+        return labels.label_token(token(pre=healthy_rows("p", 40), drains=[drain], **extra), SOL)
+
+    def test_pool_emptied_before_T_is_not_a_prospective_collapse(self):
+        truth = self.before_and_after(DRAIN)
+        self.assertEqual((truth["pre"]["label"], truth["outcome"]["label"]), ("healthy", "trapped"))
+        self.assertEqual((truth["cohort"], truth["live_at_T"], truth["quote_reserves_usd_T"]), ("drained_before_T", False, 0.0))
+
+    def test_pool_emptied_after_T_is_a_prospective_collapse(self):
+        for time in (3601, 3900, 5000):  # just after T, between T and C, after C
+            truth = self.before_and_after({**DRAIN, "time": time}, self.LIVE)
+            self.assertEqual((truth["cohort"], truth["live_at_T"], truth["quote_reserves_usd_T"]), ("B_prospective_collapse", True, 9900.0))
+
+    def test_live_reserves_need_one_qualifying_sell(self):
+        later = {**DRAIN, "time": 3900}
+        for held, cohort in ((49.99, "drained_before_T"), (50.0, "B_prospective_collapse")):
+            self.assertEqual(self.before_and_after(later, [{**POOL, "at_T": {"quote_usd": held}}])["cohort"], cohort)
+
+    def test_what_a_large_drain_leaves_behind_is_not_live(self):
+        # 95% of the pool went before T. The 495 USD left would pay for a sell, but the collapse is over.
+        left = [{**POOL, "at_T": {"quote_usd": 495.0}}]
+        self.assertEqual(self.before_and_after(DRAIN, left)["cohort"], "drained_before_T")
+
     def test_four_cohorts(self):
         up, down = healthy_rows, [DRAIN]
         self.assertEqual(labels.label_token(token(drains=down), SOL)["cohort"], "A_static_trap_at_T")
         later = {**DRAIN, "time": 3900}
-        self.assertEqual(labels.label_token(token(pre=up("p", 100), drains=[later]), SOL)["cohort"], "B_prospective_collapse")
+        self.assertEqual(labels.label_token(token(pre=up("p", 100), drains=[later], pools=copy.deepcopy(self.LIVE)), SOL)["cohort"], "B_prospective_collapse")
         self.assertEqual(labels.label_token(token(pre=up("p", 100), outcome=up("o", 5000)), SOL)["cohort"], "shared_healthy")
         self.assertEqual(labels.label_token(token(outcome=up("o", 5000), drains=down), SOL)["cohort"], "recovered")
         self.assertEqual(labels.label_token(token(), SOL)["cohort"], "unknown")

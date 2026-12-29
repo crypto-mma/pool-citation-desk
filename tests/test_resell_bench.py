@@ -65,15 +65,22 @@ class ChainTests(unittest.TestCase):
 
 
 class GateTests(unittest.TestCase):
-    def run_gate(self, healthy, unknown, before="healthy"):
+    def run_gate(self, healthy, unknown, before="healthy", drained=0):
         tokens = [{"mint": str(i)} for i in range(healthy + unknown)]
-        truth = {t["mint"]: {"pre": {"label": before}, "outcome": {"label": "healthy" if i < healthy else "unknown", "reason": "r"}} for i, t in enumerate(tokens)}
+        truth = {t["mint"]: {"live_at_T": i >= drained, "pre": {"label": before}, "outcome": {"label": "healthy" if i < healthy else "unknown", "reason": "r"}} for i, t in enumerate(tokens)}
         return bench.gate(tokens, truth)
 
     def test_limit_and_minimum_sample(self):
         self.assertEqual(self.run_gate(43, 17)["result"], "PASS")   # 28.3%
         self.assertEqual(self.run_gate(42, 18)["result"], "FAIL")   # exactly 30%
         self.assertEqual(self.run_gate(59, 0)["result"], "FAIL")    # too few candidates
+
+    def test_drained_candidates_stay_in_the_rate_and_are_shown_apart(self):
+        gate = self.run_gate(43, 17, drained=10)
+        parts = gate["candidates_by_reserves_at_T"]
+        self.assertEqual((gate["candidates"], gate["unknown_rate"]["denominator"]), (60, 60))
+        self.assertEqual((parts["live_at_T"]["candidates"], parts["drained_before_T"]["candidates"]), (50, 10))
+        self.assertEqual((parts["live_at_T"]["unknown_rate"]["numerator"], parts["live_at_T"]["unknown_rate"]["denominator"]), (17, 50))
 
     def test_unknown_before_T_is_not_a_candidate(self):
         self.assertEqual(self.run_gate(0, 5, before="unknown")["candidates"], 0)
@@ -91,8 +98,12 @@ class DrainTimeTests(unittest.TestCase):
 class SavedRunTests(unittest.TestCase):
     """The committed evidence, results and verifier files agree with each other."""
 
+    @classmethod
+    def setUpClass(cls):
+        cls.built = bench.build()
+
     def test_results_rebuild_byte_for_byte(self):
-        results, wrong, _, _ = bench.build()
+        results, wrong, _, _ = self.built
         self.assertEqual((bench.BENCH / "results.json").read_text(), json.dumps(results, indent=1, sort_keys=True) + "\n")
         self.assertEqual((bench.BENCH / "failures.jsonl").read_bytes(), b"".join(seal.canonical(r) + b"\n" for r in wrong))
 
@@ -113,6 +124,28 @@ class SavedRunTests(unittest.TestCase):
                     self.assertEqual((row["status"], row["trap_catch_rate"]), (baselines.PENDING, None))
                 else:
                     self.assertEqual(row["trap_catch_rate"]["denominator"], cohort["traps"])
+
+    def test_cohort_b_holds_only_collapses_after_T(self):
+        results = self.built[0]
+        split = results["healthy_then_trapped"]["groups"]
+        strict, drained = split["B_prospective_collapse"], split["drained_before_T"]
+        self.assertEqual((strict["tokens"], drained["tokens"]), (6, 17))
+        self.assertEqual(strict["tokens"], results["cohorts"]["B_prospective_collapse"]["traps"])
+        # Two separate sources agree: account balances at T, and the block time of the withdrawal.
+        self.assertTrue(all(r["quote_reserves_usd_T"] > 9_000 and r["withdrawal"]["seconds_from_T"] > 0 for r in strict["evidence"]))
+        self.assertTrue(all(r["quote_reserves_usd_T"] < 2 and r["withdrawal"]["seconds_from_T"] <= 0 for r in drained["evidence"]))
+        self.assertFalse({r["mint"] for r in strict["evidence"]} & {r["mint"] for r in drained["evidence"]})
+
+    def test_no_token_disappears(self):
+        results, wrong, tokens, _ = self.built
+        counts, gate = results["cohort_counts"], results["day1_gate"]
+        self.assertEqual(sum(counts.values()), len(tokens))
+        self.assertEqual(sum(gate["outcomes"].values()), gate["candidates"])
+        self.assertEqual(gate["outcomes"]["trapped"], counts["B_prospective_collapse"] + counts["drained_before_T"])
+        for label, count in gate["outcomes"].items():
+            self.assertEqual(sum(p["outcomes"][label] for p in gate["candidates_by_reserves_at_T"].values()), count)
+        missed = {r["mint"] for r in wrong if r["cohort"] == "drained_before_T"}
+        self.assertEqual(len(missed), counts["drained_before_T"])  # last-trade-age let all of them through
 
     def test_windows_hold_only_their_own_transactions(self):
         for folder in bench.EVIDENCE.iterdir():

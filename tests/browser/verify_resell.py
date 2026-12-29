@@ -56,6 +56,22 @@ def gateway_check(page):
     return {"asked": sorted(set(asked)), "chunks": len(ids)}
 
 
+def cohort_check(page):
+    """The numbers on the page are the ones in results.json, and drained tokens stay out of Cohort B."""
+    results = page.request.get(urljoin(URL, "resell/results.json")).json()
+    counts = results["cohort_counts"]
+    names = ("A_static_trap_at_T", "B_prospective_collapse", "drained_before_T", "shared_healthy", "unknown")
+    assert page.locator("#facts b").all_inner_texts() == [str(counts[n]) for n in names]
+    strict = results["cohorts"]["B_prospective_collapse"]
+    assert f"{strict['traps']} trapped, {strict['shared_healthy']} healthy" in page.locator("#B_prospective_collapse > p").inner_text()
+    split = page.locator("#split tbody tr td:nth-child(2)").all_inner_texts()
+    assert split == [str(counts["B_prospective_collapse"]), str(counts["drained_before_T"])], split
+    for cohort in results["cohorts"]:
+        rows = page.locator(f"#{cohort} tbody tr").all_inner_texts()
+        assert sum("not measured" in r and "Pending the Nosana GPU job" in r for r in rows) == 2, rows
+    return {n: counts[n] for n in names}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     report = {}
@@ -72,6 +88,7 @@ def main():
             wait_state(page, "pass")
             page.screenshot(path=OUT / f"resell-{width}-first.png")
             page.screenshot(path=OUT / f"resell-{width}-full.png", full_page=True)
+            cohorts = cohort_check(page)
             steps = [seal(page)]
             page.click("#tamper")
             wait_state(page, "fail")
@@ -100,7 +117,7 @@ def main():
             wide = page.evaluate("[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 0.5).map(e => e.id || e.className || e.tagName).slice(0, 5)")
             hrefs = page.locator("a[href*='solscan.io/tx/']").count()
             assert overflow == 0 and not any(problems.values()), (overflow, wide, problems)
-            report[width] = {"tamper": steps, "marked": marked, "log_rows": rows, "missed_traps": missed, "overflow_px": overflow,
+            report[width] = {"cohorts": cohorts, "tamper": steps, "marked": marked, "log_rows": rows, "missed_traps": missed, "overflow_px": overflow,
                              "past_right_edge": wide, "solscan_tx_links": hrefs, "runs_checked": len(runs), **{k: len(v) for k, v in problems.items()}}
             report[width]["gateway"] = gateway_check(page)
             page.close()
