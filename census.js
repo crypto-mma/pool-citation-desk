@@ -273,9 +273,9 @@ function renderDumbbell() {
 
   const bucketLabels = {
     "over 10×": "over 10×",
-    "2–10×": "between 2× and 10×",
-    "20–100%": "between 20% and 100% off",
-    "5–20%": "between 5% and 20% off",
+    "2\u201310×": "between 2× and 10×",
+    "20\u2013100%": "between 20% and 100% off",
+    "5\u201320%": "between 5% and 20% off",
   };
   const histoParts = (p.histogram || [])
     .slice()
