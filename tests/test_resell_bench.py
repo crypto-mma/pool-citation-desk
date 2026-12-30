@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 import unittest
 
-from resell import baselines, bench, seal
+from resell import baselines, bench, labels, seal
 from resell.chain import LAYOUTS, b58decode, b58encode, decode_mint, metadata_address
 
 ROOT = bench.ROOT
@@ -129,11 +129,16 @@ class SavedRunTests(unittest.TestCase):
         results = self.built[0]
         split = results["healthy_then_trapped"]["groups"]
         strict, drained = split["B_prospective_collapse"], split["drained_before_T"]
-        self.assertEqual((strict["tokens"], drained["tokens"]), (6, 17))
+        first_two = [r for r in results["per_run"] if r["run_id"] <= bench.CONDITION_SEEN]  # these published counts must not move
+        counts = [(r["cohort_counts"]["B_prospective_collapse"], r["cohort_counts"]["drained_before_T"]) for r in first_two]
+        self.assertEqual(counts, [(2, 8), (4, 9)])
         self.assertEqual(strict["tokens"], results["cohorts"]["B_prospective_collapse"]["traps"])
-        # Two separate sources agree: account balances at T, and the block time of the withdrawal.
-        self.assertTrue(all(r["quote_reserves_usd_T"] > 9_000 and r["withdrawal"]["seconds_from_T"] > 0 for r in strict["evidence"]))
-        self.assertTrue(all(r["quote_reserves_usd_T"] < 2 and r["withdrawal"]["seconds_from_T"] <= 0 for r in drained["evidence"]))
+        # Two separate sources: account balances at T, and the block time of the withdrawal. A contract block has no withdrawal.
+        floor = labels.MIN_NOTIONAL_USD
+        for r in strict["evidence"]:
+            self.assertTrue(r["quote_reserves_usd_T"] >= floor and (r["withdrawal"] is None or r["withdrawal"]["seconds_from_T"] > 0), r)
+        for r in drained["evidence"]:
+            self.assertTrue(r["quote_reserves_usd_T"] < floor or r["withdrawal"]["seconds_from_T"] <= 0, r)
         self.assertFalse({r["mint"] for r in strict["evidence"]} & {r["mint"] for r in drained["evidence"]})
 
     def test_no_token_disappears(self):

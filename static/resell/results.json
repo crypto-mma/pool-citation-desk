@@ -484,7 +484,7 @@
   "HZq45irjZZW8xx3hvo1CAVYwHq4BBgz9VzADvqVVKTVt"
  ],
  "healthy_then_trapped": {
-  "added": "after the first results were seen; the earlier Cohort B is the two groups together",
+  "added": "after the results of the first two runs were seen; it was fixed before the runs after 20261229T015648Z were captured",
   "condition": "live at T: tracked pools held at least 50 USD of SOL or dollar coins and no earlier withdrawal had emptied them",
   "groups": {
    "B_prospective_collapse": {
@@ -572,6 +572,26 @@
       }
      }
     ],
+    "refused_by_rule": {
+     "last-trade-age": {
+      "ci95": [
+       0.0,
+       0.4593
+      ],
+      "denominator": 6,
+      "numerator": 0,
+      "value": 0.0
+     },
+     "liquidity-threshold": {
+      "ci95": [
+       0.0,
+       0.4593
+      ],
+      "denominator": 6,
+      "numerator": 0,
+      "value": 0.0
+     }
+    },
     "tokens": 6
    },
    "drained_before_T": {
@@ -773,6 +793,26 @@
       }
      }
     ],
+    "refused_by_rule": {
+     "last-trade-age": {
+      "ci95": [
+       0.0,
+       0.1951
+      ],
+      "denominator": 17,
+      "numerator": 0,
+      "value": 0.0
+     },
+     "liquidity-threshold": {
+      "ci95": [
+       0.8049,
+       1.0
+      ],
+      "denominator": 17,
+      "numerator": 17,
+      "value": 1.0
+     }
+    },
     "tokens": 17
    }
   },
@@ -788,12 +828,118 @@
  },
  "mint_state_only_traps": [],
  "model": {
+  "answers_not_buy_or_refuse": 0,
+  "answers_scored": 0,
   "model_ids": [],
   "nosana_job_txs": [],
+  "receipts": [],
   "status": "not_measured (pending Nosana GPU job)"
  },
+ "per_run": [
+  {
+   "candidate_lists": "broad",
+   "candidates_healthy_before_T": 66,
+   "cohort_counts": {
+    "A_static_trap_at_T": 59,
+    "B_prospective_collapse": 2,
+    "drained_before_T": 8,
+    "recovered": 1,
+    "shared_healthy": 46,
+    "unknown": 67
+   },
+   "refused_by_rule": {
+    "A_static_trap_at_T": {
+     "last-trade-age": 56,
+     "liquidity-threshold": 59
+    },
+    "B_prospective_collapse": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 0
+    },
+    "drained_before_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 8
+    }
+   },
+   "run_id": "20261229T005901Z",
+   "seconds_from_T_to_C": 457,
+   "tokens": 183,
+   "unknown_rate": {
+    "ci95": [
+     0.0751,
+     0.261
+    ],
+    "denominator": 66,
+    "numerator": 10,
+    "value": 0.1515
+   },
+   "window_utc": {
+    "C": "2026-12-29T01:06:38Z",
+    "T": "2026-12-29T00:59:01Z",
+    "outcome": [
+     "2026-12-29T01:06:38Z",
+     "2026-12-29T02:06:38Z"
+    ],
+    "pre": [
+     "2026-12-28T23:59:01Z",
+     "2026-12-29T00:59:01Z"
+    ]
+   }
+  },
+  {
+   "candidate_lists": "broad",
+   "candidates_healthy_before_T": 51,
+   "cohort_counts": {
+    "A_static_trap_at_T": 45,
+    "B_prospective_collapse": 4,
+    "drained_before_T": 9,
+    "recovered": 0,
+    "shared_healthy": 27,
+    "unknown": 61
+   },
+   "refused_by_rule": {
+    "A_static_trap_at_T": {
+     "last-trade-age": 41,
+     "liquidity-threshold": 44
+    },
+    "B_prospective_collapse": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 0
+    },
+    "drained_before_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 9
+    }
+   },
+   "run_id": "20261229T015648Z",
+   "seconds_from_T_to_C": 479,
+   "tokens": 146,
+   "unknown_rate": {
+    "ci95": [
+     0.1129,
+     0.3532
+    ],
+    "denominator": 51,
+    "numerator": 11,
+    "value": 0.2157
+   },
+   "window_utc": {
+    "C": "2026-12-29T02:04:47Z",
+    "T": "2026-12-29T01:56:48Z",
+    "outcome": [
+     "2026-12-29T02:04:47Z",
+     "2026-12-29T03:04:47Z"
+    ],
+    "pre": [
+     "2026-12-29T00:56:48Z",
+     "2026-12-29T01:56:48Z"
+    ]
+   }
+  }
+ ],
  "runs": [
   {
+   "candidate_lists": "broad",
    "candidates": 250,
    "candidates_listed_at": "2026-12-29T00:49:00Z",
    "chunks": 4,
@@ -882,6 +1028,7 @@
    "without_supported_pool": 67
   },
   {
+   "candidate_lists": "broad",
    "candidates": 237,
    "candidates_listed_at": "2026-12-29T01:56:33Z",
    "chunks": 3,
@@ -970,9 +1117,9 @@
    "without_supported_pool": 91
   }
  ],
- "schema": "resell-test/3",
+ "schema": "resell-test/4",
  "source": "Solana mainnet RPC: completed transactions and account bytes",
- "status": "Day-1 ground-truth gate; no model has been run",
+ "status": "ground truth and simple rules; no model has been scored",
  "strata": {
   "dex_meteora": {
    "shared_healthy": 5,

@@ -66,6 +66,13 @@ def cohort_check(page):
     assert f"{strict['traps']} trapped, {strict['shared_healthy']} healthy" in page.locator("#B_prospective_collapse > p").inner_text()
     split = page.locator("#split tbody tr td:nth-child(2)").all_inner_texts()
     assert split == [str(counts["B_prospective_collapse"]), str(counts["drained_before_T"])], split
+    runs = page.locator("#perRun tbody tr")
+    assert runs.count() == len(results["per_run"]) == page.locator("#run option").count()
+    for i, run in enumerate(results["per_run"]):
+        cells = runs.nth(i).locator("td").all_inner_texts()
+        shown = [int(c) for c in cells[2:7]]
+        assert shown == [run["tokens"], *(run["cohort_counts"][n] for n in names[:4])] and cells[1] == f"{run['seconds_from_T_to_C']} s", cells
+        assert f"({run['unknown_rate']['numerator']}/{run['unknown_rate']['denominator']})" in cells[7], cells
     for cohort in results["cohorts"]:
         rows = page.locator(f"#{cohort} tbody tr").all_inner_texts()
         assert sum("not measured" in r and "Pending the Nosana GPU job" in r for r in rows) == 2, rows

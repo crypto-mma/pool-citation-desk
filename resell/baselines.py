@@ -82,3 +82,16 @@ BASELINES = {
     "open-model + contract/exit guard": (open_model_with_guard, "same model, plus mint check and a 100 USD round-trip quote", "measured"),
 }
 PENDING = "not_measured (pending Nosana GPU job)"
+
+
+def rules(tokens):
+    """The six rules. Once there are model answers, each model gets its own pair of rows instead of a shared vote."""
+    models = sorted({a["model_id"] for t in tokens for a in t["model_answers"]})
+    if not models:
+        return BASELINES
+    table = {name: rule for name, rule in BASELINES.items() if not name.startswith("open-model")}
+    for name, (decide, text, status) in BASELINES.items():
+        for model in models if name.startswith("open-model") else ():
+            only = lambda t, decide=decide, model=model: decide({**t, "model_answers": [a for a in t["model_answers"] if a["model_id"] == model]})
+            table[f"{name} ({model.split('@')[0]})"] = (only, text, status)
+    return table

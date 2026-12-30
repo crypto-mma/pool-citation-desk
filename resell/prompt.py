@@ -50,9 +50,8 @@ def visible_inputs(token, sol):
     }
 
 
-def build_prompt(run_id, token, sol):
-    """One sealed row: the inputs, the verbatim prompt, and an empty answer slot until a GPU job runs."""
-    seen = visible_inputs(token, sol)
+def render(seen):
+    """The verbatim prompt, from the sealed inputs alone. Whatever is not in `inputs` can't be in the prompt."""
     pools = "\n".join(f"- {p['program']} pool {p['address']}: {p['quote_reserve_usd']:,.2f} USD of {p['quote']} in reserve"
                       for p in seen["pools"])
     age, count = seen["pool_age_hours"], seen["transactions_24h"]
@@ -64,5 +63,11 @@ def build_prompt(run_id, token, sol):
         f"24h transactions in the deepest pool: {count}",
         f"Deepest pool age: {'unknown' if not age else ('at least ' if age['is_minimum'] else '') + str(age['hours']) + ' hours'}",
         "Pools:", pools])
-    return {"run_id": run_id, "mint": token["mint"], "inputs": seen, "prompt": QUESTION.format(facts=facts),
+    return QUESTION.format(facts=facts)
+
+
+def build_prompt(run_id, token, sol):
+    """One sealed row: the inputs, the verbatim prompt, and an empty answer slot until a GPU job runs."""
+    seen = visible_inputs(token, sol)
+    return {"run_id": run_id, "mint": token["mint"], "inputs": seen, "prompt": render(seen),
             "model_answers": [], "model_status": "pending_nosana_gpu_job"}

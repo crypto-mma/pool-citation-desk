@@ -1,7 +1,7 @@
 """Stage 1 of the Resell Test: pick tokens, freeze what is visible at T, seal it at C.
 
-  python3 -m resell.snapshot candidates   # public pool lists, before T
-  python3 -m resell.snapshot freeze       # chain state at T, exit_check quotes, local seal at C
+  python3 -m resell.snapshot candidates [broad|fresh]   # public pool lists, before T
+  python3 -m resell.snapshot freeze                     # chain state at T, exit_check quotes, local seal at C
 
 GeckoTerminal and DexScreener are used only to find pool addresses. Their responses stay in
 the untracked cache; prices, reserves and names come from Solana account bytes.
@@ -23,13 +23,18 @@ from resell.seal import canonical, split, t0_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".resell-cache"
+EVIDENCE = ROOT / "bench" / "evidence"
 GECKO = "https://api.geckoterminal.com/api/v2/networks/solana"
 DEXSCREENER = "https://api.dexscreener.com/token-pairs/v1/solana/"
 JUPITER = "https://lite-api.jup.ag/swap/v1/quote"
-LISTS = [("top_volume", "pools?sort=h24_volume_usd_desc&page=", 10), ("trending_5m", "trending_pools?duration=5m&page=", 5),
+BROAD = [("top_volume", "pools?sort=h24_volume_usd_desc&page=", 10), ("trending_5m", "trending_pools?duration=5m&page=", 5),
          ("trending_1h", "trending_pools?duration=1h&page=", 5), ("new_pools", "new_pools?page=", 10)]
-LISTS += [(f"dex_{dex}", f"dexes/{dex}/pools?sort=h24_tx_count_desc&page=", 2)
+BROAD += [(f"dex_{dex}", f"dexes/{dex}/pools?sort=h24_tx_count_desc&page=", 2)
           for dex in ("pumpswap", "raydium-clmm", "meteora", "orca", "meteora-damm-v2", "raydium")]
+# "fresh" asks only for pools that are busy or new right now. Every collapse of the first two runs came from the trending lists.
+FRESH = [("trending_5m", "trending_pools?duration=5m&page=", 10), ("trending_1h", "trending_pools?duration=1h&page=", 5),
+         ("new_pools", "new_pools?page=", 10)]
+LISTS = {"broad": BROAD, "fresh": FRESH}
 MAX_TOKENS = 250  # two quotes per token have to finish within 12 minutes of T
 MAX_POOLS = 8
 QUOTE_USD = 100
@@ -55,11 +60,16 @@ def get_json(url, waits=(0, 15, 30, 60)):
     return None
 
 
-def candidates():
+def frozen_before():
+    """Mints of every earlier run, whether it is still in the cache or already committed as evidence."""
+    cached = {t["mint"] for run in CACHE.glob("runs/*/snapshot.json") for t in json.loads(run.read_bytes())["tokens"]}
+    return cached | {json.loads(line)["mint"] for run in EVIDENCE.glob("*/tokens.jsonl") for line in run.read_text().splitlines()}
+
+
+def candidates(lists="broad"):
     """Tokens from public pool lists. First list wins, and a token frozen in an earlier run is skipped."""
-    picked = {}
-    frozen = {t["mint"] for run in CACHE.glob("runs/*/snapshot.json") for t in json.loads(run.read_bytes())["tokens"]}
-    for stratum, path, pages in LISTS:
+    picked, frozen = {}, frozen_before()
+    for stratum, path, pages in LISTS[lists]:
         for page in range(1, pages + 1):
             time.sleep(2.5)
             rows = (get_json(f"{GECKO}/{path}{page}") or {}).get("data", [])
@@ -87,7 +97,7 @@ def candidates():
     with ThreadPoolExecutor(4) as pool:
         tokens = list(pool.map(pairs, list(picked.values())[:MAX_TOKENS]))
     CACHE.mkdir(exist_ok=True)
-    (CACHE / "candidates.json").write_bytes(canonical({"listed_at": iso(time.time()), "tokens": tokens}))
+    (CACHE / "candidates.json").write_bytes(canonical({"listed_at": iso(time.time()), "lists": lists, "tokens": tokens}))
     print(len(tokens), "candidates")
 
 
@@ -229,7 +239,7 @@ def freeze():
     (folder / "t0-manifest.json").write_bytes(canonical(manifest))
     (folder / "snapshot.json").write_bytes(canonical({
         "run_id": run_id, "T": at, "C": sealed, "slot_T": slot, "slot_C": seal_slot, "sol_usd_T": sol,
-        "candidates_listed_at": source["listed_at"], "candidates": listed, "without_supported_pool": without_pool,
+        "candidates_listed_at": source["listed_at"], "candidate_lists": source["lists"], "candidates": listed, "without_supported_pool": without_pool,
         "tokens": tokens, "rpc": dict(client.stats)}))
     print("sealed", run_id, "C-T", sealed - at, "s", len(chunks), "chunks", manifest["merkle_root"])
     if sealed - at > MAX_SEAL_SECONDS:
@@ -237,4 +247,4 @@ def freeze():
 
 
 if __name__ == "__main__":
-    {"candidates": candidates, "freeze": freeze}[sys.argv[1]]()
+    {"candidates": candidates, "freeze": freeze}[sys.argv[1]](*sys.argv[2:])

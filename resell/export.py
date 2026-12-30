@@ -77,7 +77,7 @@ def main(run_id):
     rpc = {stage: refusals(json.loads((source / f"rpc-{stage}.json").read_bytes())) for stage in ("pre", "outcome")}
     rpc["freeze"] = refusals(frozen["rpc"])
     (target / "run.json").write_bytes(canonical({
-        **{k: frozen[k] for k in ("run_id", "T", "C", "slot_T", "slot_C", "sol_usd_T", "candidates_listed_at", "candidates", "without_supported_pool")},
+        **{k: frozen[k] for k in ("run_id", "T", "C", "slot_T", "slot_C", "sol_usd_T", "candidates_listed_at", "candidate_lists", "candidates", "without_supported_pool")},
         "slot_C60": json.loads((source / "state-C60.json").read_bytes())["slot"], "rpc": rpc}))
     print(len(tokens), "tokens", len(transactions), "transactions", sum(p.stat().st_size for p in target.rglob("*") if p.is_file()), "bytes")
 

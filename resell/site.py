@@ -4,7 +4,7 @@ import shutil
 
 from resell import labels
 from resell.arweave import prepare
-from resell.bench import BENCH, EVIDENCE, ROOT, load_run
+from resell.bench import ANSWERS, BENCH, EVIDENCE, ROOT, load_answers, load_run
 from resell.seal import canonical
 
 SITE = ROOT / "static" / "resell"
@@ -33,7 +33,7 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
-    runs = []
+    runs, (_, answers) = [], load_answers(ANSWERS)
     for folder in sorted(p for p in EVIDENCE.iterdir() if p.is_dir()):
         manifest, run, tokens = load_run(folder)
         target = SITE / "runs" / manifest["run_id"]
@@ -42,7 +42,8 @@ def main():
         for name, body in items:
             (target / name).parent.mkdir(exist_ok=True)
             (target / name).write_bytes(body)
-        (target / "tokens.json").write_bytes(canonical([display(t, run["sol_usd_T"]) for t in tokens]))
+        (target / "tokens.json").write_bytes(canonical([
+            {**display(t, run["sol_usd_T"]), "model_answers": answers.get((manifest["run_id"], t["mint"]), [])} for t in tokens]))
         runs.append({"run_id": manifest["run_id"], "tokens": len(tokens), "sealed_at": manifest["window_utc"]["C"]})
     (SITE / "index.json").write_bytes(canonical({"runs": runs}))
     for name in ("results.json", "failures.jsonl"):

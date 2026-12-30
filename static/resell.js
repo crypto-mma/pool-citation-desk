@@ -254,9 +254,10 @@ function showSealed() {
     const before = JSON.parse(`"${decode(state.chunks[at].subarray(start, offset)).split('"prompt":"')[1]}"`).length;
     prompt.replaceChildren(row.prompt.slice(0, before), el("mark", { text: row.prompt[before] }), row.prompt.slice(before + 1));
   }
-  $("answer").textContent = row.model_answers.length
-    ? row.model_answers.map((answer) => answer.text).join("\n\n")
-    : "Pending. No model has been run on this token yet. The Nosana GPU job comes next, and its answer will be sealed here word for word.";
+  const answers = [...row.model_answers, ...(state.tokens.find((item) => item.mint === mint)?.model_answers || [])];
+  $("answer").textContent = answers.length
+    ? answers.map((answer) => `${answer.model_id}\n${answer.text}`).join("\n\n")
+    : "Pending. No model has been run on this token yet. The Nosana GPU job comes next, and its answers will be shown here word for word.";
 }
 
 function transactions(window_) {
@@ -328,7 +329,8 @@ function cohortTable(key, cohort) {
   const head = ["Rule", "Traps caught", "Healthy refused", "Balanced accuracy", "MCC"];
   const table = el("table", { class: "c-table" }, el("thead", {}, el("tr", {}, ...head.map((text) => el("th", { text })))));
   const body = el("tbody");
-  for (const name of RULES) {
+  const names = Object.keys(cohort.baselines);
+  for (const name of [...RULES.filter((rule) => names.includes(rule)), ...names.filter((rule) => !RULES.includes(rule))]) {
     const row = cohort.baselines[name];
     body.append(el("tr", {}, el("td", { class: "k-main k-wrap" }, el("span", { class: "strong", text: name }),
       el("span", { class: "ci", text: ` ${row.rule}${row.trap_catch_rate ? "" : ". Pending the Nosana GPU job"}` })),
@@ -357,16 +359,33 @@ function splitTable(split) {
   const head = ["Group", "Tokens", "SOL or dollars in pools at T", "Refused by the liquidity rule"];
   return el("section", { class: "r-cohort", id: "split" }, el("h3", { text: "Already empty at T, or emptied later" }),
     el("p", { text: `${split.healthy_before_T_and_trapped_after_C} tokens sold in the hour before T and were trapped after C. Only those whose pools still held money at T count as Cohort B. ` +
-      "We added this condition after seeing the first results. The liquidity rule reads the same reserves, so it has little left to catch in Cohort B." }),
+      "We added this condition after seeing the first two runs, and kept it unchanged for the later ones. The liquidity rule reads the same reserves, so it has little left to catch in Cohort B." }),
     el("div", { class: "tablewrap" }, el("table", { class: "c-table" }, el("thead", {}, el("tr", {}, ...head.map((text) => el("th", { text })))),
       el("tbody", {}, ...Object.entries(split.groups).map(row)))));
+}
+
+/* Every capture alone. Each token is counted in the first run that saw it. */
+function runTable(runs) {
+  const columns = [["Cohort A", "A_static_trap_at_T"], ["Cohort B", "B_prospective_collapse"], ["Drained before T", "drained_before_T"], ["Healthy", "shared_healthy"]];
+  const head = ["Run, T in UTC", "T to C", "Tokens", ...columns.map(([name]) => name), "Unknown after C"];
+  const row = (run) => el("tr", {},
+    el("td", { class: "k-main k-wrap" }, el("span", { class: "strong", text: run.window_utc.T.slice(0, 16).replace("T", " ") }),
+      el("span", { class: "ci", text: ` outcome ${run.window_utc.outcome[0].slice(11, 16)} to ${run.window_utc.outcome[1].slice(11, 16)}, ${run.candidate_lists} list` })),
+    el("td", { class: "k-full", "data-k": "T to C", text: `${run.seconds_from_T_to_C} s` }),
+    el("td", { class: "k-full", "data-k": "Tokens", text: String(run.tokens) }),
+    ...columns.map(([name, key]) => el("td", { class: "k-full", "data-k": name, text: String(run.cohort_counts[key]) })),
+    rateCell("Unknown after C", run.unknown_rate));
+  return el("section", { class: "r-cohort", id: "perRun" }, el("h3", { text: "Each run alone" }),
+    el("p", { text: "The broad list starts with the highest 24 hour volume. The fresh list holds only trending and new pools, so the groups are not the same size in each run. " +
+      "The last column is the share of tokens healthy before T whose next hour stayed unknown." }),
+    el("div", { class: "tablewrap" }, el("table", { class: "c-table" }, el("thead", {}, el("tr", {}, ...head.map((text) => el("th", { text })))), el("tbody", {}, ...runs.map(row)))));
 }
 
 function showResults(results) {
   const gate = results.day1_gate;
   const wait = Math.max(...results.runs.map((run) => run.seconds_from_T_to_C));
-  $("runline").textContent = `Measured ${results.measured_window_utc.start.replace("T", " ").slice(0, 16)} to ${results.measured_window_utc.end.slice(11, 16)} UTC. ` +
-    `${results.runs.reduce((sum, r) => sum + r.tokens, 0)} tokens, inputs hashed within ${Math.ceil(wait / 60)} minutes of T. No model has been run yet.`;
+  $("runline").textContent = `Measured ${results.measured_window_utc.start.replace("T", " ").slice(0, 16)} to ${results.measured_window_utc.end.replace("T", " ").slice(0, 16)} UTC in ${results.runs.length} runs. ` +
+    `${results.runs.reduce((sum, r) => sum + r.tokens, 0)} tokens, inputs hashed within ${Math.ceil(wait / 60)} minutes of T.${results.model.answers_scored ? "" : " No model has been run yet."}`;
   const counts = results.cohort_counts;
   const facts = [[counts.A_static_trap_at_T, "trapped in the hour before we looked, and still trapped after"], [counts.B_prospective_collapse, "had money in the pool when we looked, and collapsed after"],
     [counts.drained_before_T, "sold earlier in that hour, but the pool was already empty when we looked"],
@@ -375,7 +394,7 @@ function showResults(results) {
   const live = gate.candidates_by_reserves_at_T.live_at_T.unknown_rate;
   $("gate").textContent = !gate.unknown_rate.denominator ? "Label check: no token was healthy before T." : `Label check: ${gate.result}. ${gate.unknown_rate.numerator} of ${gate.unknown_rate.denominator} tokens that were healthy before T ended the hour as unknown ` +
     `(${percent(gate.unknown_rate.value)}, 95% CI ${percent(gate.unknown_rate.ci95[0])} to ${percent(gate.unknown_rate.ci95[1])}). The limit is 30%. Without the pools already empty at T it is ${live.numerator} of ${live.denominator}.`;
-  $("tables").replaceChildren(...Object.entries(results.cohorts).map(([key, cohort]) => cohortTable(key, cohort)), splitTable(results.healthy_then_trapped));
+  $("tables").replaceChildren(...Object.entries(results.cohorts).map(([key, cohort]) => cohortTable(key, cohort)), splitTable(results.healthy_then_trapped), runTable(results.per_run));
   $("resultsNote").textContent = `Healthy tokens are the same ${results.cohort_counts.shared_healthy} in both tables, so the refusal rates are one result shown twice. ` +
     `Trapped before T and healthy later: ${results.cohort_counts.recovered}. Counted as healthy because people sold early in the hour, although the deepest pool was drained by C+60m: ${results.healthy_but_drained_by_C60.length}.`;
 }

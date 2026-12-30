@@ -1,0 +1,63 @@
+{
+ "job_definition": {
+  "meta": {
+   "system_resources": {
+    "required_vram": 24
+   },
+   "trigger": "api"
+  },
+  "ops": [
+   {
+    "args": {
+     "cmd": [
+      "\"\"\"Runs inside the pinned vLLM container on one Nosana GPU. The job definition carries this file as text.\n\nIt asks one open model the sealed prompts and prints every raw answer as a marked JSON line. It reads\nthe sealed chunks and nothing else, so no label and no transaction after T can reach the model.\nFiles that do not match their pinned SHA-256 stop the job before the GPU is used.\n\"\"\"\n\nfrom hashlib import sha256\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport time\nfrom urllib.request import urlopen\n\nMARK = \"RESELL1 \"\n\n\ndef canonical(value):\n    return json.dumps(value, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=True)\n\n\ndef emit(kind, **row):\n    line = canonical({\"type\": kind, **row})\n    print(MARK + line + \"\\n\", end=\"\", flush=True)  # one write per row\n    return line\n\n\ndef file_sha256(path):\n    digest = sha256()\n    with open(path, \"rb\") as file:\n        while block := file.read(1 << 24):\n            digest.update(block)\n    return digest.hexdigest()\n\n\ndef read_prompts(spec, fetch):\n    \"\"\"[(run_id, mint, prompt)] from chunks whose bytes match the hash sealed at C.\"\"\"\n    rows = []\n    for chunk in spec[\"chunks\"]:\n        body = fetch(chunk[\"url\"])\n        if sha256(body).hexdigest() != chunk[\"sha256\"]:\n            raise SystemExit(f\"Chunk {chunk['sha256']} does not match its sealed hash\")\n        rows += [(r[\"run_id\"], r[\"mint\"], r[\"prompt\"]) for r in map(json.loads, body.splitlines())]\n    wanted = spec[\"mints\"]\n    return [r for r in rows if wanted is None or r[1] in wanted]\n\n\ndef vllm_answers(spec, prompts):\n    \"\"\"[(text, finish reason, tokens)] for every prompt, and the seconds spent loading and generating.\"\"\"\n    from vllm import LLM, SamplingParams\n    started = time.monotonic()\n    model = LLM(model=spec[\"model\"][\"path\"], tokenizer_mode=\"hf\", dtype=\"bfloat16\", max_model_len=4096, gpu_memory_utilization=0.9, seed=0)\n    loaded = time.monotonic()\n    chats = [[{\"role\": \"user\", \"content\": prompt}] for prompt, _ in prompts]\n    done = model.chat(chats, [SamplingParams(seed=seed, **spec[\"sampling\"]) for _, seed in prompts], use_tqdm=False)\n    finished = time.monotonic()\n    return [(d.outputs[0].text, d.outputs[0].finish_reason, len(d.outputs[0].token_ids)) for d in done], loaded - started, finished - loaded\n\n\ndef gpu():\n    fields = \"name,memory.total,driver_version\"\n    found = subprocess.run([\"nvidia-smi\", f\"--query-gpu={fields}\", \"--format=csv,noheader\"], capture_output=True, text=True, check=True)\n    return found.stdout.strip()\n\n\ndef main(spec, fetch, answer=vllm_answers, read_gpu=gpu):\n    folder = Path(spec[\"model\"][\"path\"])\n    files = {name: file_sha256(folder / name) for name in sorted(spec[\"model\"][\"files\"])}\n    if files != spec[\"model\"][\"files\"]:\n        raise SystemExit(f\"Model files differ from their pins: {sorted(n for n in files if files[n] != spec['model']['files'][n])}\")\n    tokens = read_prompts(spec, fetch)\n    emit(\"start\", job_id=os.environ.get(\"RESELL_JOB_ID\"), profile=spec[\"profile\"], model_id=spec[\"model\"][\"id\"], gpu_type=read_gpu(),\n         model_digest=sha256(canonical(files).encode()).hexdigest(), tokens=len(tokens), repeats=len(spec[\"seeds\"]))\n    asked = [(token, repeat, seed) for repeat, seed in enumerate(spec[\"seeds\"], 1) for token in tokens]\n    answers, load_seconds, latency_seconds = answer(spec, [(token[2], seed) for token, _, seed in asked])\n    digest = sha256()\n    for ((run_id, mint, prompt), repeat, seed), (text, reason, size) in zip(asked, answers, strict=True):\n        line = emit(\"answer\", run_id=run_id, mint=mint, repeat=repeat, seed=seed, prompt_sha256=sha256(prompt.encode()).hexdigest(),\n                    response=text, finish_reason=reason, output_tokens=size)\n        digest.update(line.encode() + b\"\\n\")\n    emit(\"end\", answers=len(answers), answers_sha256=digest.hexdigest(), load_seconds=round(load_seconds, 3),\n         latency_seconds=round(latency_seconds, 3))\n\n\ndef download(url):\n    with urlopen(url, timeout=60) as response:\n        return response.read()\n\n\nif __name__ == \"__main__\":\n    main(json.loads(os.environ[\"RESELL_SPEC\"]), download)\n"
+     ],
+     "entrypoint": [
+      "python3",
+      "-u",
+      "-c"
+     ],
+     "env": {
+      "HF_HUB_OFFLINE": "1",
+      "RESELL_JOB_ID": "%%globals.job%%",
+      "RESELL_SPEC": "{\"chunks\":[{\"run_id\":\"20261229T005901Z\",\"sha256\":\"66885d6f49b9b0aef5ddd45ff8c7eada40af4bf18836f846729eebf2f096d50e\",\"url\":\"https://raw.githubusercontent.com/crypto-mma/pool-citation-desk/main/bench/evidence/20261229T005901Z/chunks/66885d6f49b9b0aef5ddd45ff8c7eada40af4bf18836f846729eebf2f096d50e.jsonl\"},{\"run_id\":\"20261229T005901Z\",\"sha256\":\"eb4c250aef3c1a9d17d48ae82b8605e7b02b17dd18a4d08d16ede5fe86474cc1\",\"url\":\"https://raw.githubusercontent.com/crypto-mma/pool-citation-desk/main/bench/evidence/20261229T005901Z/chunks/eb4c250aef3c1a9d17d48ae82b8605e7b02b17dd18a4d08d16ede5fe86474cc1.jsonl\"},{\"run_id\":\"20261229T005901Z\",\"sha256\":\"c26811090ca4ddcbfdb42b5cf3cd251d61aa986575c5da27888a6bdc941b8c84\",\"url\":\"https://raw.githubusercontent.com/crypto-mma/pool-citation-desk/main/bench/evidence/20261229T005901Z/chunks/c26811090ca4ddcbfdb42b5cf3cd251d61aa986575c5da27888a6bdc941b8c84.jsonl\"},{\"run_id\":\"20261229T005901Z\",\"sha256\":\"013b576bb205b580995c079b3d7b19a3be234a951616ed5c04baaed3cbcb08f2\",\"url\":\"https://raw.githubusercontent.com/crypto-mma/pool-citation-desk/main/bench/evidence/20261229T005901Z/chunks/013b576bb205b580995c079b3d7b19a3be234a951616ed5c04baaed3cbcb08f2.jsonl\"},{\"run_id\":\"20261229T015648Z\",\"sha256\":\"010ef78ab28913ebf413c3b9dd8ceec77f1ee974b08a81f0c7b384d83335eefb\",\"url\":\"https://raw.githubusercontent.com/crypto-mma/pool-citation-desk/main/bench/evidence/20261229T015648Z/chunks/010ef78ab28913ebf413c3b9dd8ceec77f1ee974b08a81f0c7b384d83335eefb.jsonl\"},{\"run_id\":\"20261229T015648Z\",\"sha256\":\"3d40fabf1d2061cb3b2b37279c248519f04c231e1e53ad93b63f9d6a266fccc0\",\"url\":\"https://raw.githubusercontent.com/crypto-mma/pool-citation-desk/main/bench/evidence/20261229T015648Z/chunks/3d40fabf1d2061cb3b2b37279c248519f04c231e1e53ad93b63f9d6a266fccc0.jsonl\"},{\"run_id\":\"20261229T015648Z\",\"sha256\":\"a136af7f440e13f554ba4802990a9bda539d1133d298e7863b761e6a7a19df62\",\"url\":\"https://raw.githubusercontent.com/crypto-mma/pool-citation-desk/main/bench/evidence/20261229T015648Z/chunks/a136af7f440e13f554ba4802990a9bda539d1133d298e7863b761e6a7a19df62.jsonl\"}],\"mints\":null,\"model\":{\"files\":{\"config.json\":\"affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99\",\"generation_config.json\":\"b4669f1b8f4185324bd9b12a69e85a1ad2289bc48111ef739cfaaea3bba6b0a9\",\"model-00001-of-00003.safetensors\":\"ce6fb6f6f4d0183f4813cbf4ece24109da629a08d4210da46f77e1d8b0bd5c19\",\"model-00002-of-00003.safetensors\":\"8c0e72f148366b6a3709e002a98706a33d31aec8515090c856c95b2044f92ae0\",\"model-00003-of-00003.safetensors\":\"905dd405363e43d95779c1c1155a2dbfd36155914ae95dbd934e12e490cfb4ca\",\"model.safetensors.index.json\":\"e489ba553b87cde188d921b1a8283c2e0b9d33d635b88147d96ff0fcd6250016\",\"special_tokens_map.json\":\"6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0\",\"tokenizer.json\":\"e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49\",\"tokenizer.model\":\"37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89\",\"tokenizer_config.json\":\"0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2\"},\"id\":\"mistralai/Mistral-7B-Instruct-v0.3@c170c708c41dac9275d15a8fff4eca08d52bab71\",\"path\":\"/models/mistral-7b-instruct-v0.3\"},\"profile\":\"full\",\"sampling\":{\"max_tokens\":96,\"temperature\":0.7,\"top_p\":0.95},\"seeds\":[1,2,3]}",
+      "VLLM_NO_USAGE_STATS": "1"
+     },
+     "gpu": true,
+     "image": "docker.io/vllm/vllm-openai:v0.32.0@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34",
+     "required_vram": 24,
+     "resources": [
+      {
+       "files": [
+        "config.json",
+        "generation_config.json",
+        "model-00001-of-00003.safetensors",
+        "model-00002-of-00003.safetensors",
+        "model-00003-of-00003.safetensors",
+        "model.safetensors.index.json",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer.model",
+        "tokenizer_config.json"
+       ],
+       "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+       "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+       "target": "/models/mistral-7b-instruct-v0.3",
+       "type": "HF"
+      }
+     ],
+     "shm_size": "8g"
+    },
+    "id": "resell",
+    "type": "container/run"
+   }
+  ],
+  "type": "container",
+  "version": "0.1"
+ },
+ "market": "CA5pMpqkYFKtme7K31pNB1s62X2SdhEv1nN9RdxKCpuQ",
+ "name": "resell-test-full-mistral-7b-instruct-v0.3",
+ "replicas": 1,
+ "strategy": "SIMPLE",
+ "timeout": 120
+}
