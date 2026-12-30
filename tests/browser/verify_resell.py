@@ -79,6 +79,48 @@ def cohort_check(page):
     return {n: counts[n] for n in names}
 
 
+def race_check(page):
+    """Two runs picked in a row, and the first one's files arrive last. The newer choice has to stay on the page."""
+    slow, fast = page.locator("#run option").evaluate_all("o => o.map(x => x.value)")[-2:]
+    chunks = len(page.request.get(urljoin(URL, f"resell/runs/{slow}/t0-manifest.json")).json()["chunk_sha256s"])
+    shown = "[state.manifest.run_id, document.querySelector('#run').value, document.querySelector('#badge').textContent, document.querySelector('#sealDetail').textContent]"
+    held, arrived, released = [], [], False
+
+    def hold(route):
+        if released:
+            route.continue_()
+        else:
+            held.append(route)
+
+    page.route(f"**/resell/runs/{slow}/**", hold)
+    page.on("requestfinished", lambda r: arrived.append(r.url) if f"/{slow}/chunks/" in r.url else None)
+    pick_slow = {"menu": lambda: page.select_option("#run", slow),
+                 "log": lambda: page.locator("#log tbody tr").filter(has=page.locator(f'button[data-run="{slow}"]')).first.locator("button").click()}
+    page.click("#logMore")
+    for name, pick in pick_slow.items():
+        released = False
+        held.clear()
+        arrived.clear()
+        pick()
+        while len(held) < 2:  # manifest and tokens of the slow run are waiting
+            page.wait_for_timeout(20)
+        page.select_option("#run", fast)
+        page.wait_for_function("id => state.manifest.run_id === id", arg=fast)
+        wait_state(page, "pass")
+        before = page.evaluate(shown)
+        assert before[:3] == [fast, fast, "PASS"], (name, before)
+        released = True
+        for route in held:
+            route.continue_()
+        while len(arrived) < chunks:
+            page.wait_for_timeout(20)
+        page.wait_for_timeout(500)
+        after = page.evaluate(shown)
+        assert after == before, f"{name}: the late run {slow} replaced {fast}: {after}"
+    page.unroute(f"**/resell/runs/{slow}/**")
+    return {"late_run": slow, "kept_run": fast, "ways": list(pick_slow)}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     report = {}
@@ -126,6 +168,8 @@ def main():
             assert overflow == 0 and not any(problems.values()), (overflow, wide, problems)
             report[width] = {"cohorts": cohorts, "tamper": steps, "marked": marked, "log_rows": rows, "missed_traps": missed, "overflow_px": overflow,
                              "past_right_edge": wide, "solscan_tx_links": hrefs, "runs_checked": len(runs), **{k: len(v) for k, v in problems.items()}}
+            report[width]["late_run"] = race_check(page)
+            assert not any(problems.values()), problems
             report[width]["gateway"] = gateway_check(page)
             page.close()
         browser.close()

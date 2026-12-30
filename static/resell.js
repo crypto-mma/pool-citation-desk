@@ -81,6 +81,7 @@ async function verify(manifest, chunks) {
 async function showSeal() {
   const { manifest, chunks, tamper } = state;
   const result = await verify(manifest, chunks);
+  if (state.manifest !== manifest || state.tamper !== tamper) return; // another run or byte change came in while hashing
   $("seal").dataset.state = result.pass ? "pass" : "fail";
   $("badge").textContent = result.pass ? "PASS" : "FAIL";
   $("sealDetail").textContent = result.pass
@@ -166,12 +167,20 @@ async function listRuns() {
   $("run").replaceChildren(...index.runs.map((run) => el("option", { value: run.run_id, text: `${run.sealed_at.slice(0, 16).replace("T", " ")} UTC · ${run.tokens} tokens` })));
 }
 
+/* Files can arrive in any order. Only the load that was started last may change the page. */
+let lastLoad = 0;
+
 async function loadLocal() {
-  if (!$("run").value) await listRuns();
-  const base = `${SITE}runs/${$("run").value}/`;
-  const [manifest, tokens] = await Promise.all([getJson(`${base}t0-manifest.json`), getJson(`${base}tokens.json`)]);
-  const chunks = await Promise.all(manifest.chunk_sha256s.map((digest) => getBytes(`${base}chunks/${digest}.jsonl`)));
-  await open(manifest, chunks, tokens);
+  const load = ++lastLoad;
+  try {
+    if (!$("run").value) await listRuns();
+    const base = `${SITE}runs/${$("run").value}/`;
+    const [manifest, tokens] = await Promise.all([getJson(`${base}t0-manifest.json`), getJson(`${base}tokens.json`)]);
+    const chunks = await Promise.all(manifest.chunk_sha256s.map((digest) => getBytes(`${base}chunks/${digest}.jsonl`)));
+    if (load === lastLoad) await open(manifest, chunks, tokens);
+  } catch (error) {
+    if (load === lastLoad) throw error;
+  }
 }
 
 async function loadArweave(event) {
@@ -185,11 +194,16 @@ async function loadArweave(event) {
     return;
   }
   note.textContent = "Loading from Arweave…";
+  const load = ++lastLoad;
   try {
     const gateway = $("gateway").value;
     const manifest = JSON.parse(decode(await fromGateways(gateway, id)));
     if (!Array.isArray(manifest.chunk_tx_ids) || !manifest.chunk_tx_ids.every(Boolean)) throw new Error("That file is not a T0 manifest with uploaded chunks.");
     const chunks = await Promise.all(manifest.chunk_tx_ids.map((tx) => fromGateways(gateway, tx)));
+    if (load !== lastLoad) {
+      note.textContent = "Not shown, because another run was chosen while it loaded.";
+      return;
+    }
     const known = manifest.run_id === state.manifest?.run_id ? state.tokens : [];
     await open(manifest, chunks, known);
     note.textContent = `Run ${manifest.run_id} loaded from Arweave.`;
@@ -408,11 +422,12 @@ function showLog() {
   const head = el("thead", {}, el("tr", {}, ...["Token", "Error", "Rule said", "Cohort", "Proof on Solana"].map((text) => el("th", { text }))));
   const body = el("tbody");
   for (const row of rows.slice(0, state.shown)) {
-    const open_ = el("button", { type: "button", class: "textbtn", text: row.symbol || short(row.mint, 4) });
+    const open_ = el("button", { type: "button", class: "textbtn", "data-run": row.run_id, text: row.symbol || short(row.mint, 4) });
     open_.addEventListener("click", async () => {
-      if (state.manifest?.run_id !== row.run_id) {
+      if (state.manifest?.run_id !== row.run_id || $("run").value !== row.run_id) {
         $("run").value = row.run_id;
         await loadLocal();
+        if (state.manifest?.run_id !== row.run_id) return; // a newer choice won
       }
       $("cohort").value = "";
       fillTokens();
