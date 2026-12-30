@@ -177,8 +177,8 @@ def gate(tokens, truth):
     parts = {}
     for name, live in (("live_at_T", True), (DRAINED, False)):
         part = Counter(truth[t["mint"]]["outcome"]["label"] for t in candidates if truth[t["mint"]]["live_at_T"] == live)
-        parts[name] = {"candidates": part.total(), "outcomes": {k: part[k] for k in ("healthy", "trapped", "unknown")},
-                       "unknown_rate": stats.rate(part["unknown"], part.total())}
+        parts[name] = {"candidates": sum(part.values()), "outcomes": {k: part[k] for k in ("healthy", "trapped", "unknown")},
+                       "unknown_rate": stats.rate(part["unknown"], sum(part.values()))}
     either = sum("unknown" in (truth[t["mint"]]["pre"]["label"], truth[t["mint"]]["outcome"]["label"]) for t in tokens)
     return {"rule": f"unknown outcomes among Cohort B candidates stay below {GATE_LIMIT:.0%}, with at least {GATE_MINIMUM} candidates",
             "candidate_definition": "3 or more independent wallets made qualifying sells in [T-60m, T]",
