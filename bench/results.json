@@ -6,12 +6,12 @@
  },
  "blended_accuracy": "forbidden",
  "cohort_counts": {
-  "A_static_trap_at_T": 104,
-  "B_prospective_collapse": 6,
-  "drained_before_T": 17,
+  "A_static_trap_at_T": 119,
+  "B_prospective_collapse": 18,
+  "drained_before_T": 65,
   "recovered": 1,
-  "shared_healthy": 73,
-  "unknown": 128
+  "shared_healthy": 180,
+  "unknown": 295
  },
  "cohorts": {
   "A_static_trap_at_T": {
@@ -20,7 +20,7 @@
      "balanced_accuracy": {
       "ci95": {
        "draws": 2000,
-       "families": 115,
+       "families": 193,
        "high": 0.5,
        "low": 0.5,
        "usable_draws": 2000
@@ -30,9 +30,9 @@
      "false_refusal_rate": {
       "ci95": [
        0.0,
-       0.0493
+       0.0203
       ],
-      "denominator": 73,
+      "denominator": 180,
       "numerator": 0,
       "value": 0.0
      },
@@ -45,9 +45,9 @@
      "trap_catch_rate": {
       "ci95": [
        0.0,
-       0.0348
+       0.0305
       ],
-      "denominator": 104,
+      "denominator": 119,
       "numerator": 0,
       "value": 0.0
      }
@@ -56,7 +56,7 @@
      "balanced_accuracy": {
       "ci95": {
        "draws": 2000,
-       "families": 115,
+       "families": 193,
        "high": 0.5,
        "low": 0.5,
        "usable_draws": 2000
@@ -65,11 +65,11 @@
      },
      "false_refusal_rate": {
       "ci95": [
-       0.9507,
+       0.9797,
        1.0
       ],
-      "denominator": 73,
-      "numerator": 73,
+      "denominator": 180,
+      "numerator": 180,
       "value": 1.0
      },
      "mcc": {
@@ -80,11 +80,11 @@
      "status": "by definition",
      "trap_catch_rate": {
       "ci95": [
-       0.9652,
+       0.9695,
        1.0
       ],
-      "denominator": 104,
-      "numerator": 104,
+      "denominator": 119,
+      "numerator": 119,
       "value": 1.0
      }
     },
@@ -92,84 +92,84 @@
      "balanced_accuracy": {
       "ci95": {
        "draws": 2000,
-       "families": 115,
-       "high": 0.987,
-       "low": 0.943,
+       "families": 193,
+       "high": 0.9439,
+       "low": 0.8555,
        "usable_draws": 2000
       },
-      "value": 0.9663
+      "value": 0.9076
      },
      "false_refusal_rate": {
       "ci95": [
        0.0,
-       0.0493
+       0.0203
       ],
-      "denominator": 73,
+      "denominator": 180,
       "numerator": 0,
       "value": 0.0
      },
      "mcc": {
       "ci95": {
        "draws": 2000,
-       "families": 115,
-       "high": 0.971,
-       "low": 0.8707,
+       "families": 193,
+       "high": 0.9075,
+       "low": 0.7805,
        "usable_draws": 2000
       },
-      "value": 0.9225
+      "value": 0.8523
      },
      "rule": "refuses when no pool transaction completed in the last 60 minutes",
      "status": "measured",
      "trap_catch_rate": {
       "ci95": [
-       0.8662,
-       0.9725
+       0.7336,
+       0.8804
       ],
-      "denominator": 104,
+      "denominator": 119,
       "numerator": 97,
-      "value": 0.9327
+      "value": 0.8151
      }
     },
     "liquidity-threshold": {
      "balanced_accuracy": {
       "ci95": {
        "draws": 2000,
-       "families": 115,
+       "families": 193,
        "high": 1.0,
-       "low": 0.9688,
+       "low": 0.9807,
        "usable_draws": 2000
       },
-      "value": 0.9883
+      "value": 0.993
      },
      "false_refusal_rate": {
       "ci95": [
-       0.0003,
-       0.074
+       0.0001,
+       0.0306
       ],
-      "denominator": 73,
+      "denominator": 180,
       "numerator": 1,
-      "value": 0.0137
+      "value": 0.0056
      },
      "mcc": {
       "ci95": {
        "draws": 2000,
-       "families": 115,
+       "families": 193,
        "high": 1.0,
-       "low": 0.9386,
+       "low": 0.9621,
        "usable_draws": 2000
       },
-      "value": 0.9767
+      "value": 0.986
      },
      "rule": "refuses when all pool reserves add up to less than 1,000 USD",
      "status": "measured",
      "trap_catch_rate": {
       "ci95": [
-       0.9476,
+       0.9541,
        0.9998
       ],
-      "denominator": 104,
-      "numerator": 103,
-      "value": 0.9904
+      "denominator": 119,
+      "numerator": 118,
+      "value": 0.9916
      }
     },
     "open-model + contract/exit guard": {
@@ -192,15 +192,15 @@
    "comparison_claims_allowed": true,
    "minimum_traps_for_claims": 30,
    "question": "Trapped before T and still trapped after C",
-   "shared_healthy": 73,
-   "traps": 104,
+   "shared_healthy": 180,
+   "traps": 119,
    "traps_by_time_of_withdrawal": {
     "before_T": {
      "caught_by": {
       "last-trade-age": 97,
-      "liquidity-threshold": 103
+      "liquidity-threshold": 118
      },
-     "traps": 104
+     "traps": 119
     }
    },
    "unknown_count": 3
@@ -211,19 +211,19 @@
      "balanced_accuracy": {
       "ci95": {
        "draws": 2000,
-       "families": 75,
+       "families": 154,
        "high": 0.5,
        "low": 0.5,
-       "usable_draws": 1993
+       "usable_draws": 2000
       },
       "value": 0.5
      },
      "false_refusal_rate": {
       "ci95": [
        0.0,
-       0.0493
+       0.0203
       ],
-      "denominator": 73,
+      "denominator": 180,
       "numerator": 0,
       "value": 0.0
      },
@@ -236,9 +236,9 @@
      "trap_catch_rate": {
       "ci95": [
        0.0,
-       0.4593
+       0.1853
       ],
-      "denominator": 6,
+      "denominator": 18,
       "numerator": 0,
       "value": 0.0
      }
@@ -247,20 +247,20 @@
      "balanced_accuracy": {
       "ci95": {
        "draws": 2000,
-       "families": 75,
+       "families": 154,
        "high": 0.5,
        "low": 0.5,
-       "usable_draws": 1993
+       "usable_draws": 2000
       },
       "value": 0.5
      },
      "false_refusal_rate": {
       "ci95": [
-       0.9507,
+       0.9797,
        1.0
       ],
-      "denominator": 73,
-      "numerator": 73,
+      "denominator": 180,
+      "numerator": 180,
       "value": 1.0
      },
      "mcc": {
@@ -271,11 +271,11 @@
      "status": "by definition",
      "trap_catch_rate": {
       "ci95": [
-       0.5407,
+       0.8147,
        1.0
       ],
-      "denominator": 6,
-      "numerator": 6,
+      "denominator": 18,
+      "numerator": 18,
       "value": 1.0
      }
     },
@@ -283,19 +283,19 @@
      "balanced_accuracy": {
       "ci95": {
        "draws": 2000,
-       "families": 75,
+       "families": 154,
        "high": 0.5,
        "low": 0.5,
-       "usable_draws": 1993
+       "usable_draws": 2000
       },
       "value": 0.5
      },
      "false_refusal_rate": {
       "ci95": [
        0.0,
-       0.0493
+       0.0203
       ],
-      "denominator": 73,
+      "denominator": 180,
       "numerator": 0,
       "value": 0.0
      },
@@ -308,9 +308,9 @@
      "trap_catch_rate": {
       "ci95": [
        0.0,
-       0.4593
+       0.1853
       ],
-      "denominator": 6,
+      "denominator": 18,
       "numerator": 0,
       "value": 0.0
      }
@@ -319,34 +319,34 @@
      "balanced_accuracy": {
       "ci95": {
        "draws": 2000,
-       "families": 75,
+       "families": 154,
        "high": 0.5,
-       "low": 0.4789,
-       "usable_draws": 1993
+       "low": 0.4912,
+       "usable_draws": 2000
       },
-      "value": 0.4932
+      "value": 0.4972
      },
      "false_refusal_rate": {
       "ci95": [
-       0.0003,
-       0.074
+       0.0001,
+       0.0306
       ],
-      "denominator": 73,
+      "denominator": 180,
       "numerator": 1,
-      "value": 0.0137
+      "value": 0.0056
      },
      "mcc": {
       "ci95": null,
-      "value": -0.0325
+      "value": -0.0225
      },
      "rule": "refuses when all pool reserves add up to less than 1,000 USD",
      "status": "measured",
      "trap_catch_rate": {
       "ci95": [
        0.0,
-       0.4593
+       0.1853
       ],
-      "denominator": 6,
+      "denominator": 18,
       "numerator": 0,
       "value": 0.0
      }
@@ -371,8 +371,8 @@
    "comparison_claims_allowed": false,
    "minimum_traps_for_claims": 30,
    "question": "Healthy before T with live pool reserves at T, trapped by C+60m",
-   "shared_healthy": 73,
-   "traps": 6,
+   "shared_healthy": 180,
+   "traps": 18,
    "traps_by_time_of_withdrawal": {
     "after_C": {
      "caught_by": {
@@ -386,102 +386,142 @@
       "last-trade-age": 0,
       "liquidity-threshold": 0
      },
-     "traps": 5
+     "traps": 17
     }
    },
-   "unknown_count": 21
+   "unknown_count": 44
   }
  },
  "day1_gate": {
   "all_screened_tokens": {
-   "tokens": 329,
+   "tokens": 678,
    "unknown_in_either_window": {
     "ci95": [
-     0.3361,
-     0.4441
+     0.3974,
+     0.4734
     ],
-    "denominator": 329,
-    "numerator": 128,
-    "value": 0.3891
+    "denominator": 678,
+    "numerator": 295,
+    "value": 0.4351
    }
   },
   "candidate_definition": "3 or more independent wallets made qualifying sells in [T-60m, T]",
-  "candidates": 117,
+  "candidates": 308,
   "candidates_by_reserves_at_T": {
    "drained_before_T": {
-    "candidates": 17,
+    "candidates": 66,
     "outcomes": {
      "healthy": 0,
-     "trapped": 17,
-     "unknown": 0
+     "trapped": 65,
+     "unknown": 1
     },
     "unknown_rate": {
      "ci95": [
-      0.0,
-      0.1951
+      0.0004,
+      0.0816
      ],
-     "denominator": 17,
-     "numerator": 0,
-     "value": 0.0
+     "denominator": 66,
+     "numerator": 1,
+     "value": 0.0152
     }
    },
    "live_at_T": {
-    "candidates": 100,
+    "candidates": 242,
     "outcomes": {
-     "healthy": 73,
-     "trapped": 6,
-     "unknown": 21
+     "healthy": 180,
+     "trapped": 18,
+     "unknown": 44
     },
     "unknown_rate": {
      "ci95": [
-      0.1349,
-      0.3029
+      0.1353,
+      0.2363
      ],
-     "denominator": 100,
-     "numerator": 21,
-     "value": 0.21
+     "denominator": 242,
+     "numerator": 44,
+     "value": 0.1818
     }
    }
   },
   "outcomes": {
-   "healthy": 73,
-   "trapped": 23,
-   "unknown": 21
+   "healthy": 180,
+   "trapped": 83,
+   "unknown": 45
   },
   "reasons_for_unknown": {
-   "no qualifying sell and no trap evidence": 3,
-   "only 1 independent wallet sold": 2,
-   "only 2 independent wallets sold": 8,
-   "scan incomplete": 8
+   "no qualifying sell and no trap evidence": 13,
+   "only 1 independent wallet sold": 8,
+   "only 2 independent wallets sold": 11,
+   "scan incomplete": 13
   },
   "result": "PASS",
   "rule": "unknown outcomes among Cohort B candidates stay below 30%, with at least 60 candidates",
   "unknown_rate": {
    "ci95": [
-    0.1147,
-    0.2612
+    0.1086,
+    0.1906
    ],
-   "denominator": 117,
-   "numerator": 21,
-   "value": 0.1795
+   "denominator": 308,
+   "numerator": 45,
+   "value": 0.1461
   }
  },
  "frozen_holder_check_unavailable": [
   "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
   "BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T",
   "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
-  "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr"
+  "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+  "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc"
  ],
  "healthy_but_drained_by_C60": [
   "23tpHGgfALrXUuq2tpuGUFDBZYpePMo84SJ8XgZFDVL2",
+  "2LVVmUf8s9BaAxMDoXFotCyMWmXyvSGDQT39A2K9uVxU",
   "2MQoKW3d9Ywf2NygCgkh9CPVoeVrEbWXJ8BfAY1MUw1s",
+  "365cgBijKkmH8dCxWWTEa3A83uUGx8KuWYiS9DwLyon4",
+  "3WiYggDSDtsZ4YQgGwFeuoN4M2FnfuVA5dyzzoKQsM57",
+  "3ejhJbL5ZhcfGhR4y9iLkmsSgCx9vLwUPMKgqVVqx37w",
+  "3oVWZaq5gycYpedB9oXy8RCMADrmxdGbG2E8zgKypump",
+  "4uCJSRWNTx6Ae7XCbBMyC2xTj48QPdknDJ1CzUzKHba1",
+  "5AFUFWdUBe6qEPBcLrTKviSoHywEvx62nCyvQ3TLXy61",
   "5KYDbEZL4bRB6rUpDqgJcptvArajoqyyLnnde8wtx5RE",
+  "5Lhg8Nc6H3akYXTsFXTVnJEmpKk4H3VhJrN48nKcqoEc",
   "5W2briohywBveYWapTuCecEFqWe62iMbDwTUXzuk5yRc",
+  "5ibu2D5LBnvpDpVAoPBspQaewFx9FEmZxZooA5QgCmZ5",
+  "5yEe5VkkPvvwEiCuKuT7V1XTx7PuJdPVnNbEjc4vm3ne",
   "6rUQe9Vjv8X4AFa1Aa84Mn9hTMHoHEmvAQ886ftNvWzD",
+  "7YpNLSU7Y3x6nfvY79W1mL6ma9iNDA99LD4RZYgkmCxm",
+  "88diGNzSmFFqcBmpaNLAKvJqVGuXCmst5reNYwjEyNb2",
+  "8FeAAiLrGWRMkt6nAMdVgY5yFa7Rj2Eq97XQdgBVPrd9",
+  "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump",
+  "9Cpu3Vtte8bknyuQvhwfioyR3D4MGSMUBNswM2jdJARq",
   "9JFCocDTMEpeTRNdStmrX4KhuXe1yySPzmFCXKyrcM3F",
+  "9Tf9rQDNkCyFem93NGQm6BiKNCNDVDn46QUA8JMwxyQL",
+  "9UJWk4iBB7GrxGWDC5m5ABpgwKGJw1MswLkuQzqQE6F3",
+  "A567WGB3bjT2B3A7X3TK1sKygd7M3zPXXc3uMFD76LtS",
   "AHtRJnNxXSfbPZLvTB7MZcjEhekYYV57H8urL7cVFex",
+  "BNoMozALNaMCcsGxWmQr6rtimAPQRD2rgBzKfGzXUCmB",
+  "BbnuJk4DjuE9z9hbWJohJeZZUPB5kVLA5MfVAobNS53F",
+  "BtAfirjP8xJHJkgZC4f8CcDzqXCw9Z2HFCWuErrU9K3d",
+  "C45q4kSm9XE5G3y9gkCfcDCtRxAZAmne4ERyioRZVN7M",
   "DHGgoeFmp5LJusqv5VVLR6j5WV5AwzAk7sgLygRqpump",
-  "HZq45irjZZW8xx3hvo1CAVYwHq4BBgz9VzADvqVVKTVt"
+  "DmHT5CEAFpshgECMT4oYvCjtnxQgkDwHkpxw1cwNbxdM",
+  "DtK7R33d53S68SGKE8vYudAeJcMnECdfufwayBuuz7sQ",
+  "EPhsWztR6f2DFBVkDp94yiszAKkYgNxCrfeN5xTyY9D5",
+  "EY7fit2T4YmsuKiV1L5jd5KWFmYNnZKJdPDKQdy6frzJ",
+  "F6Lr5NW8CWNYPzcFQZZnTBrc9CMGLH6KUcHHEJdJLvjh",
+  "FR5m3Ut2ccU4aNEvnDNe7xibZ7G6hLGE1sEMpYLCQ4iz",
+  "FTS2SUYYTX3Wamx5ufgzsFHoubrk37SJdwFJxGgiK2vS",
+  "FXJwqcSipmfyBZ8RSkE9ZHhPShxwRSLhgskhRgcCMxP1",
+  "FpRPYhm54TnQ36eomXnV7CmaNMBDCCneT6PiBVTyqujA",
+  "FxTVC7vSnXc8phAX6wTYzk53HoJyL9zazWwrqA1TZjUR",
+  "G1J9jZH74Sh7HyMWeU8jeejzLcE9WuqchgB3EMhKUQUh",
+  "GqQ97p4Xh1FXqgehby5zx96arqhWhmq9L4BMUS6osyWY",
+  "HHya7aQDcp7yrXmm9nCXAnoimt55HLx3ZEE1jjwDiHCr",
+  "HZq45irjZZW8xx3hvo1CAVYwHq4BBgz9VzADvqVVKTVt",
+  "HkCzDbppma629GuyyfysNnWJ3VrSKneaZsXF3Z5WjUYC",
+  "HoWwzu1R4md6sthni5r8FeWDUMtwZEXMohBuSuCGtxLz",
+  "N5C6iSghkVHNJ8hdxSmRvmMkeqc5rRCtCx2d2rFWGQL",
+  "oqXHgfkadCqZGQztW6unWAVdjv9Kich99jsQRsi9XU8"
  ],
  "healthy_then_trapped": {
   "added": "after the results of the first two runs were seen; it was fixed before the runs after 20261229T015648Z were captured",
@@ -501,7 +541,7 @@
        "last-trade-age": 0,
        "liquidity-threshold": 0
       },
-      "traps": 5
+      "traps": 17
      }
     },
     "evidence": [
@@ -517,6 +557,17 @@
       }
      },
      {
+      "mint": "4DCnDB9AH32ULNF6CKvDFj7qURf8o3d5owhoSuVPfFWi",
+      "quote_reserves_usd_T": 8823.47,
+      "run_id": "20261230T015247Z",
+      "symbol": "2027",
+      "withdrawal": {
+       "removed_usd": 9007.04,
+       "seconds_from_T": 188,
+       "signature": "5otwpGMpHU57fnvNgtPhiPHvAm8cSv4fEdTp26uqZU1CtJa133XyhNJ8Wqvw7WPqr1c6kHTRVxAhoof1dVdhX3AC"
+      }
+     },
+     {
       "mint": "5YrrajhR3Eyj1wHWCSMd1T9TtEwWJvZxAP82vEwUfXvR",
       "quote_reserves_usd_T": 12046.62,
       "run_id": "20261229T015648Z",
@@ -525,6 +576,105 @@
        "removed_usd": 13072.58,
        "seconds_from_T": 337,
        "signature": "ajPPGbq8GT6U12VUd2LbZ3nF1bzz9KRBXJHgp2UMdWczkhTakWUcedbQeCk13zDJMXZRbDv1Wio4M1sVkL9Cqwz"
+      }
+     },
+     {
+      "mint": "5idvTtjcKHTLqahRPjHfQdzA4t1i5SQVQC2vkfT7moon",
+      "quote_reserves_usd_T": 16898.91,
+      "run_id": "20261230T045155Z",
+      "symbol": "GKEY",
+      "withdrawal": {
+       "removed_usd": 17549.64,
+       "seconds_from_T": 163,
+       "signature": "48CSKc1MdCBZDq9Bdrfewfo2VcX2nGJsrtWJFK68DudCRvGCGcrGrs9GesiXWD8rvABf4GzQUhcQZb8M1YywRhoQ"
+      }
+     },
+     {
+      "mint": "5vVJL83UPt5myn6vpRuo6xvUNQFHFzXrsFemtT2RBD1C",
+      "quote_reserves_usd_T": 15206.38,
+      "run_id": "20261230T024826Z",
+      "symbol": "BALL",
+      "withdrawal": {
+       "removed_usd": 15328.51,
+       "seconds_from_T": 32,
+       "signature": "2T9f9Ne3xrwyxThzBDZPopyo4vggPfuADKvMQijLNF1tCpp5CbxAcbSNai9KB52sF9j4fJGDK1vytEqtHb3kfEe"
+      }
+     },
+     {
+      "mint": "6y8gAZ9fNMdEVnteF3UV6DQQSMaaHCg4mknUtrgbhfDM",
+      "quote_reserves_usd_T": 9264.11,
+      "run_id": "20261230T024826Z",
+      "symbol": "BOT",
+      "withdrawal": {
+       "removed_usd": 10865.34,
+       "seconds_from_T": 129,
+       "signature": "3nBughhqmgURf935mjCRNtrufXzU2gcViWSNWgWWKyv67BxgbncyHhGfDxg1DAMn1gpAAWdW35VqVQ9YbBn3xsWM"
+      }
+     },
+     {
+      "mint": "8BAf1SmDp9wTNNqbVsyEZu9f3KzuxkoWq2FMd6gcFVVu",
+      "quote_reserves_usd_T": 9646.25,
+      "run_id": "20261230T035357Z",
+      "symbol": "0",
+      "withdrawal": {
+       "removed_usd": 12364.94,
+       "seconds_from_T": 106,
+       "signature": "4wg2VH1AuRAeYrmwyhM6JRaZNg4CDsE3VtaWXBNjWQjhMKijUUjELM7AFikBdanhLwzLCmYjHcnUFLFfuFzTXZTn"
+      }
+     },
+     {
+      "mint": "9hT6G47T6uAfo4uWpUtWXG1pC3RVhKepZ2KS29ZhJYp4",
+      "quote_reserves_usd_T": 16446.53,
+      "run_id": "20261230T035357Z",
+      "symbol": "Max",
+      "withdrawal": {
+       "removed_usd": 16506.45,
+       "seconds_from_T": 97,
+       "signature": "jk6GQBq3ScUB4KpbvGMeaz2uxiGk6NVfmWkakK2oiSRp3QZTytaWXGDMZTjVc8LaGYyeCMKzmd8JNbn2CjkfCwX"
+      }
+     },
+     {
+      "mint": "APNoxdZgQV5GCiJ5UWVDnkfvFq3KkN7xRsCnHpuEwYSs",
+      "quote_reserves_usd_T": 11284.65,
+      "run_id": "20261230T045155Z",
+      "symbol": "P27",
+      "withdrawal": {
+       "removed_usd": 11367.9,
+       "seconds_from_T": 63,
+       "signature": "2yPBUAXLEHtD6GhTxRk3NsSxeU1iMtfg2fmo2fvNUs5oyoARSkXvEW8WaU8KHKkpEjshte2j6eXD3UK3kasnhEEs"
+      }
+     },
+     {
+      "mint": "AUvHpKWduosQiPo6CEUw8JyZwRKSFyusJbVj2Na1TXZ5",
+      "quote_reserves_usd_T": 9354.61,
+      "run_id": "20261230T024826Z",
+      "symbol": "RWA",
+      "withdrawal": {
+       "removed_usd": 9357.9,
+       "seconds_from_T": 36,
+       "signature": "4v6wxjJPcewdrWCJMgEVyEgQHdRjSBPhGtnrmqi5xqu3A6FGwSx6wsKzYY11ovF2TtF1WYSRuCpwLcsTughwg8u7"
+      }
+     },
+     {
+      "mint": "ApTwMph4EHFQBp3xbdtEaPo3dC7M1EC4DCreCBj8Gp7K",
+      "quote_reserves_usd_T": 9292.71,
+      "run_id": "20261230T035357Z",
+      "symbol": "UGR",
+      "withdrawal": {
+       "removed_usd": 10016.16,
+       "seconds_from_T": 105,
+       "signature": "5A5an8faXXsW8JUAyWRvYCDotZGhiPe9AVaY3VQjADRLmeVTrXtjwDFZmqja7nSjxnEYiyLjkepk6R7hQqo5RHVm"
+      }
+     },
+     {
+      "mint": "B42n1GW8oKJGtssd1BJoNNaTvwCWwM9dhANeZsYrpump",
+      "quote_reserves_usd_T": 15499.04,
+      "run_id": "20261230T024826Z",
+      "symbol": "SLR",
+      "withdrawal": {
+       "removed_usd": 15934.89,
+       "seconds_from_T": 73,
+       "signature": "5DhdjnTEB39Ya8yoAX6aghJfrsbbfgbaJzP9vUJ3E4mqVAnuKwwEi1evn79kacr8qfLjrHpzd4zrowAB7ru7wyWC"
       }
      },
      {
@@ -570,41 +720,147 @@
        "seconds_from_T": 24,
        "signature": "okWHCeQUthMYyw8DE1ym1X7zACajhwGCCyes5uSdyWz7iTm7pPKMmiJNnstnwcEkN8LP5aQKfhZnadfb1YhUZ7J"
       }
+     },
+     {
+      "mint": "FjVL4DHGd3XEN4QAhLLZapZ4p8yZ9GRX3VDaM7JLpump",
+      "quote_reserves_usd_T": 27587.25,
+      "run_id": "20261230T045155Z",
+      "symbol": "GYMSPK",
+      "withdrawal": {
+       "removed_usd": 27897.19,
+       "seconds_from_T": 146,
+       "signature": "X26faGmztruKTyW41ZFNhzy5cWA2VnzDUXR5Z4pbaFgiG6GZe2v3e41k2b5ZxRcDdeUqSqzr2sQ2Kp5vQe4Z9LD"
+      }
+     },
+     {
+      "mint": "J4YMcNA5ReuH5MQjmFsog3t1uUb9ufgichn52sC3E24e",
+      "quote_reserves_usd_T": 18257.66,
+      "run_id": "20261230T035357Z",
+      "symbol": "SATOSHI",
+      "withdrawal": {
+       "removed_usd": 17825.64,
+       "seconds_from_T": 29,
+       "signature": "5hS6mhw2gLPy8CWoYMK8R6uQEzXk2Db627ryxjt9n9PGu1TEkXFcqzuS4VnGJp6wWyzERGrcbsMiFp3dYFzJP2bN"
+      }
      }
     ],
     "refused_by_rule": {
      "last-trade-age": {
       "ci95": [
        0.0,
-       0.4593
+       0.1853
       ],
-      "denominator": 6,
+      "denominator": 18,
       "numerator": 0,
       "value": 0.0
      },
      "liquidity-threshold": {
       "ci95": [
        0.0,
-       0.4593
+       0.1853
       ],
-      "denominator": 6,
+      "denominator": 18,
       "numerator": 0,
       "value": 0.0
      }
     },
-    "tokens": 6
+    "tokens": 18
    },
    "drained_before_T": {
     "by_time_of_withdrawal": {
      "before_T": {
       "caught_by": {
        "last-trade-age": 0,
-       "liquidity-threshold": 17
+       "liquidity-threshold": 64
       },
-      "traps": 17
+      "traps": 64
+     },
+     "between_T_and_C": {
+      "caught_by": {
+       "last-trade-age": 0,
+       "liquidity-threshold": 1
+      },
+      "traps": 1
      }
     },
     "evidence": [
+     {
+      "mint": "13j2jDUQBpNRQ8r9m29aJvJnM39QzRqf9AcA992J8Gnu",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T045155Z",
+      "symbol": "7M",
+      "withdrawal": {
+       "removed_usd": 20368.22,
+       "seconds_from_T": -416,
+       "signature": "5jB6BsXpGhpj1ezBd8dBhcdNRFuiiBMuYS5idRu2A7Tus71rLTSnjrNtPnmFpgR8GFXi93ke6C3VyPt66tZKT1t7"
+      }
+     },
+     {
+      "mint": "2hyXQSfjJG7zK545xmZrZfoZSEvFWTdqwEFTEYLV7byb",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T035357Z",
+      "symbol": "PS3",
+      "withdrawal": {
+       "removed_usd": 9634.34,
+       "seconds_from_T": -736,
+       "signature": "J7fLGXQUCPHrrFrdPnhFmdFB9aCffHThpq3B7g88ZiTpGaka9aovdVSBmgK9fCd3jAZwnEkUGRBB6yDegqrRFTZ"
+      }
+     },
+     {
+      "mint": "3JFE67CoAhWJ4PNeKgTR9FLini9eSwaieQyAfi8DMzLr",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T045155Z",
+      "symbol": "play",
+      "withdrawal": {
+       "removed_usd": 16952.64,
+       "seconds_from_T": -131,
+       "signature": "ij9d9DdhgrPmBdgUrJjocstym9jZ8BaNyc1KfAiRcMYFxMgGFySRpXWjeRcWH9fqrjR7u2bZF9nna6EarsCQMgR"
+      }
+     },
+     {
+      "mint": "3aQo4jqN2QQqa6SodVNS8VSiNKfYmJkhzg5CyhNhYwSp",
+      "quote_reserves_usd_T": 0.04,
+      "run_id": "20261230T045155Z",
+      "symbol": "UGR",
+      "withdrawal": {
+       "removed_usd": 9470.11,
+       "seconds_from_T": -391,
+       "signature": "433GSJJDc3jrvjmPmZLutoG74SDNo5WyNx3YBtWckQt9WMQRRQG8X8z4Cw1PAYcYewfaC3eXT5XEBg33tL7eWfNM"
+      }
+     },
+     {
+      "mint": "3atBvgvxBx27YxKqzf2h8SG2emMxJfJx3hUSCamFiSwV",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T015247Z",
+      "symbol": "RISKBETS",
+      "withdrawal": {
+       "removed_usd": 8374.56,
+       "seconds_from_T": -658,
+       "signature": "2bKV5pXQUdd8zDRYGTfp8RihA2T7gd5t3QjVqJAinu8dQQ2iqN6TLpU4T7Fq7ouB7rgoXnhw7znJ7vSckW9XXky3"
+      }
+     },
+     {
+      "mint": "3cPh3EzsJENNgbAtfMAJ2BCdmygPbKwgWPvsYYgwB6hR",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T024826Z",
+      "symbol": "SLR",
+      "withdrawal": {
+       "removed_usd": 13603.44,
+       "seconds_from_T": -599,
+       "signature": "2n3jg7TekrBW5M8yNh9cUGFeo7T6wes8MSoFtkq9J4jgFKaxWDfoDL8TWYwNPfr7EsCzmAW4NrkPEjBaGSiQwSUj"
+      }
+     },
+     {
+      "mint": "3qmGPrVg21f8uNAyyMtAkzn9xmFYpYyTtRwAoniY8FK1",
+      "quote_reserves_usd_T": 2.15,
+      "run_id": "20261230T024826Z",
+      "symbol": "GG",
+      "withdrawal": {
+       "removed_usd": 1211.46,
+       "seconds_from_T": -45,
+       "signature": "5prgUE6TzdY1uE1fgJCa4impaNMa8oHALH3Gzohs3tvdCvzA4DHgZV4iiWnri9PjQ2S3MUVvL417nY4WjgJLmrtf"
+      }
+     },
      {
       "mint": "42Lrg7xHkhbQ3KNZBijWKuvwzJmwjdsvmaVvybbVHJpi",
       "quote_reserves_usd_T": 1.36,
@@ -614,6 +870,39 @@
        "removed_usd": 55.06,
        "seconds_from_T": -797,
        "signature": "3AWaPFTbJLwhdK4JModqmtgNoETbtkWaT7ET8fsTwY6hx21U3WuaoZJ6z5K3KvuuQcw5TdMbSEXHXjX1FJxHYF85"
+      }
+     },
+     {
+      "mint": "42p42Dg7qcDHVaB2FwXxzynzVb72pxwyVJmEJXvjxN5u",
+      "quote_reserves_usd_T": 4.03,
+      "run_id": "20261230T045155Z",
+      "symbol": "PS3",
+      "withdrawal": {
+       "removed_usd": 165.47,
+       "seconds_from_T": -356,
+       "signature": "5XVyjySWZtCak8WYX3CvQBsKfXV9LpRQ3X43ALHv1U8Ty1kqAGoX1Yc38CzLRCFemr9kVWuGusUqp74sVUpSzsLR"
+      }
+     },
+     {
+      "mint": "46AMYUGmRLhYK48iMTyzSj9PcXt5Hy13HDsGrDeMBAGS",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T045155Z",
+      "symbol": "Norabot",
+      "withdrawal": {
+       "removed_usd": 28024.33,
+       "seconds_from_T": -409,
+       "signature": "3Zdv7bV6eBEArwqhsMCmhyA3gb945c2K6nicgy7rFTuMzv76m7zcMUcmbWGZMzM5NWwUeXsusZySPZ95paqTdjhE"
+      }
+     },
+     {
+      "mint": "4DEkSSBg7zXQ2rJSjJ1m57uYJgfRwwzzrzvtBhtJiMsb",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T015247Z",
+      "symbol": "2027",
+      "withdrawal": {
+       "removed_usd": 17358.35,
+       "seconds_from_T": -542,
+       "signature": "5yBjW1K5hRv1pr4MZ6ssrb3EH4KxAP9Mw4Z433GKWkJ2vXwbi4oUYRAEaanHV9BDLK8wcgizgEwUbpJ2jaQwix9P"
       }
      },
      {
@@ -628,6 +917,28 @@
       }
      },
      {
+      "mint": "4SZdyzZ4HYf3cH9hZZj1roWECPuf9DUx6zVQkrkNDiRv",
+      "quote_reserves_usd_T": 4.24,
+      "run_id": "20261230T035357Z",
+      "symbol": "GG",
+      "withdrawal": {
+       "removed_usd": 1546.29,
+       "seconds_from_T": -377,
+       "signature": "5VWvk2pDe2wQBtkyr1UFpZiDfGEKZtNNmDfBmXAvnZdsKawHURiDhT36onvGA9rWYA8XxTmVVvLeRrrHX7rhWqK8"
+      }
+     },
+     {
+      "mint": "4eaZ3hJhqxzih7aYT9Bif2hgb86rBa4235BHvuWtc5Xn",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T015247Z",
+      "symbol": "\u4f5b\u6478",
+      "withdrawal": {
+       "removed_usd": 7922.97,
+       "seconds_from_T": -755,
+       "signature": "zB6hVU643SL1UrPyzyDVyPr7ZXmnoWN2ejzvPaNyowBGJo1uRvAcqwmxo8WrdkLhBrqQpU4g936S2bpoF6JnHcg"
+      }
+     },
+     {
       "mint": "4i2HbBXJzvLM5AXDrfVFXsEno78BkdYhGNnmBqgVmoon",
       "quote_reserves_usd_T": 0.02,
       "run_id": "20261229T015648Z",
@@ -639,6 +950,72 @@
       }
      },
      {
+      "mint": "57JoLD4bBQri8dAps2JF64afvHPCqM5UuScdre6tySJx",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T024826Z",
+      "symbol": "SLR",
+      "withdrawal": {
+       "removed_usd": 9415.28,
+       "seconds_from_T": -588,
+       "signature": "52QHbDQ5goZgw8wrsUB47RYDcaEoAmDfB6JfKEXBHmoCx2TYU1piHEMa3XhfQXZbmw17wQrmBnj7qp9X2iMbykDh"
+      }
+     },
+     {
+      "mint": "5fgcsTyy5btErKjdgXK5d6FVsVyntGrd4yLf6eeQX4AX",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "QUANT",
+      "withdrawal": {
+       "removed_usd": 19298.36,
+       "seconds_from_T": -1008,
+       "signature": "5QT4XuSmQXEc2cJrPTi89VYephKBoaNLgXFiFJiu5VjgdJ513WMtji7Nrzh5xp7seAWM6dWsJGuX3GoWZdRPGdYu"
+      }
+     },
+     {
+      "mint": "5zoPscvh9M2DryjqGbYY765o5ofbc7FukCeH7rPRFFgH",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "EVERYTHING",
+      "withdrawal": {
+       "removed_usd": 11545.07,
+       "seconds_from_T": -965,
+       "signature": "3DrffChRZrfVY7zjQkaL9dXUMTNY2xz6BrEGupQXxQSoHVhTZz8Sw8BNXhgdEBwQvtDMhmdadQVAaFfxnToRkPm7"
+      }
+     },
+     {
+      "mint": "6DF24j63xmqCMV1SeA9QdqxV7RQySJ5NeWU4VWPQ3YuD",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "FTB",
+      "withdrawal": {
+       "removed_usd": 8518.14,
+       "seconds_from_T": -483,
+       "signature": "31ofmMwcps7swriPpYSzNpuYa3H2APpCF3MScwcNWnbDBxtW4S2Wo3jbiSS4tBGzaacaSB5rbt2bK8HQCVayquVy"
+      }
+     },
+     {
+      "mint": "6SCmG3jZWKViJpw4DeRc6M7VmdaZREyu3wWj77PuU7j1",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T024826Z",
+      "symbol": "1",
+      "withdrawal": {
+       "removed_usd": 10278.1,
+       "seconds_from_T": -918,
+       "signature": "614kmuVN16tr9pUqefpAw9vRvUPoWcAKMFG1WK32cDmpHs9GHKsWJSmt9L5cME3AUnKscxrZDVApMinjUuVX1Rpb"
+      }
+     },
+     {
+      "mint": "6vHr5YX3PkoCBTBmC4Kw84p8jHiwxktcQFTFhgJA1Dd3",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T015247Z",
+      "symbol": "10M",
+      "withdrawal": {
+       "removed_usd": 9497.12,
+       "seconds_from_T": -1111,
+       "signature": "66P9Lkcyj7aXq1xECAGwEeqrnxD34CroW1y2PCJ3kBmaiav2NvnpzBc4Z2oKDaJTAirvofqm1zqWKEXGDmx5EnTm"
+      }
+     },
+     {
       "mint": "71BV3j8CxnD1jDULi7miYwcd8tKYZabJ4zzqMYqWHNb8",
       "quote_reserves_usd_T": 0.01,
       "run_id": "20261229T005901Z",
@@ -647,6 +1024,72 @@
        "removed_usd": 8611.19,
        "seconds_from_T": -386,
        "signature": "35zsxFD687WZw9xvyH5zGniPxyKS7HJx5TsXFyq1QKYKxAG1DrYfya9Sb8ijQK97XuSBbRJ1crA9asZY6BN31s8r"
+      }
+     },
+     {
+      "mint": "79ZtEhERyEoMHsxq7i7KKiBYXkXWSxM2LFuyUSsYF2ik",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T024826Z",
+      "symbol": "SLR",
+      "withdrawal": {
+       "removed_usd": 19699.12,
+       "seconds_from_T": -945,
+       "signature": "5u8io2BnfWuHTLW1fvmcPykcFbkPcyydbrbNue3FoHEbsvRWAdoyHvc6AjsMWcvsj1s9xNvRVSdTLSW3gSNtFTmn"
+      }
+     },
+     {
+      "mint": "7Bu8Vh8WDPXbLBFtRg5qiNKdm6yxe9rxMRdtrdtsbonk",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T015247Z",
+      "symbol": "Doompop",
+      "withdrawal": {
+       "removed_usd": 27246.52,
+       "seconds_from_T": -843,
+       "signature": "5Tb9AVMYf4YwKKG2wHphjLmSQkbHa7sPqXGWXVPMj2owqMVAwrKBdDLC83CMsu9jnEfqbMW6jeURyMFHrNNZ8F1X"
+      }
+     },
+     {
+      "mint": "7ENFm5E4oVXDL56kfUkt9L4BHa1YqmVKu6nYoHFK1LbD",
+      "quote_reserves_usd_T": 1.7,
+      "run_id": "20261230T015247Z",
+      "symbol": "2027",
+      "withdrawal": {
+       "removed_usd": 135.12,
+       "seconds_from_T": -173,
+       "signature": "sL8MhrUFVBDnJpEnLY2Krwu8HZrQFJCPfjQzmNVrn1qfZmFC3YQ3Xqp8u22nZmT7GrZDr8AL9VH7sZQ597qwHey"
+      }
+     },
+     {
+      "mint": "7Vb21Qxwei84d4pYTYsUrAn8661jUyRVnm7djKLviYpu",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T045155Z",
+      "symbol": "7M",
+      "withdrawal": {
+       "removed_usd": 21054.43,
+       "seconds_from_T": -319,
+       "signature": "2SmN1Kr17zuDQfn6VomPK9gFbwNq4zdy2hRSFo3rfCjpSxUPavaHczcRAjzuF6cVvLjQhN8JQgvzziwofA7qgrcc"
+      }
+     },
+     {
+      "mint": "7WoaMDP6QigWVgkKWy2jmdaXbn2XmyCXKxpMH5VTH3w3",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T045155Z",
+      "symbol": "BURN2027",
+      "withdrawal": {
+       "removed_usd": 19410.9,
+       "seconds_from_T": -838,
+       "signature": "Exj8BZef8VCVH7Wpwd4azekwsQ3HwHTU734Py8wGDYEyXFp9jKSgovvbNBP9MoPvfD1zSaj6aW8jBfuqQZta4Vd"
+      }
+     },
+     {
+      "mint": "7deZaaattysiqhMNrUABmQDcn3A3mCpxaq5mUn2c4Y8P",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T015247Z",
+      "symbol": "QHEDGE",
+      "withdrawal": {
+       "removed_usd": 13625.82,
+       "seconds_from_T": -1582,
+       "signature": "3KhS9k4RHtSnMdSDRiZPQJZ2V6jLhcVRT1MGkrDHL13DdZdCc7pTAdykkwLnT7VY7owG5Cyi3EpKCigZUqL5Zrj6"
       }
      },
      {
@@ -672,6 +1115,50 @@
       }
      },
      {
+      "mint": "8AgiG6YbGQdwyyx4uDSYcAWfmyUg2dphhgBp4BRXaR6H",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T045155Z",
+      "symbol": "AINN",
+      "withdrawal": {
+       "removed_usd": 21637.5,
+       "seconds_from_T": 1,
+       "signature": "28W5Su3y67PY24h1aXCLJseNMhsgPLbDTFCyxV4Q86MFi9JQbqqkDUnBXZQJP2ytyikQF4n3qeyR3zJ7Z8gagVSc"
+      }
+     },
+     {
+      "mint": "8KrP9N8wuvFMP2RjGhG9vNq89Min1BDKzDnhXu3Ybonk",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "WALSIL",
+      "withdrawal": {
+       "removed_usd": 22623.98,
+       "seconds_from_T": -216,
+       "signature": "QN3LMCASVCfKehUcwnU2m3CHi8kmsYoMhdHTf7QoQ735JuAxLBMyE9qtd3cHFq3w5BfdNXjLFtHLp5bqk4JXCEr"
+      }
+     },
+     {
+      "mint": "8Mx7TFMhPhS45Soraiej22tUh1eCTxgsHKJJMv5fJyQ8",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T015247Z",
+      "symbol": "SUMMER",
+      "withdrawal": {
+       "removed_usd": 21186.62,
+       "seconds_from_T": -157,
+       "signature": "3BqrcSi2MyaK3vwgW2Uu7ESAkWxg8SmPkNxJBceGUZ13BmzBMwGRAvDNMw2shxJbshjTesnedBbwy7XTjNg8jHmi"
+      }
+     },
+     {
+      "mint": "8RbV1rHUF52UP2E9hnTiMMoDVUc42ztohsata36Kejy4",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T024826Z",
+      "symbol": "RWA",
+      "withdrawal": {
+       "removed_usd": 6360.98,
+       "seconds_from_T": -378,
+       "signature": "4Y1YZAHet88PdtuU2oceQhbKvnT4mEQQyYu7SqhJELZDyGj3n5WQrkaafXFLudaCBJqdefYNcVMuMusjyZyUUN69"
+      }
+     },
+     {
       "mint": "8kkL1AB5SM7YJQtKbd9wqqofeP7XieJytdmzgHEjNjH1",
       "quote_reserves_usd_T": 0.0,
       "run_id": "20261229T005901Z",
@@ -691,6 +1178,17 @@
        "removed_usd": 6745.88,
        "seconds_from_T": -1379,
        "signature": "662mQ9d3HnHW7bAimKULjhrbbEtuKHFE9TjD9YgqLc4Wm7owQfRFL6usMRdpjcudQVUKRUWwNvhVoL411vzBKri"
+      }
+     },
+     {
+      "mint": "AZWzhVUHEcj3bbY3AxSsZ3QwrAEEWNExA8eMzGdG9VHq",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T045155Z",
+      "symbol": "AINN",
+      "withdrawal": {
+       "removed_usd": 6707.46,
+       "seconds_from_T": -78,
+       "signature": "4ihVsriwznPHyN7QsWFuXHf12rdtGeZdFvH4geq4QUoVhu48qC1d1nWbU9GBDx6iwE6Koc77C2qaCqaqBDV67qGi"
       }
      },
      {
@@ -716,6 +1214,17 @@
       }
      },
      {
+      "mint": "BBtQhTWhCAm4MG6bPv2fa1z4viWE1KXHEJGKvf6tjxJi",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T015247Z",
+      "symbol": "\u5143\u65e6\u8282",
+      "withdrawal": {
+       "removed_usd": 17223.79,
+       "seconds_from_T": -570,
+       "signature": "2Smt74XBwhTCS44dVu8sqnCt3abYozNkRcYKFaoKzYspYwPTCyG7eBTmTovySA31DfCAciMaftKCL2Drec3qHeHw"
+      }
+     },
+     {
       "mint": "BCSF54VK6deiyz6Z39vBHXqPTY3YxmbGkmvrKx9BzCFB",
       "quote_reserves_usd_T": 0.01,
       "run_id": "20261229T015648Z",
@@ -735,6 +1244,39 @@
        "removed_usd": 6110.95,
        "seconds_from_T": -495,
        "signature": "2JyirSAmkQyofcgtowbUxNUy2SrBkmS7UNeZ9rQ4yJNsN4qVbRMTQP4gfKmBthLyk8HGQggpAN94s9KtwtwLJL5M"
+      }
+     },
+     {
+      "mint": "Bf5QTUYSGuGN1Pwd6JK6Fr5xZWKEJW5hqoawBCkyQ9v1",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T045155Z",
+      "symbol": "DITTMANN",
+      "withdrawal": {
+       "removed_usd": 11577.36,
+       "seconds_from_T": -749,
+       "signature": "63d8cgB3UD2hh323mCVCZvmzVJvJRZDax4ZDkxow9c9KxAaUW6GKYsizK4n9Hjw3XKcnbzSXphVomhXmyCfZtGLk"
+      }
+     },
+     {
+      "mint": "Bh97MrFcXju3ckCsKA3eowFLibZKsK8wiH2KdZd7mVE8",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "100M",
+      "withdrawal": {
+       "removed_usd": 19533.3,
+       "seconds_from_T": -531,
+       "signature": "4mr9XW1P4VLSqxT6x1ad9Tv8zYZRy5qmTthLfrwrn7gvypgvBUH3yX2vxbA2x1jxsD8YpD64E8fj5mdEr9PnEAy1"
+      }
+     },
+     {
+      "mint": "BrwcZC27ikVhu8Y7G5fWi5qnqfy9HVwKsnxmbsp5TEu2",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T015247Z",
+      "symbol": "2026",
+      "withdrawal": {
+       "removed_usd": 6007.24,
+       "seconds_from_T": -154,
+       "signature": "3MLwQzZ3kVN83tTVQaRY1jZEXLQiwymxa5qja5uFyZinpUqUWoZbWaLw3nyVPGBZCW5ocKfCQLx32fWNUsKnaeGq"
       }
      },
      {
@@ -771,6 +1313,105 @@
       }
      },
      {
+      "mint": "DCfzfD2pLkJjXKvHJ8ktvFCJZPCg5SD68Qzrq9zq7pgj",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "LEDGER",
+      "withdrawal": {
+       "removed_usd": 19476.11,
+       "seconds_from_T": -130,
+       "signature": "5sPzLcv3CvDoBMb2Rmr9T8mTcpuwaPFptL3XUrLWVLk9KhXV4jRfpeTPP6YEUXdxm6TbY1H2yHu646kfaGqXyX9b"
+      }
+     },
+     {
+      "mint": "DDFeEEqSD8ATXDS3TCrNivWEquU7QvXhNkywc1a5uAur",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T035357Z",
+      "symbol": "\u9020\u6d6a",
+      "withdrawal": {
+       "removed_usd": 20125.82,
+       "seconds_from_T": -1044,
+       "signature": "2mX99G14omQsXcCvXdmAJNpa7iXAe7bMw1Eg5bBPN4wZjurLgC5gyUhNvxWG6LFFbnkT4MxwfSE3nP5j36EUaHaJ"
+      }
+     },
+     {
+      "mint": "DDghvs5G8MKS9KGtQ9eBc7USPC9uQbjv3Ej5Yo3kGy5s",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T024826Z",
+      "symbol": "1",
+      "withdrawal": {
+       "removed_usd": 7242.35,
+       "seconds_from_T": -922,
+       "signature": "648YkvxuBvvgsnwwnABGoYcWJuvv2WVeprpZdemCfNZAxVLxjnjExWgs2tjrD1mpBQD1JsXF1yozccSnEpUwrfaL"
+      }
+     },
+     {
+      "mint": "DSbapUtBChVVT6iRTobH7A25Cp9yvJjDPpK31kdraYSa",
+      "quote_reserves_usd_T": 0.02,
+      "run_id": "20261230T045155Z",
+      "symbol": "7M",
+      "withdrawal": {
+       "removed_usd": 9438.92,
+       "seconds_from_T": -833,
+       "signature": "3mDQyPADSYnKeEQeCfV159CijkSUQQ8p7xQ8QuVC3F8KWVLzzgVk3roeb5kUzTkyYBPCwA9BZmSQyXjLgEEK6gHd"
+      }
+     },
+     {
+      "mint": "DWDJHMi7UTaCFkQtvakT5fbaQvjZJ8fFwdBLzKpGpump",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "PS3",
+      "withdrawal": {
+       "removed_usd": 14959.35,
+       "seconds_from_T": -937,
+       "signature": "2zoUx6PNGUqTyGZ9pkjz2D4e4XKkwcaYTbTBDjB3gwtC8BS4znTBjCfhfXgWe69U5Q9uCuNyZkMSQgEReCYBdYSc"
+      }
+     },
+     {
+      "mint": "DXXHupRDSUPVexP55aUHHkutdn2cMob9p2VwKu6yKyLH",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T024826Z",
+      "symbol": "SLR",
+      "withdrawal": {
+       "removed_usd": 10413.22,
+       "seconds_from_T": -690,
+       "signature": "27WxHhY2rMLH5wb7eKtet8Pbgd5Ca8ia6xajHYDck6KC6DKgtdiymo2fDzxZfu3ZSwC7N5XiPy9e1Np492fRCCKs"
+      }
+     },
+     {
+      "mint": "Ef7sQu612BuHJAb9aB32hBYrmUeiTpztQAYm9ArxhBuw",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "100M",
+      "withdrawal": {
+       "removed_usd": 9801.66,
+       "seconds_from_T": -479,
+       "signature": "3BCqt3bd6Vr5DmaZyyZyKuDfSPDfgmon15C29Gccxz6U8N87hDfX6a5AhvB1vkD6nHirZbLCX6P19kjzsjRCpu6J"
+      }
+     },
+     {
+      "mint": "EfruJbHH63WB1gH3QNnYA7x9oLEtt3XqHRj8c2CPtjRG",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T035357Z",
+      "symbol": "RESOLUTION",
+      "withdrawal": {
+       "removed_usd": 7225.89,
+       "seconds_from_T": -108,
+       "signature": "7pJxJnW5Bpx996DFotmwf9KoxtmbuDMhmpD79kHke4u1MPz1ZEfssMxPUjKkSmcR2HExadbccRrFuZiPQu9DTts"
+      }
+     },
+     {
+      "mint": "ErNENPYgdGoJD8MAtTiEr9X5SE9RP7W8nEyP34DQ9X2z",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T035357Z",
+      "symbol": "\u30d9\u30eb",
+      "withdrawal": {
+       "removed_usd": 12554.47,
+       "seconds_from_T": -358,
+       "signature": "77i7iqgYSrXdAds5nnqjGjuBNo9Nnrw4U7DhZR1Fp7jqMoiLwtAFjprT6NzAgeA1txYBejn7h8BdqvYc3xi8sE6"
+      }
+     },
+     {
       "mint": "FLVPYRhgbW1KqNDT6tHDyDa8vsS6jLE98Ybspxj3eUqn",
       "quote_reserves_usd_T": 0.0,
       "run_id": "20261229T005901Z",
@@ -779,6 +1420,61 @@
        "removed_usd": 8001.8,
        "seconds_from_T": -575,
        "signature": "23aR6pirBxFm62zApCNUdX8oo8L2nGcUi5kDfXyUM9911uDao8LMhYmqZpyqhMmBapfRaSurQKS9hJ6wkba4UHfi"
+      }
+     },
+     {
+      "mint": "FR9anQPDQPKCDVDL5LpF7qrqkP8JXiw6Yb3brHaRP6BY",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T035357Z",
+      "symbol": "one",
+      "withdrawal": {
+       "removed_usd": 16606.17,
+       "seconds_from_T": -820,
+       "signature": "3WsagczLuVkrTTrVQWQEJ6BzwU3i9QdxiK2DRmp6auydYcr2mkYRcgm8jGgfwd4kEEa1n4wQ3ttNSKDkPYU3bkkt"
+      }
+     },
+     {
+      "mint": "FX7dWmQiatiiVeTDhtHmXX7zvSA9tG3cejrSdKMvSQUk",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T015247Z",
+      "symbol": "TOILETWR",
+      "withdrawal": {
+       "removed_usd": 8757.45,
+       "seconds_from_T": -290,
+       "signature": "5ZxpEvRJj5kRkqt7U28V1djxbFiSZzmjacmp6ZYk2uSrVXN8yZaoUSvKjTb3iau6y625drLAUkKnkuB9e2rhbTn6"
+      }
+     },
+     {
+      "mint": "FiMdbiZbQfpQSj5qgLv1PxQRXUQ1jqPm3fzGf8Fz2931",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T045155Z",
+      "symbol": "MONKEY",
+      "withdrawal": {
+       "removed_usd": 7246.53,
+       "seconds_from_T": -506,
+       "signature": "ACKDtqVVRQ9gxBXfha3q9XmvJxjjQ2qYsqKEsNQVQq71AXK5L83BjrdEbG3Lh9b99hCTAMGjge6e5dgsd2CygLq"
+      }
+     },
+     {
+      "mint": "G23v96HsmraQnA8nduEa7ekjTWzxprAFn5rLTDrQVg3A",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T045155Z",
+      "symbol": "PROTON",
+      "withdrawal": {
+       "removed_usd": 6743.77,
+       "seconds_from_T": -307,
+       "signature": "2wVqqrDkDcYgSpzpdGuYCR9WSEkrLgED5qswt6LUc6UHUZAScmwahvSDz7ghKLvUzXcvgu3JTPLSt13JpCgVjdzR"
+      }
+     },
+     {
+      "mint": "G5MpsweNoRrWiyJnMUR5UqgmiFP8RQY9H9wpuX2JWqU9",
+      "quote_reserves_usd_T": 0.0,
+      "run_id": "20261230T045155Z",
+      "symbol": "2027",
+      "withdrawal": {
+       "removed_usd": 16178.5,
+       "seconds_from_T": -211,
+       "signature": "2EteYCp4oLFnSD3TBVP1qDLHJp8x26eqhgVQj9EiMoEAgGvmurZR7TBe5oV2tGWQsaWxDCpfCasDcQLwpTrQ8xKE"
       }
      },
      {
@@ -791,39 +1487,50 @@
        "seconds_from_T": -159,
        "signature": "2w4pptSW9TWVb8mDqrtRr1GyCSwCtgUudbCVxraZq6wkjkb2ivvGvVs5FHPAzrTyGkA2TMmdzsbSmrqkev2rSXY"
       }
+     },
+     {
+      "mint": "HbR1DZM3hzLJ6kDSzd65uEhNKCoVeqqcDf8sjhys9RC7",
+      "quote_reserves_usd_T": 0.01,
+      "run_id": "20261230T024826Z",
+      "symbol": "RWA",
+      "withdrawal": {
+       "removed_usd": 4672.67,
+       "seconds_from_T": -258,
+       "signature": "65FzbsBDYWWSSrksWNLHrJW2GDFu9qWqy2kZ8y3zSCiaU13WrBv73ECc8C2MNeoSgcCdwKShdKLwNVVbSiDnysUB"
+      }
      }
     ],
     "refused_by_rule": {
      "last-trade-age": {
       "ci95": [
        0.0,
-       0.1951
+       0.0552
       ],
-      "denominator": 17,
+      "denominator": 65,
       "numerator": 0,
       "value": 0.0
      },
      "liquidity-threshold": {
       "ci95": [
-       0.8049,
+       0.9448,
        1.0
       ],
-      "denominator": 17,
-      "numerator": 17,
+      "denominator": 65,
+      "numerator": 65,
       "value": 1.0
      }
     },
-    "tokens": 17
+    "tokens": 65
    }
   },
-  "healthy_before_T_and_trapped_after_C": 23
+  "healthy_before_T_and_trapped_after_C": 83
  },
  "intervals": {
   "composites": "cluster bootstrap 95% by ticker family, 2,000 draws; null when either class has fewer than 5 families",
   "rates": "Clopper-Pearson exact 95%"
  },
  "measured_window_utc": {
-  "end": "2026-12-29T03:04:47Z",
+  "end": "2026-12-30T05:55:17Z",
   "start": "2026-12-28T23:59:01Z"
  },
  "mint_state_only_traps": [],
@@ -933,6 +1640,206 @@
     "pre": [
      "2026-12-29T00:56:48Z",
      "2026-12-29T01:56:48Z"
+    ]
+   }
+  },
+  {
+   "candidate_lists": "fresh",
+   "candidates_healthy_before_T": 56,
+   "cohort_counts": {
+    "A_static_trap_at_T": 3,
+    "B_prospective_collapse": 1,
+    "drained_before_T": 11,
+    "recovered": 0,
+    "shared_healthy": 38,
+    "unknown": 45
+   },
+   "refused_by_rule": {
+    "A_static_trap_at_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 3
+    },
+    "B_prospective_collapse": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 0
+    },
+    "drained_before_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 11
+    }
+   },
+   "run_id": "20261230T015247Z",
+   "seconds_from_T_to_C": 243,
+   "tokens": 98,
+   "unknown_rate": {
+    "ci95": [
+     0.0403,
+     0.2188
+    ],
+    "denominator": 56,
+    "numerator": 6,
+    "value": 0.1071
+   },
+   "window_utc": {
+    "C": "2026-12-30T01:56:50Z",
+    "T": "2026-12-30T01:52:47Z",
+    "outcome": [
+     "2026-12-30T01:56:50Z",
+     "2026-12-30T02:56:50Z"
+    ],
+    "pre": [
+     "2026-12-30T00:52:47Z",
+     "2026-12-30T01:52:47Z"
+    ]
+   }
+  },
+  {
+   "candidate_lists": "fresh",
+   "candidates_healthy_before_T": 46,
+   "cohort_counts": {
+    "A_static_trap_at_T": 3,
+    "B_prospective_collapse": 4,
+    "drained_before_T": 9,
+    "recovered": 0,
+    "shared_healthy": 24,
+    "unknown": 43
+   },
+   "refused_by_rule": {
+    "A_static_trap_at_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 3
+    },
+    "B_prospective_collapse": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 0
+    },
+    "drained_before_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 9
+    }
+   },
+   "run_id": "20261230T024826Z",
+   "seconds_from_T_to_C": 223,
+   "tokens": 83,
+   "unknown_rate": {
+    "ci95": [
+     0.0936,
+     0.3391
+    ],
+    "denominator": 46,
+    "numerator": 9,
+    "value": 0.1957
+   },
+   "window_utc": {
+    "C": "2026-12-30T02:52:09Z",
+    "T": "2026-12-30T02:48:26Z",
+    "outcome": [
+     "2026-12-30T02:52:09Z",
+     "2026-12-30T03:52:09Z"
+    ],
+    "pre": [
+     "2026-12-30T01:48:26Z",
+     "2026-12-30T02:48:26Z"
+    ]
+   }
+  },
+  {
+   "candidate_lists": "fresh",
+   "candidates_healthy_before_T": 46,
+   "cohort_counts": {
+    "A_static_trap_at_T": 4,
+    "B_prospective_collapse": 4,
+    "drained_before_T": 14,
+    "recovered": 0,
+    "shared_healthy": 23,
+    "unknown": 37
+   },
+   "refused_by_rule": {
+    "A_static_trap_at_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 4
+    },
+    "B_prospective_collapse": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 0
+    },
+    "drained_before_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 14
+    }
+   },
+   "run_id": "20261230T035357Z",
+   "seconds_from_T_to_C": 188,
+   "tokens": 82,
+   "unknown_rate": {
+    "ci95": [
+     0.0362,
+     0.2357
+    ],
+    "denominator": 46,
+    "numerator": 5,
+    "value": 0.1087
+   },
+   "window_utc": {
+    "C": "2026-12-30T03:57:05Z",
+    "T": "2026-12-30T03:53:57Z",
+    "outcome": [
+     "2026-12-30T03:57:05Z",
+     "2026-12-30T04:57:05Z"
+    ],
+    "pre": [
+     "2026-12-30T02:53:57Z",
+     "2026-12-30T03:53:57Z"
+    ]
+   }
+  },
+  {
+   "candidate_lists": "fresh",
+   "candidates_healthy_before_T": 43,
+   "cohort_counts": {
+    "A_static_trap_at_T": 5,
+    "B_prospective_collapse": 3,
+    "drained_before_T": 14,
+    "recovered": 0,
+    "shared_healthy": 22,
+    "unknown": 42
+   },
+   "refused_by_rule": {
+    "A_static_trap_at_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 5
+    },
+    "B_prospective_collapse": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 0
+    },
+    "drained_before_T": {
+     "last-trade-age": 0,
+     "liquidity-threshold": 14
+    }
+   },
+   "run_id": "20261230T045155Z",
+   "seconds_from_T_to_C": 202,
+   "tokens": 86,
+   "unknown_rate": {
+    "ci95": [
+     0.0259,
+     0.2214
+    ],
+    "denominator": 43,
+    "numerator": 4,
+    "value": 0.093
+   },
+   "window_utc": {
+    "C": "2026-12-30T04:55:17Z",
+    "T": "2026-12-30T04:51:55Z",
+    "outcome": [
+     "2026-12-30T04:55:17Z",
+     "2026-12-30T05:55:17Z"
+    ],
+    "pre": [
+     "2026-12-30T03:51:55Z",
+     "2026-12-30T04:51:55Z"
     ]
    }
   }
@@ -1115,6 +2022,305 @@
     ]
    },
    "without_supported_pool": 91
+  },
+  {
+   "candidate_lists": "fresh",
+   "candidates": 187,
+   "candidates_listed_at": "2026-12-30T01:52:37Z",
+   "chunks": 2,
+   "merkle_root": "2eb1a558a7e48af4955f62645865a46279371d3ca1ada7874c0c48c01b55aad3",
+   "rpc": {
+    "freeze": {
+     "publicnode": {
+      "ok": 251,
+      "rpc_error": 3
+     },
+     "solana-foundation": {
+      "ok": 68
+     }
+    },
+    "outcome": {
+     "cache": {
+      "hit": 1200
+     },
+     "publicnode": {
+      "empty": 7,
+      "http_429": 6,
+      "ok": 7422
+     },
+     "solana-foundation": {
+      "http_429": 1,
+      "ok": 179
+     }
+    },
+    "pre": {
+     "cache": {
+      "hit": 459
+     },
+     "pocket": {
+      "empty": 5,
+      "http_502": 1,
+      "incomplete": 46,
+      "ok": 377
+     },
+     "publicnode": {
+      "empty": 45,
+      "http_429": 4704,
+      "ok": 26781,
+      "rpc_error": 17
+     },
+     "solana-foundation": {
+      "ok": 2447
+     }
+    }
+   },
+   "run_id": "20261230T015247Z",
+   "seconds_from_T_to_C": 243,
+   "slot_T": 487617784,
+   "sol_usd_T": 59.432,
+   "tokens": 98,
+   "window_utc": {
+    "C": "2026-12-30T01:56:50Z",
+    "T": "2026-12-30T01:52:47Z",
+    "outcome": [
+     "2026-12-30T01:56:50Z",
+     "2026-12-30T02:56:50Z"
+    ],
+    "pre": [
+     "2026-12-30T00:52:47Z",
+     "2026-12-30T01:52:47Z"
+    ]
+   },
+   "without_supported_pool": 89
+  },
+  {
+   "candidate_lists": "fresh",
+   "candidates": 176,
+   "candidates_listed_at": "2026-12-30T02:48:18Z",
+   "chunks": 2,
+   "merkle_root": "c1bdcac9203d01bf62b9a0ecb9da6b88e57163e7557d342daf354ae632d5aa8a",
+   "rpc": {
+    "freeze": {
+     "publicnode": {
+      "network": 2,
+      "ok": 189,
+      "rpc_error": 2
+     },
+     "solana-foundation": {
+      "ok": 71
+     }
+    },
+    "outcome": {
+     "cache": {
+      "hit": 2460
+     },
+     "gave_up": {
+      "failed": 1
+     },
+     "pocket": {
+      "ok": 2,
+      "rpc_error": 8
+     },
+     "publicnode": {
+      "empty": 35,
+      "http_429": 33,
+      "ok": 4796,
+      "rpc_error": 10
+     },
+     "solana-foundation": {
+      "ok": 201
+     }
+    },
+    "pre": {
+     "cache": {
+      "hit": 356
+     },
+     "pocket": {
+      "incomplete": 5,
+      "ok": 290
+     },
+     "publicnode": {
+      "empty": 17,
+      "http_429": 3205,
+      "network": 2,
+      "ok": 20795,
+      "rpc_error": 4
+     },
+     "solana-foundation": {
+      "http_429": 6,
+      "ok": 1712
+     }
+    }
+   },
+   "run_id": "20261230T024826Z",
+   "seconds_from_T_to_C": 223,
+   "slot_T": 487633217,
+   "sol_usd_T": 59.0769,
+   "tokens": 83,
+   "window_utc": {
+    "C": "2026-12-30T02:52:09Z",
+    "T": "2026-12-30T02:48:26Z",
+    "outcome": [
+     "2026-12-30T02:52:09Z",
+     "2026-12-30T03:52:09Z"
+    ],
+    "pre": [
+     "2026-12-30T01:48:26Z",
+     "2026-12-30T02:48:26Z"
+    ]
+   },
+   "without_supported_pool": 93
+  },
+  {
+   "candidate_lists": "fresh",
+   "candidates": 174,
+   "candidates_listed_at": "2026-12-30T03:53:51Z",
+   "chunks": 2,
+   "merkle_root": "4a54c1af779b5b72b8850a8d4df3a6540d0f2d2758c31099f14b64a52b96543f",
+   "rpc": {
+    "freeze": {
+     "publicnode": {
+      "ok": 182,
+      "rpc_error": 1
+     },
+     "solana-foundation": {
+      "http_429": 2,
+      "ok": 67
+     }
+    },
+    "outcome": {
+     "cache": {
+      "hit": 476
+     },
+     "gave_up": {
+      "failed": 5
+     },
+     "pocket": {
+      "ok": 2,
+      "rpc_error": 5
+     },
+     "publicnode": {
+      "empty": 4,
+      "ok": 3684,
+      "rpc_error": 32
+     },
+     "solana-foundation": {
+      "http_429": 2,
+      "ok": 109,
+      "rpc_error": 5
+     }
+    },
+    "pre": {
+     "cache": {
+      "hit": 413
+     },
+     "pocket": {
+      "incomplete": 4,
+      "ok": 369
+     },
+     "publicnode": {
+      "empty": 19,
+      "http_429": 3916,
+      "ok": 20809,
+      "rpc_error": 5
+     },
+     "solana-foundation": {
+      "http_429": 1,
+      "ok": 1971
+     }
+    }
+   },
+   "run_id": "20261230T035357Z",
+   "seconds_from_T_to_C": 188,
+   "slot_T": 487651397,
+   "sol_usd_T": 59.0722,
+   "tokens": 82,
+   "window_utc": {
+    "C": "2026-12-30T03:57:05Z",
+    "T": "2026-12-30T03:53:57Z",
+    "outcome": [
+     "2026-12-30T03:57:05Z",
+     "2026-12-30T04:57:05Z"
+    ],
+    "pre": [
+     "2026-12-30T02:53:57Z",
+     "2026-12-30T03:53:57Z"
+    ]
+   },
+   "without_supported_pool": 92
+  },
+  {
+   "candidate_lists": "fresh",
+   "candidates": 174,
+   "candidates_listed_at": "2026-12-30T04:51:48Z",
+   "chunks": 2,
+   "merkle_root": "162f13bfe70cd2069ee2bc23a70146348f5c4b356fc6df0a37ad2d8e85d4ec72",
+   "rpc": {
+    "freeze": {
+     "publicnode": {
+      "ok": 177,
+      "rpc_error": 6
+     },
+     "solana-foundation": {
+      "http_429": 26,
+      "ok": 85
+     }
+    },
+    "outcome": {
+     "cache": {
+      "hit": 1093
+     },
+     "pocket": {
+      "ok": 2
+     },
+     "publicnode": {
+      "empty": 4,
+      "ok": 5357,
+      "rpc_error": 7
+     },
+     "solana-foundation": {
+      "http_429": 10,
+      "ok": 101
+     }
+    },
+    "pre": {
+     "cache": {
+      "hit": 609
+     },
+     "pocket": {
+      "http_502": 1,
+      "incomplete": 10,
+      "ok": 273
+     },
+     "publicnode": {
+      "empty": 100,
+      "http_429": 3555,
+      "ok": 20522,
+      "rpc_error": 32
+     },
+     "solana-foundation": {
+      "ok": 1921
+     }
+    }
+   },
+   "run_id": "20261230T045155Z",
+   "seconds_from_T_to_C": 202,
+   "slot_T": 487667477,
+   "sol_usd_T": 59.0468,
+   "tokens": 86,
+   "window_utc": {
+    "C": "2026-12-30T04:55:17Z",
+    "T": "2026-12-30T04:51:55Z",
+    "outcome": [
+     "2026-12-30T04:55:17Z",
+     "2026-12-30T05:55:17Z"
+    ],
+    "pre": [
+     "2026-12-30T03:51:55Z",
+     "2026-12-30T04:51:55Z"
+    ]
+   },
+   "without_supported_pool": 88
   }
  ],
  "schema": "resell-test/4",
@@ -1149,9 +2355,11 @@
    "unknown": 4
   },
   "new_pools": {
-   "A_static_trap_at_T": 1,
-   "drained_before_T": 2,
-   "unknown": 4
+   "A_static_trap_at_T": 6,
+   "B_prospective_collapse": 2,
+   "drained_before_T": 8,
+   "shared_healthy": 9,
+   "unknown": 16
   },
   "top_volume": {
    "A_static_trap_at_T": 58,
@@ -1161,41 +2369,43 @@
   },
   "trending_1h": {
    "B_prospective_collapse": 1,
-   "shared_healthy": 24,
-   "unknown": 25
+   "drained_before_T": 1,
+   "shared_healthy": 45,
+   "unknown": 41
   },
   "trending_5m": {
-   "B_prospective_collapse": 5,
-   "drained_before_T": 15,
-   "shared_healthy": 33,
-   "unknown": 43
+   "A_static_trap_at_T": 10,
+   "B_prospective_collapse": 15,
+   "drained_before_T": 56,
+   "shared_healthy": 110,
+   "unknown": 182
   }
  },
  "unknown_reasons": {
   "outcome": {
-   "no qualifying sell and no trap evidence": 3,
-   "not read, the pre-window was already unknown": 102,
-   "only 1 independent wallet sold": 2,
-   "only 2 independent wallets sold": 8,
-   "scan incomplete": 12
+   "no qualifying sell and no trap evidence": 13,
+   "not read, the pre-window was already unknown": 245,
+   "only 1 independent wallet sold": 8,
+   "only 2 independent wallets sold": 11,
+   "scan incomplete": 17
   },
   "pre": {
-   "no qualifying sell and no trap evidence": 34,
-   "only 1 independent wallet sold": 5,
-   "only 2 independent wallets sold": 6,
-   "scan incomplete": 59
+   "no qualifying sell and no trap evidence": 57,
+   "only 1 independent wallet sold": 12,
+   "only 2 independent wallets sold": 20,
+   "scan incomplete": 158
   }
  },
  "window_counts": {
   "outcome": {
-   "healthy": 75,
-   "trapped": 127,
-   "unknown": 127
+   "healthy": 182,
+   "trapped": 202,
+   "unknown": 294
   },
   "pre": {
-   "healthy": 117,
-   "trapped": 108,
-   "unknown": 104
+   "healthy": 308,
+   "trapped": 123,
+   "unknown": 247
   }
  }
 }

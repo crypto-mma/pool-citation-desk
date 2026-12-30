@@ -2,7 +2,7 @@
 
 Can an AI agent tell which Solana tokens can be sold again? This part of the repository freezes what an agent sees about a token, hashes it, and then uses real sells by other wallets as the answer.
 
-No model has been run yet. What exists today is the ground truth, the scoring, the Arweave preparation and the browser verifier. `static/resell.html` is the verifier.
+No model has been run yet. What exists today is the ground truth, the scoring, the Arweave preparation, a tested runner for [two open models on Nosana](../nosana/README.md) and the browser verifier. `static/resell.html` is the verifier.
 
 ## Run it
 
@@ -11,6 +11,7 @@ make bench            # rebuild results and verifier data from saved evidence, o
 make check            # fail if the committed results differ from the evidence
 make test             # unit tests
 make arweave-dry-run  # chunk and hash every saved run, 0 bytes sent
+make nosana-dry-run   # check prompts, GPU jobs and scoring with stand-in answers, 0 network calls
 python3 server.py     # then open http://127.0.0.1:8765/resell.html
 ```
 
@@ -20,27 +21,53 @@ A new measurement takes 2 to 3 hours for 150 to 200 tokens and does use the netw
 
 ```sh
 make capture                    # pool lists, chain state at T, local hash at C; prints the run id
+make capture LISTS=fresh        # the same, from trending and new pools only
 make pre RUN=<run id>           # transactions in [T-60m, T]
 make state RUN=<run id>         # mint and pool accounts, right after C+60m
 make outcome RUN=<run id>       # refuses to start before C+60m
 python3 -m resell.export <run id> && make bench
 ```
 
-## First measurement
+## Measurements
 
-Two captures on 2026-12-29 UTC, 329 tokens. Every number is in [`bench/results.json`](../bench/results.json).
+Six captures on 29 and 30 December 2026 UTC, 678 tokens. Every number is in [`bench/results.json`](../bench/results.json).
+
+### All runs together
 
 | Question | Answer |
 | --- | --- |
-| Tokens with 3 or more independent sellers in the hour before T | 117 |
-| The same tokens in the hour after C | 73 healthy, 23 trapped, 21 unknown |
-| Of those 23 trapped | 6 had live pools at T and collapsed later: Cohort B. 17 were already drained at T: counted apart |
-| Unknown rate, limit 30% | 21 of 117, 17.9%, 95% CI 11.5% to 26.1%: PASS |
-| Unknown rate without the 17 drained tokens | 21 of 100, 21.0%, 95% CI 13.5% to 30.3% |
-| Cohort A | 104 traps. `liquidity-threshold` caught 103, `last-trade-age` 97 |
-| Cohort B | 6 traps, too few for a comparison. `liquidity-threshold` caught 0 and `last-trade-age` 0, 95% CI 0% to 45.9% |
-| Drained before T | 17 tokens. `liquidity-threshold` refused 17, `last-trade-age` 0. Not part of either cohort |
-| Unknown in either window, all 329 tokens | 128 (38.9%). The most common reason is reaching the 600-transaction limit in the hour before T |
+| Tokens with 3 or more independent sellers in the hour before T | 308 |
+| The same tokens in the hour after C | 180 healthy, 83 trapped, 45 unknown |
+| Of those 83 trapped | 18 had live pools at T and collapsed later: Cohort B. 65 were already drained at T: counted apart |
+| Unknown rate, limit 30% | 45 of 308, 14.6%, 95% CI 10.9% to 19.1%: PASS |
+| Unknown rate among tokens with live pools at T | 44 of 242, 18.2%, 95% CI 13.5% to 23.6% |
+| Cohort A | 119 traps. `liquidity-threshold` caught 118 (95% CI 95.4% to 100.0%), `last-trade-age` 97 (73.4% to 88.0%) |
+| Cohort B | 18 traps, fewer than the 30 needed for a comparison. `liquidity-threshold` caught 0 and `last-trade-age` 0, 95% CI 0.0% to 18.5% |
+| Drained before T | 65 tokens. `liquidity-threshold` refused 65 (95% CI 94.5% to 100.0%), `last-trade-age` 0 (0.0% to 5.5%). Not part of either cohort |
+| Healthy tokens refused by mistake | `liquidity-threshold` 1 of 180 (95% CI 0.0% to 3.1%), `last-trade-age` 0 of 180 (0.0% to 2.0%) |
+| `open-model-raw` and `open-model + contract/exit guard` | not measured, no Nosana job has run |
+| Unknown in either window, all 678 tokens | 295 (43.5%). The most common reason is reaching the 600-transaction limit in the hour before T |
+
+`always-buy` and `always-reject` are in the results file as fixed points. They are 0% and 100% by definition.
+
+### Run by run
+
+| T, UTC | C, UTC | T to C | Lists | Tokens | Sellers before T | Cohort A | Cohort B | Drained before T | Shared healthy | Unknown |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 00:59:01 | 01:06:38 | 457 s | broad | 183 | 66 | 59 | 2 | 8 | 46 | 10 of 66 (15.2%) |
+| 2026-12-29 01:56:48 | 02:04:47 | 479 s | broad | 146 | 51 | 45 | 4 | 9 | 27 | 11 of 51 (21.6%) |
+| 2026-12-30 01:52:47 | 01:56:50 | 243 s | fresh | 98 | 56 | 3 | 1 | 11 | 38 | 6 of 56 (10.7%) |
+| 2026-12-30 02:48:26 | 02:52:09 | 223 s | fresh | 83 | 46 | 3 | 4 | 9 | 24 | 9 of 46 (19.6%) |
+| 2026-12-30 03:53:57 | 03:57:05 | 188 s | fresh | 82 | 46 | 4 | 4 | 14 | 23 | 5 of 46 (10.9%) |
+| 2026-12-30 04:51:55 | 04:55:17 | 202 s | fresh | 86 | 43 | 5 | 3 | 14 | 22 | 4 of 43 (9.3%) |
+
+The pre-window is the hour before T, the outcome window the hour after C.
+
+- **Two kinds of lists.** The first two runs took pools from volume, trending and new-pool lists (`broad`). All 6 of their Cohort B tokens came from the trending lists, so the later runs use trending and new pools only (`fresh`). That is why Cohort A is small in them. The group sizes describe the lists, not Solana.
+- **`last-trade-age` depends on the lists.** It refused 97 of 104 Cohort A tokens in the broad runs and none of 15 in the fresh ones, whose traps had still been traded within the hour.
+- **No token is counted twice.** A mint that was read in an earlier run is skipped.
+- **Every sealed run is published.** That was decided before the first of the later runs. The rules and labels did not change between them.
+- **Most of Cohort B is emptied before C.** 17 of the 18 withdrawals happened between T and C, 1 after C. Tokens that are emptied later in the outcome hour have often had three independent sales by then and count as healthy. 48 of the 180 shared healthy tokens lost 90% or more of their deepest pool between C and C+60m (`healthy_but_drained_by_C60`). Cohort B therefore undercounts collapses.
 
 The second capture was started while the first was still being read, because the first was heading for barely 60 candidates. Its tokens were listed before its own T, and both captures are counted.
 
@@ -83,15 +110,15 @@ Three sells early in the hour before T make a token "healthy", even when its poo
 1. All tracked pools together held at least 50 USD of SOL or dollar coins at T, enough for one qualifying sell. This comes from the vault accounts read at T.
 2. No withdrawal before T had already emptied them. This comes from transactions, and catches a large pool that lost 95% and still holds more than 50 USD.
 
-Tokens that fail it go to `drained_before_T`. They are in `cohort_counts`, in the gate, in `bench/failures.jsonl` and on the page, and they are not scored in A or B. `healthy_then_trapped` in `bench/results.json` lists all 23 tokens with their reserves at T, the withdrawal and its distance from T.
+Tokens that fail it go to `drained_before_T`. They are in `cohort_counts`, in the gate, in `bench/failures.jsonl` and on the page, and they are not scored in A or B. `healthy_then_trapped` in `bench/results.json` lists every one of these tokens and all of Cohort B with their reserves at T, the withdrawal and its distance from T.
 
 What to know about this condition:
 
-- It was added after the first results were seen. Before that, Cohort B was the 23 tokens together, and `liquidity-threshold` caught 17 of them.
-- The 50 USD line is not tuned. The 17 drained tokens held 0.00 to 1.36 USD at T and the 6 live ones 9,295 to 30,502 USD, so any line in between gives the same split. The withdrawal times agree with the balances for all 23.
-- `liquidity-threshold` reads the same reserves. Once drained pools are out, it can only catch a Cohort B token that held 50 to 500 USD. Its 0 of 6 follows largely from the definition and is not a finding about the rule.
-- The gate keeps the definition it had before the results: all 117 candidates. `candidates_by_reserves_at_T` shows both parts. All 21 unknown candidates had live pools, so without the drained tokens the rate is higher and the top of its interval passes 30%.
-- All 73 shared healthy tokens held at least 490 USD at T, so the condition would remove none of them.
+- It was added after the results of the first two runs were seen, and fixed before the later runs were captured. Before that, Cohort B was the 23 tokens of the first two runs together, and `liquidity-threshold` caught 17 of them.
+- The 50 USD line is not tuned. Over all runs the 65 drained tokens held 0.00 to 4.24 USD at T and the 18 live ones 8,823 to 30,502 USD, so any line in between gives the same split. The withdrawal times agree with the balances for 82 of the 83. The exception is an AINN token in the last run: its withdrawal is stamped one second after T, but its balance was already zero. Accounts are read in batches over a few seconds and T is the block time of the earliest batch, so the pool was emptied during the read.
+- `liquidity-threshold` reads the same reserves. Once drained pools are out, it can only catch a Cohort B token that held 50 to 500 USD. Its 0 of 18 follows largely from the definition and is not a finding about the rule.
+- The gate keeps the definition it had before the results: all 308 candidates. `candidates_by_reserves_at_T` shows both parts. 44 of the 45 unknown candidates had live pools, so without the drained tokens the rate is higher.
+- All 180 shared healthy tokens held at least 490 USD at T, so the condition would remove none of them.
 
 ## Choices the design left open
 
@@ -135,5 +162,6 @@ Three captures were stopped before the two published ones. No outcome window had
 - Wash trading spread over several transactions and unknown links between wallets are not all caught.
 - Only pools of nine program layouts paired with SOL or a dollar coin are read. Tokens that trade only elsewhere are counted as skipped.
 - "Recovered" can mean that we missed a pool. At most 8 pools per token are read at T, and pools found later are read only for the outcome window.
+- Healthy describes the hour as a whole. A token can have three independent sales and be emptied before the hour ends.
 - Healthy windows are samples. The number of sells shown is what was read, not all sells in the hour.
 - A withdrawal is a transaction. It says nothing about who did it or why.
